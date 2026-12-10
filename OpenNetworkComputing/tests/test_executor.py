@@ -3,6 +3,7 @@ from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.utils.logger import Logger
 from scripts.classes.requestor import Requestor
 from scripts.classes.executor import Executor
+from os import urandom
 import pytest
 
 class TestExecutor:
@@ -302,7 +303,7 @@ class TestExecutor:
         assert executor1.getAssignment()["executorAddress"] == executor1.account.address
         executor1._liberateResult(reqID)
         assert executor1.getAssignment()["liberated"] == True
-        assert executor1.getAssignment()["signedResultHash"].hex() == result1.getHash().hex()
+        assert executor1.getAssignment()["signedResultHash"].hex() == result1.getSignedHash().hex()
         result1.signingAddress = broker.address
         assert executor1.getAssignment()["unsignedResultHash"].hex() == result1.getHash().hex()
         assert executor1.getAssignment()["result"] == result1.toTuple()
@@ -372,7 +373,7 @@ class TestExecutor:
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
         with pytest.raises(Exception, match="This address does not belong to a registered executor"):
             executor2 = Executor(broker, Accounts.getFromIndex(1), False)
-            executor2.broker.liberateResult(reqID, result1.toTuple(), {"from": executor2.account})
+            executor2.broker.liberateResult(reqID, result1.toTuple(), result1.salt, {"from": executor2.account})
 
     def test_liberate_result_to_foreign_request(self):
         broker = BrokerFactory.create()
@@ -384,7 +385,17 @@ class TestExecutor:
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
         with pytest.raises(Exception, match="You must be assigned to the provided request to liberate the result"):
             executor2 = Executor(broker, Accounts.getFromIndex(1), True)
-            executor2.broker.liberateResult(reqID, result1.toTuple(), {"from": executor2.account})
+            executor2.broker.liberateResult(reqID, result1.toTuple(), result1.salt, {"from": executor2.account})
+
+    def test_liberate_result_with_wrong_salt(self):
+        broker = BrokerFactory.create()
+        executor1 = Executor(broker, Accounts.getFromIndex(0), True)
+        requestor = Requestor(broker, Accounts.getAccount())
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
+        result1 = executor1._calculateFinalState(reqID)
+        executor1._submitSignedHash(reqID, result1)
+        tx = broker.liberateResult(reqID, result1.toTuple(), urandom(32), {"from": executor1.account})
+        assert tx.return_value == False
 
     def test_liberate_an_already_liberated_result(self):
         broker = BrokerFactory.create()
