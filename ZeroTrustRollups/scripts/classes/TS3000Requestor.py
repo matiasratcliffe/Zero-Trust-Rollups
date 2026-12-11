@@ -65,9 +65,8 @@ class TS3000Requestor:
         for i in range(size):
             passcode = randint(0, int('9' * difficulty))
             globalHashes.append(keccak(encode(['uint', 'bytes32'], [passcode, localHashes[i]])))
-            if i < size - 1:
-                localHashes.append(keccak(encode(['uint'], [passcode])))
-        return localHashes[0], globalHashes, keccak(encode(['uint'], [passcode]))
+            localHashes.append(keccak(encode(['bytes32', 'uint'], [localHashes[i], passcode])))
+        return localHashes[0], globalHashes, localHashes[-1]
     
     def getInitialRequestID(self):
         return self.client.tx.events["requestCreated"]["requestID"]
