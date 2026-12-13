@@ -3,6 +3,8 @@ from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.utils.logger import Logger
 from scripts.classes.requestor import Requestor
 from scripts.classes.executor import Executor
+from eth_utils import keccak
+from eth_abi import encode
 from os import urandom
 import pytest
 
@@ -305,7 +307,7 @@ class TestExecutor:
         assert executor1.getAssignment()["liberated"] == True
         assert executor1.getAssignment()["signedResultHash"].hex() == result1.getSignedHash().hex()
         result1.signingAddress = broker.address
-        assert executor1.getAssignment()["unsignedResultHash"].hex() == result1.getHash().hex()
+        assert executor1.getAssignment()["unsignedResultHash"].hex() == keccak(encode(['(string,address)'], [result1.toTuple()])).hex()
         assert executor1.getAssignment()["result"] == result1.toTuple()
         assert dict(broker.requests(reqID))["closed"] == False
 

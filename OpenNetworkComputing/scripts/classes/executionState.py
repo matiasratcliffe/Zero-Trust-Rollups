@@ -13,9 +13,6 @@ class ExecutionState:
     def toTuple(self):
         return (self.data, self.signingAddress)
     
-    def getHash(self):
-        return keccak(encode(['(string,address)'], [self.toTuple()]))
-
     def getSignedHash(self):
         return keccak(encode(['(string,address)', 'bytes32'], [self.toTuple(), self.salt]))
 
