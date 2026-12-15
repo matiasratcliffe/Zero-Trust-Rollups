@@ -6,6 +6,7 @@ from scripts.classes.utils.logger import Logger
 
 
 class TestTS3000:
+    """Mines a whole TS3000 key through the broker and prints the gas cost of each fragment."""
     def setup(self):
         pass
 
@@ -27,9 +28,6 @@ class TestTS3000:
         requestDeploymentCost = initialRequestorBalance - requestorAccount.balance()
         reqID = requestor.getInitialRequestID()
         miner = TS3000Miner(broker, Accounts.getFromIndex(1))
-        #executorAccount = Accounts.getFromIndex(4)
-        #initialExecutorBalance = executorAccount.balance()
-        #tx = broker.resolveRequestOnChain(0, {"from": executorAccount, "gas_price": 1})
 
         accTXs = []
         submitTXs = []
@@ -51,9 +49,6 @@ class TestTS3000:
             miningCost = accTXs[i].gas_used + submitTXs[i].gas_used
             totalMiningCost += miningCost
             print(f"Fragment {i} Acceptance Gas: {accTXs[i].gas_used:,} Submission Gas: {submitTXs[i].gas_used:,}")
-            #print(f"\tglobalHash: {fragment['globalHash']}")
-            #print(f"\tlocalHash: {fragment['localHash']}")
-            #print(f"\tpasscode: {fragment['passcode']}")
         print("---------------------------------------------------------------------------------------")
         print(f"totalMiningCost: {totalMiningCost:,}")
         print(f"finalKey: {requestor.client.finalKey()}")

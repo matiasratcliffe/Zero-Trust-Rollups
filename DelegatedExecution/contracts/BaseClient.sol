@@ -6,6 +6,7 @@ import "./ExecutionBroker.sol";
 import "./Ownable.sol";
 
 
+/// @notice Base for broker clients: holds funds, submits requests, relays challenges and payment claims.
 abstract contract BaseClient is Ownable {
 
     struct ClientInput {
@@ -25,14 +26,21 @@ abstract contract BaseClient is Ownable {
     }
 
     constructor(address brokerAddress) Ownable() {
-        // aca linkear con Broker hardcoded
+        // Link this client to its broker
         brokerContract = ExecutionBroker(brokerAddress);
     }
 
+    /// @notice Runs the client's computation on the given input and returns the encoded result.
+    /// @dev Must be pure, so that an on-chain challenge reproduces the off-chain execution.
     function clientLogic(ClientInput calldata input) external virtual pure returns (bytes memory);
+    /// @notice Post-processes the result of a solidified request; does nothing unless overridden.
+    /// @dev Callable only by this contract, which limits its gas to the request's postProcessingGas.
     function processResult(bytes memory result) public virtual onlyClient {}
+    /// @notice Returns the struct layout of the input data expected by the given function ID.
     function getInputStructure(uint functionID) external virtual pure returns (string memory);
 
+    /// @notice Submits a request to the broker, funded from this contract's balance; returns its ID.
+    /// @dev Owner only. The balance, msg.value included, must cover the payment plus the confirmers' fees.
     function submitRequest(uint payment, ClientInput calldata input, uint postProcessingGas, uint requestedInsurance, uint claimDelay) external payable onlyOwner returns (uint) {
         return _submitRequest(payment, input, postProcessingGas, requestedInsurance, claimDelay);
     }
@@ -46,19 +54,22 @@ abstract contract BaseClient is Ownable {
         return requestID;
     }
 
+    /// @notice Cancels a request that has no acceptor; the broker refunds its payment and fees here.
     function cancelRequest(uint requestID) external onlyOwner {
         brokerContract.cancelRequest(requestID);
     }
 
+    /// @notice Deposits the sent ether into this contract.
     function sendFunds() public payable {}
     
+    /// @notice Sends the given amount of wei to the owner and returns whether the transfer succeeded.
     function withdrawFunds(uint value) public onlyOwner returns (bool) {
-        //require(address(this).balance >= value, "Insufficient funds");
         address payable payee = payable(msg.sender);
         (bool success, ) = payee.call{value: value}("");
         return success;
     }
 
+    /// @notice Challenges the unsolidified submission of one of this client's requests; true if it was wrong.
     function challengeSubmission(uint requestID) external returns (bool) {
         require(activeRequestIDs[requestID] == true, "This ID does not belong to an active request within this client");
         Request memory request = brokerContract.getRequest(requestID);
@@ -74,6 +85,7 @@ abstract contract BaseClient is Ownable {
         return success;
     }
 
+    /// @notice Lets the submitter claim its payment after the claim delay, then post-processes the result.
     function claimPayment(uint requestID) external returns (bool) {
         require(activeRequestIDs[requestID] == true, "This ID does not belong to an active request within this client");
         Request memory request = brokerContract.getRequest(requestID);
@@ -92,6 +104,9 @@ abstract contract BaseClient is Ownable {
         return success;
     }
     
+    /// @notice Accepts plain ether transfers, such as the refunds sent by the broker.
     receive() external payable {}
 }
-//TODO poner en la tesis que esta correccion de vulnerabilidad es por si un cliente hace un delegate call al postproc de otro cliente con la identidad del broker
+// NOTE: challenges and payment claims go through the client, which runs its own post-processing, so the broker
+// never calls processResult. This closes a vulnerability: a client making a delegate call to another client's
+// post-processing with the broker's identity.

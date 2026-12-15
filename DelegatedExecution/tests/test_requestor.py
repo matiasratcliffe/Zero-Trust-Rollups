@@ -12,6 +12,7 @@ import time
 
 
 class TestRequestor:
+    """Tests the requestor side: client funding, request creation and cancellation, and access control."""
     def setup(self):
         pass
 

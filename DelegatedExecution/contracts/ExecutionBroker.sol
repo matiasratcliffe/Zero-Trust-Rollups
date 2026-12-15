@@ -9,10 +9,10 @@ import "./BaseClient.sol";
 struct Request {
     uint id;  // Index, for unicity when raw comparing
     BaseClient.ClientInput input;
-    uint payment; // In Wei; deberia tener en cuenta el computo y el gas de las operaciones de submit y claim
+    uint payment; // In Wei; should account for the computation and the gas of the submit and claim operations
     address[] confirmers;
     uint postProcessingGas;  // In Wei; for the post processing, if any
-    uint challengeInsurance;  // amount of gas for challenges, deberia ser mayor al gas estimado, just in case
+    uint challengeInsurance;  // amount of gas for challenges; should be higher than the estimated gas, as a safety margin
     uint claimDelay;  // the minimum amount of time that needs to pass between a submission and a payment claim, to allow for possible challengers, in secconds
     BaseClient client;
     Acceptance acceptance;
@@ -33,6 +33,7 @@ struct Submission {
 }
 
 
+/// @notice Matches client requests with executors and escrows payments, insurance stakes and confirmer fees.
 contract ExecutionBroker is Transferable {
 
     uint public ACCEPTANCE_GRACE_PERIOD;  // = 300 seconds = 5 minutes 
@@ -62,10 +63,11 @@ contract ExecutionBroker is Transferable {
 
     // Restricted interaction functions
 
+    /// @notice Registers a new request on behalf of the calling client contract and returns its ID.
+    /// @dev msg.value must equal the payment plus the fee reserved for each confirmer slot.
     function submitRequest(BaseClient.ClientInput calldata input, uint payment, uint postProcessingGas, uint requestedInsurance, uint claimDelay) public payable returns (uint) {
-        // check msg.sender is an actual client - creo que no se puede, me parece que lo voy a tener que dejar asi, creo que no es una vulnerabilidad, onda, si no es del tipo, va a fallar eventualmente, y problema del boludo que lo registro mal
+        // NOTE: msg.sender is not checked to be an actual client contract, as that does not seem possible. It is not considered a vulnerability: if the sender is not a client, the request eventually fails, at the expense of whoever registered it
         require(msg.value == payment + (payment * AMOUNT_OF_CONFIRMERS * CONFIRMERS_FEE_PERCENTAGE) / 100, "The supplied ether must cover the payment and the confirmers fees");
-        //require((payment / 4) >= postProcessingGas * tx.gasprice, "The post processing gas has to be lower than or equal to 1/4th of the payment");
         Acceptance memory acceptance = Acceptance({
             acceptor: address(0x0),
             timestamp: 0
@@ -79,7 +81,7 @@ contract ExecutionBroker is Transferable {
         Request memory request = Request({
             id: requests.length,
             input: input,
-            payment: payment,  // aca esta incluido el post processing gas, para evitar tener que devolver aparte, ALSO el gasprice puede no ser el mismo entre el submit y el resolve, el payment tiene que ser generoso para el postprocessing
+            payment: payment,  // NOTE: includes the post processing gas, to avoid a separate refund. The gas price may differ between the submission and the resolution, so the payment has to be generous enough to cover the post processing
             confirmers: new address[](AMOUNT_OF_CONFIRMERS),
             postProcessingGas: postProcessingGas,
             challengeInsurance: requestedInsurance,
@@ -94,12 +96,14 @@ contract ExecutionBroker is Transferable {
         return request.id;
     }
 
+    /// @notice Cancels a request that has no acceptor and refunds its payment and confirmer fees to the client.
+    /// @dev Callable only by the client contract that submitted the request.
     function cancelRequest(uint requestID) public {
         require(requestID < requests.length, "Index out of range");
         require(!requests[requestID].cancelled, "The request was already cancelled");
         require(msg.sender == address(requests[requestID].client), "You cant cancel a request that was not made by you");
         require(requests[requestID].acceptance.acceptor == address(0x0), "You cant cancel an accepted request");
-        //delete requests[requestID], no puedo hacer esto, this fucks up the ids
+        // NOTE: the request is flagged as cancelled instead of deleted from the array, because deleting it would break the request IDs
         requests[requestID].cancelled = true;
         bool transferSuccess = _internalTransferFunds(requests[requestID].payment + (requests[requestID].payment * AMOUNT_OF_CONFIRMERS * CONFIRMERS_FEE_PERCENTAGE) / 100, address(requests[requestID].client));
         emit requestCancelled(requestID, transferSuccess);
@@ -107,11 +111,14 @@ contract ExecutionBroker is Transferable {
 
     // Open interaction functions
 
+    /// @notice Re-emits the requestCreated event of a request that has no acceptor.
     function publicizeRequest(uint requestID) public {  // This is to re emit the event In case the request gets forgotten
         require(requests[requestID].acceptance.acceptor == address(0x00), "You cant publicize a taken request");
         emit requestCreated(requestID, requests[requestID].payment, requests[requestID].postProcessingGas, requests[requestID].challengeInsurance, requests[requestID].claimDelay);
     }
 
+    /// @notice Accepts an open request, or takes over one whose acceptance expired, by staking its insurance.
+    /// @dev msg.value must equal the request's challengeInsurance; a displaced acceptor is refunded its stake.
     function acceptRequest(uint requestID) public payable {
         // what if Request does not exist? what happens to the funds? IF YOU TRY TO ACCESS AN INVALID INDEX IN AN ARRAY, THE FUNCTION GETS REVERTED AND FUNDS RETURNED TOGETHER WITH SPARE GAS (BUT NOT ALREADY CONSUMED GAS)
         // what happens to the funds if one of the requires fail? THEY GET RETURNED
@@ -127,6 +134,7 @@ contract ExecutionBroker is Transferable {
         emit requestAccepted(requestID, msg.sender);
     }
 
+    /// @notice Lets the current acceptor withdraw its acceptance of a request that has no submission yet.
     function cancelAcceptance(uint requestID) public {
         require(requests[requestID].acceptance.acceptor != address(0x0), "There is no acceptor for the provided requestID");
         require(requests[requestID].submission.issuer == address(0x0), "This request already has a submission");
@@ -137,10 +145,11 @@ contract ExecutionBroker is Transferable {
         emit acceptanceCancelled(requestID, requests[requestID].acceptance.acceptor, transferSuccess);
     }
 
+    /// @notice Stores the acceptor's result for a request; the claim delay counts from this moment.
     function submitResult(uint requestID, bytes calldata result) public {
         require(requests[requestID].acceptance.acceptor != address(0x0), "You need to accept the request first");
         require(requests[requestID].submission.issuer == address(0x0), "There is already a submission for this request");
-        require(requests[requestID].acceptance.acceptor == msg.sender, "Someone else has accepted the Request");  // no chequeo el timestamp porque el timestamp es solo para ofertar, si se vencio, pero nadie mas contra oferto, vale
+        require(requests[requestID].acceptance.acceptor == msg.sender, "Someone else has accepted the Request");  // NOTE: the acceptance timestamp is not checked here because it only matters for accepting: an expired acceptance that nobody else took over is still valid
         Submission memory submission = Submission({
             issuer: msg.sender,
             timestamp: block.timestamp,
@@ -151,6 +160,8 @@ contract ExecutionBroker is Transferable {
         emit resultSubmitted(requestID, result, msg.sender);
     }
 
+    /// @notice Registers the caller as a confirmer of an unsolidified submission, in the first free slot.
+    /// @dev msg.value must equal CONFIRMERS_FEE_PERCENTAGE percent of the request's challengeInsurance.
     function confirmResult(uint requestID) public payable {
         require(requests[requestID].submission.issuer != address(0x0), "There are no submissions for this request");
         require(!requests[requestID].submission.solidified, "This request has already been solidified");
@@ -167,6 +178,8 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Recomputes a request on-chain through its client and solidifies it; true if the result was wrong.
+    /// @dev Callable only by the request's client. A wrong result is replaced and the challenger is paid instead.
     function challengeSubmission(uint requestID, address challenger) public returns (bool) {
 		require(msg.sender == address(requests[requestID].client), "You can only challenge a submission through the client");
         bytes memory submittedResult = requests[requestID].submission.result;
@@ -181,7 +194,7 @@ contract ExecutionBroker is Transferable {
                 result: trueFinalResult,
                 solidified: false
             });
-            requests[requestID].submission = submission;  // notar que en las requests que se resolvieron por challenge el acceptor es diferente al issuer (a menos que alguien se autochallengee)
+            requests[requestID].submission = submission;  // NOTE: in requests resolved by a challenge the acceptor differs from the issuer (unless someone challenges their own submission)
             uint feePayment = 0;
             for (uint8 i = 0; i < AMOUNT_OF_CONFIRMERS; i++) {
                 if (requests[requestID].confirmers[i] == address(0x0)) {
@@ -191,18 +204,20 @@ contract ExecutionBroker is Transferable {
                     break;
                 }
                 requests[requestID].confirmers[i] = address(0x0);
-                feePayment += (requests[requestID].challengeInsurance * CONFIRMERS_FEE_PERCENTAGE) / 100;  // El challenger se queda con el fee de los confirmers
+                feePayment += (requests[requestID].challengeInsurance * CONFIRMERS_FEE_PERCENTAGE) / 100;  // The challenger keeps the confirmers' fees
             }
             bool transferSuccess = _solidify(requestID);
             emit challengePayment(requestID, challenger, transferSuccess);
             return true;  // result was corrected
-        } else {  // el original lo hizo bien, solidifico y le pago
+        } else {  // the original submission was correct: solidify it and pay its issuer
             bool transferSuccess = _solidify(requestID);
             emit challengePayment(requestID, requests[requestID].submission.issuer, transferSuccess);
             return false;  // original was correct
         }
     }
 
+    /// @notice Solidifies a request's submission and pays it out; returns whether the issuer's transfer succeeded.
+    /// @dev Callable only by the request's client, which checks the claimant and the claim delay beforehand.
     function claimPayment(uint requestID) public returns (bool) {
         require(msg.sender == address(requests[requestID].client), "You can only claim a payment through the client");
         bool transferSuccess = _solidify(requestID);
@@ -211,18 +226,22 @@ contract ExecutionBroker is Transferable {
 
     // Public views
 
-    function isRequestOpen(uint requestID) public view returns (bool) {  // solo a modo de ayuda
+    /// @notice Returns whether the request is neither cancelled nor accepted.
+    function isRequestOpen(uint requestID) public view returns (bool) {  // convenience helper only
         return (!requests[requestID].cancelled && requests[requestID].acceptance.acceptor == address(0x0));
     }
 
+    /// @notice Returns the number of requests ever submitted, cancelled ones included.
     function requestCount() public view returns (uint) {
         return requests.length;
     }
 
+    /// @notice Returns every request ever submitted.
     function getRequests() public view returns (Request[] memory) {
         return requests;
     }
 
+    /// @notice Returns the full request with the given ID.
     function getRequest(uint requestID) public view returns (Request memory) {
         return requests[requestID];
     }

@@ -3,6 +3,7 @@
 pragma solidity >=0.7.0 <0.9.0;
 
 
+/// @notice All-on-chain counterpart of TS3000: each call brute-forces the passcode of one target hash.
 contract OnchainTS3000 {
 
     uint8 currentIndex;
@@ -18,6 +19,8 @@ contract OnchainTS3000 {
         }
     }
 
+    /// @notice Brute-forces the passcode of the current target hash, stores it and advances to the next.
+    /// @dev Tries every passcode below 10**fragmentDifficulty and reverts if none matches.
     function resolveOnChain() public {
         bytes32 targetHash = targetHashes[currentIndex];
         for (uint32 passcode = 0; passcode < 10**fragmentDifficulty; passcode++) {

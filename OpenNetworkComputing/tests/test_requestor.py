@@ -8,6 +8,7 @@ import time
 
 
 class TestRequestor:
+    """Tests of request creation; the rotation tests call rotateExecutors, which is disabled in ExecutionBroker."""
     def setup(self):
         pass
 

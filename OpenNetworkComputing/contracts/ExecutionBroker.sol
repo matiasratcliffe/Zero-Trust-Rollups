@@ -39,9 +39,9 @@ struct Request {
     address clientAddress;
     uint executionPowerPrice;
     uint executionPowerPaidFor;
-    string inputState;  // Tambien aca esta el point of insertion
-    string codeReference;  // Tambien aca esta la data sobre la version y compilador y otras specs que pueden afectar el resultado
-    // TODO ver tema entorno de ejecucion restringido
+    string inputState;  // Also holds the point of insertion
+    string codeReference;  // Also holds the version, the compiler and any other specs that can affect the result
+    // NOTE: the contract does not define or enforce a restricted execution environment; both fields are opaque strings
     Result result; // start empty, gets populated after escrow
     bool submissionsLocked;
     bool closed;
@@ -74,12 +74,14 @@ enum PunishmentCase {
     INACCURATE_SOLVING
 }
 
+/// @notice Assigns paid requests to staked executors and settles them by majority, using commit and reveal.
+/// @dev NOTE: rotateExecutors, truncateExecutors and forceResultLiberation are disabled in this version, so a request waits for all its executors.
 contract ExecutionBroker is Transferable {
 
-    uint public PUNISH_GAS = 12345; //TODO
+    uint public PUNISH_GAS = 12345; // NOTE: placeholder value, the gas cost of punishing one executor was not measured
 
-    uint public EXECUTION_TIME_FRAME_SECONDS;// = 3600;
-    uint public BASE_STAKE_AMOUNT;// = 1e7;  // El cliente no tiene fondos lockeados. El executor, si tiene fondos lockeados para el punishment. ver que sea significativamente mayor a lo que pueda llegar a salir la rotacion con muchos executors y un gas particularmente alto. para eso tambien limitar el maximo de executors
+    uint public EXECUTION_TIME_FRAME_SECONDS;
+    uint public BASE_STAKE_AMOUNT;  // NOTE: the client has no locked funds; the executor does, to cover punishments. It should be significantly larger than what a punishment can cost with many executors and a particularly high gas price, which is also why the maximum number of executors is limited
     uint public MAXIMUM_EXECUTION_POWER;
     uint public MAXIMUM_EXECUTORS_PER_REQUEST;
 
@@ -99,7 +101,7 @@ contract ExecutionBroker is Transferable {
     event executorPunished(address executorAddress);
 
     constructor(uint executionTimeFrame, uint baseStakeAmount, uint maximumPower, uint maximumExecutors) {
-        referenceExecutionPowerPriceCache = 1; //TODO
+        referenceExecutionPowerPriceCache = 1; // NOTE: placeholder value, submitRequest overwrites it before reading it
         EXECUTION_TIME_FRAME_SECONDS = executionTimeFrame;
         BASE_STAKE_AMOUNT = baseStakeAmount;
         MAXIMUM_EXECUTION_POWER = maximumPower;
@@ -135,6 +137,7 @@ contract ExecutionBroker is Transferable {
 
     // Pure functions
 
+    /// @notice Returns the category of an executor, computed from its solving and punishment counters.
     function getExecutorCategory(Executor memory executor) public pure returns (CategoryIdentifiers) {
         uint divider = (executor.timesPunished + executor.inaccurateSolvings) * 50; // * 100 / 2
         divider = divider == 0 ? 1 : divider;
@@ -150,20 +153,23 @@ contract ExecutionBroker is Transferable {
 
     // Public views
 
+    /// @notice Returns the number of requests created so far, not counting the blank request at index 0.
     function requestCount() public view returns (uint) {
         return requests.length - 1;  // The request number 0 is blank
     }
 
+    /// @notice Returns every stored request, including the blank one at index 0.
     function getRequests() public view returns (Request[] memory) {
         return requests;
     }
 
+    /// @notice Returns the addresses of the active executors, as one array per category.
     function getActiveExecutorsList() public view returns (address[][] memory) {
         address[][] memory addresses = new address[][](3);
         uint24 j = 0;
         for (uint8 category = 0; category < 3; category++) {
             addresses[category] = new address[](executorsCollection.executorCategories[uint8(category)].amountOfActiveExecutors);
-            for (uint24 i = 0; i < executorsCollection.executorCategories[uint8(category)].activeExecutors.length; i++) {  // La categoria arranca con un executor nulo, y puede o no tener huecos por ejecutores blockeados o removidos, por eso uso length para recorrer, y no amount que es el numero de efectivos
+            for (uint24 i = 0; i < executorsCollection.executorCategories[uint8(category)].activeExecutors.length; i++) {  // NOTE: a category starts with a null executor and may have gaps left by locked or removed executors, so the loop runs over length and not over amountOfActiveExecutors, which only counts the effective ones
                 if (executorsCollection.executorCategories[uint8(category)].activeExecutors[i].executorAddress != address(0x0)) {
                     addresses[uint8(category)][j] = executorsCollection.executorCategories[uint8(category)].activeExecutors[i].executorAddress;
                     j++;
@@ -173,12 +179,14 @@ contract ExecutionBroker is Transferable {
         return addresses;
     }
 
+    /// @notice Returns the number of active executors across the three categories.
     function getAmountOfActiveExecutors() public view returns (uint) {
         return executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].amountOfActiveExecutors +
             executorsCollection.executorCategories[uint8(CategoryIdentifiers.STANDARD)].amountOfActiveExecutors +
             executorsCollection.executorCategories[uint8(CategoryIdentifiers.LOWEST)].amountOfActiveExecutors;
     }
 
+    /// @notice Returns the number of active executors in the given category or in a higher one.
     function getAmountOfActiveExecutorsWithCriteria(CategoryIdentifiers minimumCategory) public view returns (uint24) {
         uint24 amountOfFittingExecutors = executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].amountOfActiveExecutors;
         if (minimumCategory == CategoryIdentifiers.STANDARD) {
@@ -189,14 +197,17 @@ contract ExecutionBroker is Transferable {
         return amountOfFittingExecutors;
     }
 
+    /// @notice Returns the inactive executor stored for an address, or an empty one if there is none.
     function getInactiveExecutorByAddress(address executorAddress) public view returns (Executor memory) {
         return executorsCollection.inactiveExecutors[executorAddress];
     }
 
+    /// @notice Returns the busy (locked on a request) executor stored for an address, or an empty one if none.
     function getBusyExecutorByAddress(address executorAddress) public view returns (Executor memory) {
         return executorsCollection.busyExecutors[executorAddress];
     }
 
+    /// @notice Returns the index and category of an active executor; reverts if the address is not active.
     function getIndexAndCategoryOfActiveExecutorByAddress(address executorAddress) public view returns (uint, CategoryIdentifiers) {
         if (executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeIndexOf[executorAddress] != 0) {
             return (executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeIndexOf[executorAddress], CategoryIdentifiers.HIGHEST);
@@ -209,6 +220,7 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Returns whether an executor is ACTIVE, INACTIVE or LOCKED; reverts if the address is not registered.
     function getExecutorStateByAddress(address executorAddress) public view returns (ExecutorState executorState) {
         if (executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeIndexOf[executorAddress] != 0 || 
             executorsCollection.executorCategories[uint8(CategoryIdentifiers.STANDARD)].activeIndexOf[executorAddress] != 0 ||
@@ -223,6 +235,7 @@ contract ExecutionBroker is Transferable {
         }
     } 
 
+    /// @notice Returns the executor registered under an address, whatever its state; reverts if there is none.
     function getExecutorByAddress(address executorAddress) public view returns (Executor memory executor) {  
         if (executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeIndexOf[executorAddress] != 0) {
             return executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeExecutors[executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].activeIndexOf[executorAddress]];
@@ -239,13 +252,15 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Returns the entry at a raw index of a category's active array, which may be an empty slot.
     function getActiveExecutorByRelativeIndex(uint index, CategoryIdentifiers category) public view returns (Executor memory executor) {
         return executorsCollection.executorCategories[uint8(category)].activeExecutors[index];
     }
 
+    /// @notice Returns the active executor at a position within a category, skipping the empty slots.
     function getActiveExecutorByRelativePosition(uint position, CategoryIdentifiers category) public view returns (Executor memory executor) {
         uint24 j = 0;
-        for (uint24 i = 0; i < executorsCollection.executorCategories[uint8(category)].activeExecutors.length; i++) {  // i < executorsCollection.executorCategories[uint8(category)].amountOfActiveExecutors.amountOfActiveExecutors
+        for (uint24 i = 0; i < executorsCollection.executorCategories[uint8(category)].activeExecutors.length; i++) {
             if (executorsCollection.executorCategories[uint8(category)].activeExecutors[i].executorAddress == address(0x0)) {
                 continue;
             }
@@ -258,6 +273,7 @@ contract ExecutionBroker is Transferable {
         revert("Position exceeded number of available executors for category");
     }
 
+    /// @notice Returns the active executor at a position counted across HIGHEST, STANDARD and LOWEST, in order.
     function getActiveExecutorByAbsolutePosition(uint position) public view returns (Executor memory executor) {
         if (position < executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].amountOfActiveExecutors) {
             return getActiveExecutorByRelativePosition(position, CategoryIdentifiers.HIGHEST);
@@ -268,13 +284,15 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Returns the price in wei of one unit of execution power, derived from tx.gasprice and never zero.
     function getReferenceExecutionPowerPrice() public view returns (uint) {
         uint16 gasProportionality = 1;
-        return ((tx.gasprice / gasProportionality) | 1); //TODO quizas agregar mas cosas aca, como el gas price, y el ratio de total available executors
+        return ((tx.gasprice / gasProportionality) | 1);
     }
 
     // Open interaction functions
 
+    /// @notice Registers the sender as an active executor; the value sent, at least BASE_STAKE_AMOUNT, is its stake.
     function registerExecutor() public payable {
         require(msg.value >= BASE_STAKE_AMOUNT, "To register an executor you must provide at least the minimum escrow stake amount");
         require(executorsCollection.inactiveExecutors[msg.sender].executorAddress == address(0x0), "The executor is already present, but inactive");
@@ -290,6 +308,7 @@ contract ExecutionBroker is Transferable {
         }));
     }
 
+    /// @notice Moves the sender from active to inactive executor, optionally sending its whole stake back to it.
     function pauseExecutor(bool withrawLockedFunds) public returns (bool) {
         require(getExecutorStateByAddress(msg.sender) == ExecutorState.ACTIVE, "This address does not belong to an active executor");
         bool transferSuccess = true;
@@ -307,6 +326,7 @@ contract ExecutionBroker is Transferable {
         return transferSuccess;
     }
 
+    /// @notice Reactivates the sender's inactive executor; stake plus value sent must reach BASE_STAKE_AMOUNT.
     function activateExecutor() public payable {
         require(executorsCollection.inactiveExecutors[msg.sender].executorAddress == msg.sender, "This address does not belong to a paused executor");
         require(executorsCollection.inactiveExecutors[msg.sender].lockedWei + msg.value >= BASE_STAKE_AMOUNT, "You must provide some Wei to reach the minimum escrow stake amount");
@@ -315,6 +335,8 @@ contract ExecutionBroker is Transferable {
         delete executorsCollection.inactiveExecutors[msg.sender];
     }
 
+    /// @notice Creates a prepaid request and assigns it to an odd number of active executors, locking them.
+    /// @dev Executors of executorCategory or higher are picked deterministically from the caller's randomSeed.
     function submitRequest(string memory inputState, string memory codeReference, uint amountOfExecutors, uint executionPowerPaidFor, uint256 randomSeed, CategoryIdentifiers executorCategory) public payable returns (uint) {
         referenceExecutionPowerPriceCache = getReferenceExecutionPowerPrice();
         require(amountOfExecutors % 2 == 1, "You must choose an odd amount of executors");
@@ -326,12 +348,13 @@ contract ExecutionBroker is Transferable {
         return _submitRequest(msg.sender, referenceExecutionPowerPriceCache, executionPowerPaidFor, inputState, codeReference, amountOfExecutors, randomSeed, executorCategory);
     }
 
+    // NOTE: rotateExecutors and truncateExecutors are disabled in this version of the contract; the code is kept for reference.
     /*function rotateExecutors(uint requestID, uint256 randomSeed, CategoryIdentifiers category) public returns (bool transferSuccess) {
         uint initialGas = gasleft();
         require(requests[requestID].clientAddress == msg.sender, "You cant rotate a request that was not made by you");
         require(requests[requestID].submissionsLocked == false, "All executors for this request have already delivered");
         uint8 amountOfPunishedExecutors = 0;
-        uint[] memory punishedExecutorsTaskIDs = new uint[](taskAssignmentsMap[requestID].length);  // Me van a quedar algunos en cero capaz, no importa
+        uint[] memory punishedExecutorsTaskIDs = new uint[](taskAssignmentsMap[requestID].length);  // Some entries may stay at zero; that is fine
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
             if (!taskAssignmentsMap[requestID][i].submitted && block.timestamp >= (taskAssignmentsMap[requestID][i].timestamp + EXECUTION_TIME_FRAME_SECONDS)) {
                 punishedExecutorsTaskIDs[amountOfPunishedExecutors++] = i;
@@ -340,12 +363,11 @@ contract ExecutionBroker is Transferable {
         if (amountOfPunishedExecutors == 0) {
             return false;
         }
-        //TODO check all uint types, google if they are cheaper, include in thesis
         uint24 amountOfAvailableExecutorsFittingCriteria = getAmountOfActiveExecutorsWithCriteria(category);
         uint24 effectiveAmountOfPunishedExecutors = amountOfAvailableExecutorsFittingCriteria > amountOfPunishedExecutors ? amountOfPunishedExecutors : amountOfAvailableExecutorsFittingCriteria;
         address[] memory punishedExecutorsAddresses = new address[](effectiveAmountOfPunishedExecutors);
         uint24 ceiling = amountOfAvailableExecutorsFittingCriteria;
-        for (uint8 i = 0; i < effectiveAmountOfPunishedExecutors; i++) {  // Si la cantidad efectiva es menor a la cantidad total, solo roto los primeros
+        for (uint8 i = 0; i < effectiveAmountOfPunishedExecutors; i++) {  // If the effective amount is lower than the total, only the first ones are rotated
             uint taskIndex = punishedExecutorsTaskIDs[i];
             punishedExecutorsAddresses[i] = taskAssignmentsMap[requestID][taskIndex].executorAddress;
             taskAssignmentsMap[requestID][taskIndex].executorAddress = _getAndReserveActiveExecutorByAbsolutePosition(randomSeed % ceiling, requestID, i);
@@ -357,12 +379,12 @@ contract ExecutionBroker is Transferable {
         if (effectiveAmountOfPunishedExecutors == 0) {
             return false;
         }
-        return _punishmentRound(requestID, PunishmentCase.REGULAR, initialGas, effectiveAmountOfPunishedExecutors, punishedExecutorsAddresses, 0);  // aca no hay refund porque se rotan? a menos que no haya suficientes, pero si no hay suficientes available se espera, no se rota asique no hay refund regardless
+        return _punishmentRound(requestID, PunishmentCase.REGULAR, initialGas, effectiveAmountOfPunishedExecutors, punishedExecutorsAddresses, 0);  // No refund here: the executors are replaced, and when too few are available the request waits instead of rotating
     }
 
     function truncateExecutors(uint requestID) public returns (bool transferSuccess) {
         uint initialGas = gasleft();
-        require(requests[requestID].clientAddress == msg.sender, "You cant truncate a request that was not made by you"); //TODO test in python
+        require(requests[requestID].clientAddress == msg.sender, "You cant truncate a request that was not made by you");
         require(requests[requestID].submissionsLocked == false, "All executors for this request have already delivered");
         uint amountOfPunishedExecutors = 0;
         address[] memory punishedExecutorsAddresses = new address[](taskAssignmentsMap[requestID].length);
@@ -371,10 +393,10 @@ contract ExecutionBroker is Transferable {
                 if (block.timestamp >= (taskAssignmentsMap[requestID][i].timestamp + EXECUTION_TIME_FRAME_SECONDS)) {
                     punishedExecutorsAddresses[amountOfPunishedExecutors++] = taskAssignmentsMap[requestID][i].executorAddress;
                     delete taskAssignmentsMap[requestID][i];
-                    taskAssignmentsMap[requestID][i].submitted = true;  // Para que no obstruya la liberacion
-                    taskAssignmentsMap[requestID][i].liberated = true;  // Para que no obstruya el cierre
+                    taskAssignmentsMap[requestID][i].submitted = true;  // So that it does not block the liberation
+                    taskAssignmentsMap[requestID][i].liberated = true;  // So that it does not block the closing
                 } else {
-                    revert("There are still some unexpired executors who have not delivered"); //TODO test in python. Esto seria si los trunca de entrada, o si primero los rota y despues los trunca rapido, testear ambos casos
+                    revert("There are still some unexpired executors who have not delivered");
                 }
             }
         }
@@ -383,13 +405,14 @@ contract ExecutionBroker is Transferable {
             return false;
         }
 
-        requests[requestID].submissionsLocked = true; //TODO test in python
+        requests[requestID].submissionsLocked = true;
         
-        uint refundAmount = requests[requestID].executionPowerPrice * requests[requestID].executionPowerPaidFor * amountOfPunishedExecutors; // porque en close request solo hago refund por los marcados pero no los truncados
+        uint refundAmount = requests[requestID].executionPowerPrice * requests[requestID].executionPowerPaidFor * amountOfPunishedExecutors; // _closeRequest only refunds for the marked executors, not for the truncated ones
         return _punishmentRound(requestID, PunishmentCase.REGULAR, initialGas, amountOfPunishedExecutors, punishedExecutorsAddresses, refundAmount);
     }*/
 
-    //TODO fijarse que capaz un ejecutor truncado o un ejecutor marcado capaz todavia puede submitear o liberar????? mirar que onda las banderas y los index cacheados en el executor en si
+    /// @notice Stores the sender's commitment for its assigned request; the last commitment locks the submissions.
+    /// @dev The commitment must be keccak256(abi.encode(result, salt)), with result.issuer set to the sender.
     function submitSignedResultHash(uint requestID, bytes32 signedResultHash) public {
         Executor memory executor = getExecutorByAddress(msg.sender);
         require(executor.assignedRequestID == requestID, "You must be assigned to the provided request to submit a result hash");
@@ -400,7 +423,7 @@ contract ExecutionBroker is Transferable {
         taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].submitted = true;
         emit resultSubmitted(requestID, msg.sender);
 
-        // if last one, mark request as submitted? do something else like start the escrow? SI ES EL ULTIMO SOLO MARCO COMO SUBMITED, REQUISITO PARA LIBERATE RESULT. POR LO QUE IMPLICITAMENTE ARRANCA EL ESCROW, Y AHI VAN POSTULANDO LOS RESULTADOS. Y EN EL LIBERATE RESULTS, SI ES EL ULTIMO, SE GENERA LA PAGA Y LIBERAN LOS STAKES CLIENT&EXECUTOR, O SI PASA CIERTO TIEMPO, EL CLIENTE PUEDE TRUNCAR LA LIBERACION PARA RETIRAR SU STAKE, Y LOS QUE NO HAYAN LIBERADO LA COMEN
+        // NOTE: the last submission only marks the request as submissions locked, which liberateResult requires. This implicitly starts the escrow, during which the executors post their results. In liberateResult, the last liberation triggers the payments and unlocks the executors. Letting the client force the liberation after some time is not implemented
         bool lastOne = true;
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
             if (!taskAssignmentsMap[requestID][i].submitted) {
@@ -413,15 +436,17 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Reveals the sender's result and salt once submissions are locked; the last reveal settles the request.
+    /// @dev Returns false instead of reverting on a commitment mismatch; that executor is punished at settlement.
     function liberateResult(uint requestID, Result memory result, bytes32 salt) public returns (bool) {
         uint initialGas = gasleft();
         Executor memory executor = getExecutorByAddress(msg.sender);
-        require(requests[requestID].closed == false, "This request has already been closed"); //TODO test in python
+        require(requests[requestID].closed == false, "This request has already been closed"); // NOTE: this revert is not covered by the Python tests
         require(executor.assignedRequestID == requestID, "You must be assigned to the provided request to liberate the result");
         require(taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].submitted == true, "You must first submit a signed result hash before you can liberate it");
         require(requests[requestID].submissionsLocked == true, "You must wait until all submissions for this request have been locked");
         require(taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].liberated == false, "The result for this request, for this executor, has already been liberated");        
-        // TODO test in python
+        // NOTE: the following check is not covered by the Python tests
         require(result.issuer == msg.sender, "The issuer of the sent result does not match the transaction sender");
         
         bool hashMatched;
@@ -432,7 +457,7 @@ contract ExecutionBroker is Transferable {
             taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].result = result;
         } else {
             hashMatched = false;
-            // Dejo el result.issuer en cero, forzando un castigo al ser ignorado por el majority detector en _closeRequest. Este castigo es peor que ser truncado como ejecutor
+            // NOTE: result.issuer is left at zero, so the majority detector in _closeRequest ignores this result and the executor gets punished. This punishment is harsher than being truncated as an executor
         }
         taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].liberated = true;
 
@@ -443,10 +468,10 @@ contract ExecutionBroker is Transferable {
                 break;
             }
         }
-        if (lastOne) { // TODO Hacer que el cliente ponga una prima para devolverle el gas al ultimo ejecutor en liberar, que es el que paga toda esta logica extra. El resto debe estar contemplado en el pago. TAMBIEN DEVOLVER DICHA PRIMA AL FINAL DE ESTA FUNCION, SI Y SOLO SI EL ULTIMO FUE ACCURATE, naah mejor devolver la prima siempre. Hacer que la prima sea bastante grande, y se le devuelve la diferencia al cliente
+        if (lastOne) { // NOTE: the last executor to liberate pays the gas of all the extra logic below and is not compensated for it; a premium funded by the client to refund that gas is not implemented
             uint markedCount = 0;
             uint nonTruncatedExecutors = 0;
-            address[] memory executorsMarked = new address[](taskAssignmentsMap[requestID].length);  // Para los castigos de aca y de close, uso address[] en vez de taskAssignmentIDs porque ya no me interesa el task assignment, ya que la request se va a cerrar
+            address[] memory executorsMarked = new address[](taskAssignmentsMap[requestID].length);  // NOTE: the punishments here and in _closeRequest use address[] instead of task assignment IDs, because the task assignment no longer matters once the request is going to be closed
             for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
                 if (taskAssignmentsMap[requestID][i].executorAddress != address(0x0)) {
                     nonTruncatedExecutors++;
@@ -464,18 +489,18 @@ contract ExecutionBroker is Transferable {
         return hashMatched;
     }
 
+    // NOTE: forceResultLiberation is disabled in this version of the contract; the code is kept for reference.
     /*function forceResultLiberation(uint requestID) public {
         uint initialGas = gasleft();
-        require(requests[requestID].closed == false, "This request has already been closed"); //TODO test in python
-        require(requests[requestID].clientAddress == msg.sender, "You cant force the liberation of a request that was not made by you"); //TODO test in python
+        require(requests[requestID].closed == false, "This request has already been closed");
+        require(requests[requestID].clientAddress == msg.sender, "You cant force the liberation of a request that was not made by you");
         require(requests[requestID].submissionsLocked == true, "There are still executors who have not posted their results");
-        //TODO check at least one liberated
-        //maybe once submissionsLocked is set to true, I need a submissionsLocked timestamp to check if i can truncateliberation yet or not TODO
+        // NOTE: this would need a timestamp taken when submissionsLocked is set, to check whether the liberation can be forced yet
         
         uint amountOfValidSubmissions = 0;
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
             if (taskAssignmentsMap[requestID][i].result.issuer == address(0x0)) {
-                taskAssignmentsMap[requestID][i].liberated = true;  // Los libero pero les dejo el resultado en cero, forzando el castigo en close request
+                taskAssignmentsMap[requestID][i].liberated = true;  // Marked as liberated with an empty result, which forces the punishment in _closeRequest
             } else {
                 amountOfValidSubmissions++;
             }
@@ -484,7 +509,6 @@ contract ExecutionBroker is Transferable {
         _closeRequest(requestID, initialGas);
     }*/
 
-    //TODO puedo hacer que el precio del executionpower sea inversamente proporsional a la cantidad de ejecutores activos, uso tx.gasprice? YA CONFIRME QUE SI EXISTE
     // Private Functions
 
     function _getAndReserveActiveExecutorByAbsolutePosition(uint position, uint requestID, uint8 taskAssignmentIndex) private returns (address) {
@@ -549,7 +573,7 @@ contract ExecutionBroker is Transferable {
         uint8[] memory indexes = new uint8[](taskAssignmentsMap[requestID].length);
         uint8[] memory appearences = new uint8[](taskAssignmentsMap[requestID].length);
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
-            if (taskAssignmentsMap[requestID][i].result.issuer == address(0x0)) {  // Estos son los truncados o marcados para ser castigados
+            if (taskAssignmentsMap[requestID][i].result.issuer == address(0x0)) {  // These are the truncated executors or the ones marked to be punished
                 continue;
             }
             for (uint8 j = 0; j <= i; j++) {
@@ -567,12 +591,12 @@ contract ExecutionBroker is Transferable {
         uint8 assignmentIndexOfMaximum = 0;
         uint8 appearenceIndexOfMaximum = 0;
         for (uint8 i = 0; i < appearences.length; i++) {
-            if (appearences[i] > appearences[appearenceIndexOfMaximum]) {  // Si hay empate, que gane el primero
+            if (appearences[i] > appearences[appearenceIndexOfMaximum]) {  // On a tie, the first one wins
                 appearenceIndexOfMaximum = i;
                 assignmentIndexOfMaximum = indexes[i];
             }
         }
-        // Jamas se deberia dar que haya cero appearrances de todos, por el chequeo de validSubmissionsPresent
+        // NOTE: all the appearances being zero should never happen, because liberateResult only calls this function when there is at least one valid submission
 
         // Result posting
         requests[requestID].result = taskAssignmentsMap[requestID][assignmentIndexOfMaximum].result;
@@ -587,7 +611,7 @@ contract ExecutionBroker is Transferable {
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
             if (taskAssignmentsMap[requestID][i].unsignedResultHash == hashes[appearenceIndexOfMaximum]) {
                 executorsToBeRewarded[rewardedCount++] = taskAssignmentsMap[requestID][i].executorAddress;
-            } else if (taskAssignmentsMap[requestID][i].executorAddress != address(0x0)) {  // Aca gracias a esta condicion agarro a los marcados para punished pero no a los truncados
+            } else if (taskAssignmentsMap[requestID][i].executorAddress != address(0x0)) {  // This condition catches the executors marked to be punished, but not the truncated ones
                 executorsToBePunished[punishedCount++] = taskAssignmentsMap[requestID][i].executorAddress;
             }
         }
@@ -608,11 +632,11 @@ contract ExecutionBroker is Transferable {
     function _punishmentRound(uint requestID, PunishmentCase punishmentCase, uint initialGas, uint punishedCount, address[] memory executorsToBePunished, uint refundAmount) private returns (bool transferSuccess) {
         uint loopGasOverhead;
         if (punishmentCase == PunishmentCase.INACCURATE_SOLVING) {
-            loopGasOverhead = 1; // TODO lo puedo hacer constante regardless del caso?
+            loopGasOverhead = 1; // NOTE: placeholder value, not measured; both cases currently use the same one
         } else {  // PunishmentCase.REGULAR
-            loopGasOverhead = 1; // TODO
+            loopGasOverhead = 1; // NOTE: placeholder value, not measured
         }
-        uint constantGasOverhead = 12345; // TODO
+        uint constantGasOverhead = 12345; // NOTE: placeholder value, not measured
         uint estimatedGasSpent = ((initialGas - gasleft()) + ((PUNISH_GAS + loopGasOverhead) * punishedCount) + constantGasOverhead) * tx.gasprice;  // This is just an aproximation, make it generous to favor the client
         uint punishAmount = estimatedGasSpent / punishedCount;
         for (uint8 i = 0; i < punishedCount; i++) {

@@ -10,6 +10,7 @@ import time
 
 
 class TestExecutor:
+    """Tests the executor side of the broker: accepting, submitting, confirming, challenging and claiming."""
     def setup(self):
         self.reference_gas_price = 58160642908  # 58 GWei
 

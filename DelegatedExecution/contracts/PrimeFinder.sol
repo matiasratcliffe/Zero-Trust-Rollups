@@ -5,6 +5,7 @@ pragma solidity >=0.7.0 <0.9.0;
 import "./BaseClient.sol";
 
 
+/// @notice Sample client that has primes searched off-chain in batches and stores them on-chain.
 contract PrimeFinder is BaseClient {
 
     uint[] public PRIMES;
@@ -17,14 +18,18 @@ contract PrimeFinder is BaseClient {
         PRIMES.push(2);
     }
 
+    /// @notice Returns all the primes stored so far.
     function getPrimes() public view returns (uint[] memory) {
         return PRIMES;
     }
 
+    /// @notice Returns how many primes are stored so far.
     function getPrimesLength() public view returns (uint) {
         return PRIMES.length;
     }
 
+    /// @notice Runs function 1 (primes in a range) or 2 (primality of a number); other IDs give empty output.
+    /// @dev Function 1 output is the packed primes found, followed by the first odd number left untested.
     function clientLogic(ClientInput calldata input) external override pure returns (bytes memory) {
         bytes memory output = "";
         if (input.functionToRun == 1) { output = getPrime(input.data); }
@@ -66,12 +71,15 @@ contract PrimeFinder is BaseClient {
         return true;
     }
 
+    /// @notice Returns the input struct layout of function 1 or 2, and reverts for any other ID.
     function getInputStructure(uint functionID) external override pure returns (string memory) {
         if (functionID == 1) { return "{uint256 startPoint; uint256 batchSize;}"; }
         else if (functionID == 2) { return "{uint256 number;}"; }
         else { revert("Invalid function ID"); }
     }
 
+    /// @notice Stores the primes of a function 1 result and, if enabled, submits a request for the next batch.
+    /// @dev Reverts unless the contract holds at least 10000 gwei. The last word is stored only if it is prime.
     function processResult(bytes memory result) public override onlyClient {
         require(address(this).balance >= 10000 gwei, "Insufficient funds");
         uint256 value;
@@ -93,6 +101,7 @@ contract PrimeFinder is BaseClient {
         }
     }
 
+    /// @notice Turns the automatic submission of follow-up requests on or off and returns the new state.
     function togglePostProcessing() external onlyOwner returns (bool) {
         postProcessingEnabled = postProcessingEnabled ? false : true;
         return postProcessingEnabled;

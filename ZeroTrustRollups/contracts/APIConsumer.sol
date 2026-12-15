@@ -12,11 +12,12 @@ struct Input {
     string apiIdentifier;
 }
 
-struct APIResponse { //TODO pasar estas esctructuras al provider? o la funcion de getinputdatastructure a algun lugar accesible por APIOracle python
+struct APIResponse {
     bytes response;
     bytes signature;
 }
 
+/// @notice Sample API oracle client: accepts a response only if the API's registered address signed it.
 contract APIConsumer is BaseClient {
 
     APIProvider public provider;
@@ -25,20 +26,25 @@ contract APIConsumer is BaseClient {
         provider = APIProvider(apiProviderAddress);
     }
 
+    /// @notice Submits an API request to the broker with no post-processing gas; owner only.
     function submitRequest(uint payment, bytes memory input) public onlyOwner payable returns (uint) {
         return super.submitRequest(payment, input, 0);
     }
 
+    /// @notice Returns whether the response was signed by the address registered for the requested API.
+    /// @dev Reverts if the API identifier is not registered or the signature is not 65 bytes long.
     function checkResult(bytes calldata inputData, bytes calldata resultData) external override view returns (bool) {
         Input memory input = abi.decode(inputData, (Input));
         APIResponse memory apiResponse = abi.decode(resultData, (APIResponse));
         return _verifySignature(apiResponse, provider.getAddress(input.apiIdentifier));
     }
 
+    /// @notice Returns the field layout of the request input, parsed off-chain to encode and decode it.
     function getInputDataStructure() external override pure returns (string memory) {
         return "{string apiIdentifier;}";
     }
 
+    /// @notice Returns the field layout of the result, parsed off-chain to encode and decode it.
     function getResultDataStructure() external override pure returns (string memory) {
         return "{bytes response; bytes signature;}";
     }

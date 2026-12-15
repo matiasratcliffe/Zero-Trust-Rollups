@@ -9,6 +9,7 @@ from os import urandom
 import pytest
 
 class TestExecutor:
+    """Tests of the executor side: registration, pausing, hash submission, result liberation and gas costs."""
     def setup(self):
         pass
 
@@ -354,7 +355,6 @@ class TestExecutor:
             print(line)
 
         raise "interactive console"
-        #TODO ver tema GAS y STAKES
 
     def test_executor_registration_costs(self):
         broker = BrokerFactory.create()

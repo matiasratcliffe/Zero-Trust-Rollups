@@ -3,11 +3,13 @@
 pragma solidity >=0.7.0 <0.9.0;
 
 // This contract is a safeguard to avoid funds being locked in a contract, if the receiver of funds has an error in their receive or fallback function, they can transfer the funds to another account
+/// @notice Pays out ether and credits failed transfers to the recipient so they can be retrieved later.
 contract Transferable {
 
     mapping(address => uint) public weiBalances;
 
     // To be used by consumers to retrieve locked funds
+    /// @notice Sends part of the caller's credited balance to a destination, crediting it there on failure.
     function publicTransferFunds(uint amount, address destination) public returns (bool) {
         require(weiBalances[msg.sender] >= amount, "Sender does not have enough funds");
         weiBalances[msg.sender] -= amount;

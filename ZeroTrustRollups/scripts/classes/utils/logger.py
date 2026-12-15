@@ -2,6 +2,7 @@ from colorama import Fore, Style
 from datetime import datetime
 
 class Logger:
+    """File logger with decorators that trace the calls and return values of methods."""
     colors = Fore
     loggingActive = True
     indentationLevel = 0
@@ -9,6 +10,7 @@ class Logger:
     logsFile = "logs.txt"
 
     def log(message, color=Fore.GREEN, raw=False, logIndentation=None, indentationPattern="| ", logsFile=None, encoding=None):
+        """If logging is active, append the message to the logs file, timestamped and indented unless raw."""
         if encoding == None:
             encoding = Logger.encoding
         if logsFile == None:
@@ -20,10 +22,12 @@ class Logger:
         message = message if raw else f"[{datetime.now().strftime('%m-%d %H:%M:%S')}] {indentation}{message}"
         if Logger.loggingActive:
             with open(logsFile, "a", encoding=encoding) as f:
-                f.write(color + message)  # [console]::bufferwidth = 327;cls;Get-Content -Encoding UTF8 -Path "logs.txt" -Wait
+                f.write(color + message)  # To follow the log from PowerShell: [console]::bufferwidth = 327;cls;Get-Content -Encoding UTF8 -Path "logs.txt" -Wait
     
     def LogClassMethods(color=Fore.WHITE):
+        """Return a class decorator that applies LogMethod to every callable attribute except __str__."""
         def classDecorator(classToDecorate):
+            """Wrap the callable attributes of classToDecorate with LogMethod and return the class."""
             exclusion_list = ["__str__"]
             for name, obj in vars(classToDecorate).items():
                 if name not in exclusion_list and callable(obj):
@@ -32,8 +36,11 @@ class Logger:
         return classDecorator
 
     def LogMethod(methodPrefix='', color=Fore.WHITE):
+        """Return a decorator that logs each call of a method and its return value."""
         def methodDecorator(methodToDecorate):
+            """Return methodToDecorate wrapped with call and return logging."""
             def decoratedMethod(*args, **kwargs):
+                """Log the call, run the method one indentation level deeper and log its return value."""
                 Logger.log(f"┌Called {methodPrefix}{methodToDecorate.__name__} with args: {args} {kwargs}", color=color)
                 Logger.indentationLevel += 1
                 returnVal = methodToDecorate(*args, **kwargs)

@@ -6,6 +6,7 @@ import "./ExecutionBroker.sol";
 import "./Ownable.sol";
 
 
+/// @notice Base for ExecutionBroker clients: submits requests, relays results and runs post-processing.
 abstract contract BaseClient is Ownable {
 
     ExecutionBroker public brokerContract;
@@ -23,12 +24,19 @@ abstract contract BaseClient is Ownable {
         brokerContract = ExecutionBroker(brokerAddress);
     }
 
+    /// @notice Returns whether resultData is a valid result for inputData; the broker pays only if it is.
     function checkResult(bytes calldata inputData, bytes calldata resultData) external virtual view returns (bool);
+    /// @notice Returns the field layout of the request input, parsed off-chain to encode and decode it.
     function getInputDataStructure() external virtual pure returns (string memory);
+    /// @notice Returns the field layout of the result, parsed off-chain to encode and decode it.
     function getResultDataStructure() external virtual returns (string memory);
+    /// @notice Post-processing hook run after a result is accepted; does nothing unless overridden.
+    /// @dev Called only by this contract, from submitResult, with at most the request's postProcessingGas.
     function processResult(bytes calldata resultData) public virtual onlyClient {}
+    /// @notice Computes a result on-chain, for cost comparison only; returns the input unless overridden.
     function resolveOnChain(bytes calldata inputData) public virtual view returns (bytes memory) { /* This is not necessary, and is only used for comparison */ return inputData; }
 
+    /// @notice Submits a request to the broker, paying `payment` wei from this contract; owner only.
     function submitRequest(uint payment, bytes memory input, uint postProcessingGas) public onlyOwner payable returns (uint) {
         return _submitRequest(payment, input, postProcessingGas);
     }
@@ -41,12 +49,15 @@ abstract contract BaseClient is Ownable {
         return requestID;    
     }
 
+    /// @notice Cancels a request that has no executor; the broker refunds its payment here. Owner only.
     function cancelRequest(uint requestID) external onlyOwner {
         brokerContract.cancelRequest(requestID);
     }
 
+    /// @notice Deposits the sent ether in this contract.
     function sendFunds() public payable {}
     
+    /// @notice Sends `value` wei from this contract to the owner; returns whether the transfer succeeded.
     function withdrawFunds(uint value) public onlyOwner returns (bool) {
         require(address(this).balance >= value, "Insufficient funds");
         address payable payee = payable(msg.sender);
@@ -54,6 +65,8 @@ abstract contract BaseClient is Ownable {
         return success;
     }
 
+    /// @notice Relays the executor's result to the broker and, if it is valid, runs processResult.
+    /// @dev A processResult that fails or runs out of gas does not revert; resultPostProcessed reports it.
     function submitResult(uint requestID, bytes calldata result) external returns (bool) {
         require(activeRequestIDs[requestID] == true, "This ID does not belong to an active request within this client");
         Request memory request = brokerContract.getRequest(requestID);
@@ -65,11 +78,12 @@ abstract contract BaseClient is Ownable {
         if (success) {
             activeRequestIDs[requestID] = false;
             bytes memory data = abi.encodeWithSelector(request.client.processResult.selector, result);
-            (bool callSuccess, ) = address(request.client).call{gas: request.postProcessingGas}(data);  // la hago low level porque quiero que la funcion siga aunque falle esto. podria usar un try catch pero paja
+            (bool callSuccess, ) = address(request.client).call{gas: request.postProcessingGas}(data);  // NOTE: low-level call so that this function continues even if post-processing fails; a try/catch would also work
             emit resultPostProcessed(requestID, callSuccess);
         }
         return success;
     }
 
+    /// @notice Accepts plain ether transfers, such as the broker's refunds.
     receive() external payable {}
 }

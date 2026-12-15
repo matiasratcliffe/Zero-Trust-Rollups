@@ -6,11 +6,13 @@ import re
 
 
 class TS3000Miner:
+    """Executor that mines TS3000 key fragments off-chain and submits them through the client."""
     def __init__(self, broker, account):
         self.broker = BrokerFactory.at(address=broker.address)
         self.account = account
     
     def mineFragment(self, requestID, difficulty):
+        """Brute-force the passcode of a request's fragment and return the ABI-encoded result."""
         assert difficulty < 10, "The difficulty is to high to run on this device"
         request = self.broker.requests(requestID).dict()
         TS3000Contract = TS3000.at(self.broker.requests(requestID).dict()["client"])
@@ -22,6 +24,7 @@ class TS3000Miner:
         return encode(["("+",".join(re.findall(memberRegex, TS3000Contract.getResultDataStructure()))+")"], [(fragmentIndex, timestampRestriction, passcode)])
 
     def submitFragmentResult(self, requestID, result):
-        #TODO ahora con el cambio de submitear resultados a traves del client quizas tenga que hacer un low level cal codificando el selector de la funcion. Aunque quizas eso se mas para DelegatedExecution, porque en ZTR cada ejecutor es custom; TODO poner eso en la tesis como desventaja, que cada ejecutor es custom. Also hintear a la idea de que los custom executors pueden escuchar los eventos del cliente mas que los del broker
+        """Submit a mined fragment through the request's TS3000 client and return the transaction."""
+        # NOTE: in this model each executor is specific to its client; this one calls submitResult through the TS3000 ABI
         TS3000Contract = TS3000.at(self.broker.requests(requestID).dict()["client"])
         return TS3000Contract.submitResult(requestID, result, {"from": self.account})

@@ -7,6 +7,7 @@ from scripts.classes.utils.logger import Logger
 
 
 class TestAPIs:
+    """Checks that the API oracle rejects a wrongly signed response and accepts a correctly signed one."""
     def setup(self):
         pass
 
@@ -35,5 +36,4 @@ class TestAPIs:
         assert apiOracle._submitResult(reqID, apiRight.getSignedResponse()) == True
 
     def notest2(self):
-        #apiOracle._resolveRequest(reqID)
         pass    

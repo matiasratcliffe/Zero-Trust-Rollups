@@ -1,78 +1,92 @@
-//programacion
-//estructura de datos
-//seguridad y criptografia
-//economia de la empresa
+// Topics: programming, data structures, security and cryptography, business economics
 
-//Titulo: Off-chain delegated code execution for on-chain code
+// Title: Off-chain delegated code execution for on-chain code
 
-//Objetivo: El objetivo es plantear una alternativa a la ejecucion directa de codigo en blockchains basadas en el protocolo ethereum, valiendose de oraculos y un sistema de incentivos financieros para reducir el costo de la ejecucion de dicho codigo.
+// Objective: to propose an alternative to the direct execution of code on blockchains based on the Ethereum
+// protocol, relying on oracles and a system of financial incentives to reduce the cost of executing that code.
 
-// es un optimistic rollup? comparar con optimism y otras cosas existentes (es diferente porque lo mio esta pensado para alquiler de computo, no simplemente como metodo ahorrativo para dapps)
+// Open question: is this an optimistic rollup? Compare with Optimism and other existing systems (this design
+// differs in that it is meant for renting computation, not simply as a cost-saving method for dapps).
 
-//Analizar las alternativas de ejecucion hoy en dia (local, cloud, blockchain, voluntary computing, ICP?), y exponer virtudes y defectos en cada uno, y una esperanza de en lo que este trabajo podria llegar a culminar
-//Proponer un modelo de ejecucion de codigo con resultados onchain pero ejecucion offchain, reduciendo el costo de gas
+// Analyze the execution alternatives available today (local, cloud, blockchain, volunteer computing, ICP?),
+// presenting the strengths and weaknesses of each one, and what this work could eventually lead to.
+// Propose a model of code execution with on-chain results but off-chain execution, reducing the gas cost.
 
-//El objetivo no es crear un servicio competitivo a nivel mercado, sino mas bien explorar las posibilidades tecnicas de la tecnologia blockchain y los smart contracts
+// The goal is not to create a commercially competitive service, but rather to explore the technical
+// possibilities of blockchain technology and smart contracts.
 
 // SPDX-License-Identifier: GPL-3.0
 
 pragma solidity >=0.7.0 <0.9.0;
 
 
+/// @notice Placeholder contract that holds the early design notes of the Delegated Execution model.
 contract DelegatedExecution {
 
-    // CUIDADO https://solidity-by-example.org/hacks/re-entrancy/
+    // NOTE: beware of re-entrancy: https://solidity-by-example.org/hacks/re-entrancy/
 
-    //struct FuncInput {} // TANTO INITIAL STATE COMO PARAMS DEBERIAN SER UNA CADENA DE BYTES DONDE LOS DATOS ESTEN CODIFICADOS. DEPENDE DEL CLIENTE QUE DECIDE PONER EN CADA UNO, PUEDE EMPAQUETAR TODO EN UNO SOLO Y DEJAR TODO VACIO PERO LA IDEA ES QUE EN STATE CODIFIQUE UN STRUCT QUE ESTE GUARDADO EN SU CONTRATO, Y EN PARAMS QUE SIMPLEMENTE SEAN PARAMETROS PROPUESTOS POR EL OFERENTE (AHI PODRIA CODIFICARSE LOS IDs DE LAS SUBFUNCIONES A EJECUTARSE EN ESA CORRIDA
+    // Function input: both the initial state and the params should be byte strings with the data encoded in
+    // them. It is up to the client what goes in each one: it may pack everything into one and leave the other
+    // empty, but the idea is that the state encodes a struct stored in the client's contract, and the params
+    // are simply parameters proposed by the offerer (the IDs of the sub-functions to run in that execution
+    // could be encoded there).
     
-    //Que el cliente tenga una funcion para hacer oferta!!!!!!!!!!!
+    // The client should have a function to make an offer.
 
-    //FuncState public state; // NO PUEDE HABER ESTADO YA QUE ESO VA EN CONTRA DEL DETERMINISMO DE LA FUNCION PURE
+    // NOTE: the function cannot keep state, since that would go against the determinism of a pure function.
 
-    // Fijo pero revisar si hace falta cambiar (Persistir initial state para que el check sea determinista?)
-    //event funcTransacted(uint256 timestamp, uint256 offerID, address indexed issuer, FuncInput input, FuncState state);
+    // The transaction event is fixed, but review whether it needs to change (persist the initial state so that
+    // the check is deterministic?)
 	// one event per broker interaction?
 
 	// Client Logic
 
-    // Depende del cliente
-    // Que el cliente overridee esta y ahi haga una cadena de ifs y en la data de input ponga un valor para que se elija la funcion a ejecutarse. Es importante que se overridee esta y no usar simplemente encodewithselector porque tiene que ser una funcion "pure"
-    //function funcLogic(FuncInput calldata input) public pure returns (FuncState memory finalState) {return finalState;} 
+    // The logic function depends on the client. The client overrides it with a chain of ifs, and places a value
+    // in the input data that selects the function to run. It is important to override this function rather than
+    // simply use encodeWithSelector, because it has to be a "pure" function.
 
-    // cambiar nombre a stateMap?
-    // NO FIJO (y en el cliente) ya que el cliente puede optar por transformarla en una funcion vacia y mantener un estado implicito
+    // Open question: rename to stateMap?
+    // NOTE: not fixed (it lives in the client), since the client may choose to turn it into an empty function
+    // and keep an implicit state.
     function funcMap() private {}
 
-    // TODO ver que onda el tema de si una ejecucion antigua resulta ser mala. o tema de manipulacion (SI LA EJECUCION ANTIGUA ES MALA Y PASO EL TIEMPO, A MAMARLA. LO UNICO QUE SE PUEDE CORROBORAR AL SOLIDIFICAR UN REQUEST ES SI EL RESULTADO SE PUEDE DECODIFICAR A CIERTO STRUCT)
-    // HACER QUE AL SOLIDIFICAR UNA FUNCION SE LLAME A UNA FUNCION QUE EN BASE CLIENT VA A SER VIRTUAL. ESTA SE PUEDE USAR PARA REGISTRAR OTRA PETICION EN BASE A LOS RESULTADOS, Y SI NO FUNCIONA, QUE SE JODA EL CLIENTE
+    // NOTE: an old execution may turn out to be wrong, or manipulated. If it is wrong and its time window has
+    // passed, nothing can be done about it. The only thing that can be verified when solidifying a request is
+    // whether the result can be decoded into a given struct.
+    // When a request is solidified, a function that is virtual in the base client gets called. It can be used
+    // to register another request based on the results; if it fails, the client bears the consequences.
 }
 
-// Otro mecanismo para evitar los challenges is que sea 100% democratic trust, seria que los ejecutores se registren en el broker,
-// y el broker vaya dispatcheando trabajos, para cada oferta, el cliente provee una clave publica (de un par descartable, aunque se
-// guarda la privada hasta el fin del proceso), y el broker le dispatchea el job a 3 (o N elegido por el cliente) ejecutores.
-// Los ejecutores submitean el encrypt(pubKeyDescartable,concat(resultado,executerAddress)) [lo del concat es para que nadie copie
-// el encryptado]. aca ver si poner un rango de tiempo despues del cual el cliente puede cancelar la oferta si no estan todos los
-// resultados (para eso limitar el N de ejecutores, porque si el cliente pone 1000 ejecutores, obvio que no va a estar y puede
-// retirarse. pensandolo mejor, que si por lo menos 3 ejecutores submitearon, que el cliente no se pueda retirar?) ver punishment
-// para ejecutores lentos. el punishment para ejecutores incorrectos es el gas que pagan para submitear (y reputacion que le baja la
-// prioridad de ser seleccionados?). cuestion, una vez estan todos los submit, el cliente revela la private key (usar escrow logic de
-// fondos lockeados para que el cliente no se haga el rata) y ahi ver cual es la moda en los resultados y tomar ese, repartiendo la
-// prima entre los buenos ejecutores
-// una mejora que puede tener este es que solo se publiquen los hashes del codigo y una referencia o alguna forma super comprimida del
-// codigo, asi deployar ClientImplementation no es tan caro. Es mas, capaz que ni hace falta una clase client, y puedo tomar varios
-// lenguajes de programacion... PENSALDOLO MEJOR, TIENE QUE SER DETERMINISTA EL RESULTADO, ASIQUE CUIDADO CON ESO
-// Ooooo, podria ser que dependa del ejecutor darse cuenta si la funcion es determinista o no, y en base a eso aceptar o no, pero eso me
-// forzaria a cambiar el sistema de dispatch por un sistema de oferta y demanda (parecido al primer modelo).
-// Hacer que la ejecucion sea en 2 partes sino: primero la parte determinista, que se submitea, y segundo, en base al resultado, la parte
-// de calls a apis, etc, tipo con oraculos o incluso submitear otro job. la estructura de return del determinista puede ser:
+// Another mechanism to avoid challenges, based on 100% democratic trust: executors register with the broker and
+// the broker dispatches the jobs. For each offer the client provides a public key (from a disposable pair, whose
+// private key it keeps until the end of the process), and the broker dispatches the job to 3 executors (or N,
+// chosen by the client). The executors submit encrypt(disposablePubKey, concat(result, executorAddress)); the
+// concat prevents anyone from copying the ciphertext. Consider a time range after which the client can cancel
+// the offer if not all the results are in (this requires limiting the N of executors: if the client asks for
+// 1000 executors, they will obviously not all be in and the client could withdraw; alternatively, if at least 3
+// executors have submitted, the client cannot withdraw?). Consider a punishment for slow executors. The
+// punishment for incorrect executors is the gas they pay to submit (and a reputation that lowers their priority
+// of being selected?). Once all the submissions are in, the client reveals the private key (use escrow logic
+// with locked funds so that the client cannot withhold payment), the mode of the results is taken as the
+// result, and the premium is split among the correct executors.
+// A possible improvement is to publish only the hashes of the code and a reference to it, or some highly
+// compressed form of it, so that deploying ClientImplementation is not as expensive. A client class might not
+// even be needed, and several programming languages could be supported. NOTE: the result has to be
+// deterministic, so this needs care.
+// Alternatively, it could be up to the executor to determine whether the function is deterministic and accept
+// or not based on that, but that would force replacing the dispatch system with a supply and demand system
+// (similar to the first model).
+// Otherwise, split the execution in 2 parts: first the deterministic part, which is submitted, and second,
+// based on the result, the part with calls to APIs, etc., for example with oracles or even submitting another
+// job. The return structure of the deterministic part can be:
 // { 
 //      data: bytes,
 //      oracleCalls: [...],
 //      contractCalls: [...]
 // }
-// y eso submitean los ejecutores, y despues depende del cliente ejecutar la funcion "procesarResultado" que hace las oracle calls (plug api registration with double key) y las
-// contract calls OnChain. Aca ver que onda con las contract calls ejecutadas en "procesarResultado" vs la RequestChain nativa del baseClient
+// That is what the executors submit, and it is then up to the client to run the "processResult" function, which
+// makes the oracle calls (plug api registration with double key) and the contract calls on-chain. Open
+// question: how the contract calls run in "processResult" relate to the native RequestChain of the base client.
 
-// TODO hacer contrato executor, ya para la segunda parte
-// la segunda parte me saca la necesidad de el gas massive challenge
-// la tercera parte me saca la necesidad de multiples executors, dando nacimiento a los Zero Trust rollups
+// NOTE: the second part removes the need for the gas-intensive challenge.
+// NOTE: the third part removes the need for multiple executors, giving rise to the Zero Trust Rollups.

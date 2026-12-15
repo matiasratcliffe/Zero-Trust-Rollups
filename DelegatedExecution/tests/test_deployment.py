@@ -7,6 +7,7 @@ from brownie import network
 
 
 class TestDeployment:
+    """Checks that accounts, the broker and a client can be obtained on the active network."""
     def setup(self):
         pass
 

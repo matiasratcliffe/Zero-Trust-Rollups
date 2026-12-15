@@ -7,6 +7,7 @@ from random import randint
 
 
 class TestOnchainTS3000:
+    """Measures and prints the gas cost of finding the passcodes entirely on-chain with OnchainTS3000."""
     def setup(self):
         pass
 

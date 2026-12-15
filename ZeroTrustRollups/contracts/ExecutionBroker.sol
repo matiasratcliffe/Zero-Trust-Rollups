@@ -9,7 +9,7 @@ import "./BaseClient.sol";
 struct Request {
     uint id;  // Index, for unicity when raw comparing
     bytes input;
-    uint payment; // In Wei; deberia tener en cuenta el computo y el gas de las operaciones de submit y claim
+    uint payment; // In Wei. NOTE: should cover the executor's computation and the gas of its transactions
     uint postProcessingGas;
     BaseClient client;
     address executor;
@@ -19,10 +19,11 @@ struct Request {
 }
 
 
+/// @notice Holds requests, payments and stakes, and pays an executor when the client validates its result.
 contract ExecutionBroker is Transferable {
 
     uint public ACCEPTANCE_GRACE_PERIOD;  // = 3600 seconds
-    uint public ACCEPTANCE_STAKE;  //TODO ver si vale la pena lo del porcentaje, capaz hago la stake mas chica pero hago que se pierda el 100% de la stake si la caga
+    uint public ACCEPTANCE_STAKE;
 
     Request[] public requests;
 
@@ -42,26 +43,29 @@ contract ExecutionBroker is Transferable {
 
     // Public views
 
+    /// @notice Returns the number of requests created so far.
     function requestCount() public view returns (uint) {
         return requests.length;
     }
 
+    /// @notice Returns every request, open or closed.
     function getRequests() public view returns (Request[] memory) {
         return requests;
     }
 
+    /// @notice Returns the request with the given ID.
     function getRequest(uint requestID) public view returns (Request memory) {
         return requests[requestID];
     }
 
     // Restricted interaction functions
 
+    /// @notice Creates a request for the calling client, paid with the sent ether, and returns its ID.
     function submitRequest(bytes calldata input, uint postProcessingGas) public payable returns (uint) {
-        //require(msg.value > postProcessingGas * tx.gasprice, "The post processing gas cannot takeup all of the supplied ether");
         Request memory request = Request({
             id: requests.length,
             input: input,
-            payment: msg.value,  // aca esta incluido el post processing gas, para evitar tener que devolver aparte
+            payment: msg.value,  // NOTE: includes the post-processing gas, to avoid having to refund it separately
             postProcessingGas: postProcessingGas,
             client: BaseClient(payable(msg.sender)),
             executor: address(0x0),
@@ -74,6 +78,7 @@ contract ExecutionBroker is Transferable {
         return request.id;
     }
 
+    /// @notice Closes a request that has no executor and refunds its payment; only its client can call it.
     function cancelRequest(uint requestID) public returns (bool) {
         require(!requests[requestID].closed, "The request is closed");
         require(msg.sender == address(requests[requestID].client), "You cant cancel a request that was not made by you");
@@ -86,11 +91,14 @@ contract ExecutionBroker is Transferable {
 
     // Open interaction functions
 
+    /// @notice Emits requestCreated again for a request that has no executor.
     function publicizeRequest(uint requestID) public {  // This is to re emit the event In case the request gets forgotten
         require(requests[requestID].executor == address(0x00), "You cant publicize a taken request");
         emit requestCreated(requestID, requests[requestID].payment);
     }
 
+    /// @notice Makes the caller the executor of an open request; the value sent must be ACCEPTANCE_STAKE.
+    /// @dev Replaces an acceptance older than the grace period; that executor gets back 95% of its stake.
     function acceptRequest(uint requestID) public payable {
         // what if Request does not exist? what happens to the funds? IF YOU TRY TO ACCESS AN INVALID INDEX IN AN ARRAY, THE FUNCTION GETS REVERTED AND FUNDS RETURNED TOGETHER WITH SPARE GAS (BUT NOT ALREADY CONSUMED GAS)
         // what happens to the funds if one of the requires fail? THEY GET RETURNED
@@ -107,19 +115,23 @@ contract ExecutionBroker is Transferable {
         emit requestAccepted(requestID, msg.sender);
     }
 
+    /// @notice Lets the executor give up a request: it gets back 95% of the stake and the client gets 5%.
     function cancelAcceptance(uint requestID) public {
         require(requests[requestID].executor != address(0x0), "There is no acceptor for the provided requestID");
         require(requests[requestID].closed == false, "This request is closed");
         require(requests[requestID].executor == msg.sender, "You cant cancel an acceptance that does not belong to you");
         requests[requestID].executor = address(0x0);
-        bool transferSuccess = _internalTransferFunds((ACCEPTANCE_STAKE*95)/100, msg.sender);  // Devolver un 95% del stake
+        bool transferSuccess = _internalTransferFunds((ACCEPTANCE_STAKE*95)/100, msg.sender);  // Return 95% of the stake
         emit acceptanceCancelled(requestID, requests[requestID].executor, transferSuccess);
         _internalTransferFunds((ACCEPTANCE_STAKE*5)/100, address(requests[requestID].client));
     }
 
+    /// @notice Closes the request and pays the executor if the client's checkResult accepts the result.
+    /// @dev Callable only by the request's client. A rejected result reopens the request and returns false.
     function submitResult(uint requestID, bytes calldata result) external returns (bool) {
-        // para evitar que le roben el resultado, puede subirlo encriptado y posteriormente subir la clave de decrypt, NAAAA, no es eficiente
-        // pero aca caigo en el mismo dilema, tengo que esperar que pase la clave decrypt y tengo que poner un timer para que no ponga cualquier cosa y se vaya, aunque supongo que no lo quiere hacer porque quiere recuperar la insurance. Entonces capaz saco el tiempo de acceptance time window, y confiar que el tipo va a cumplir porque quiere cobrar, aunque capaz se cuelga y no lo puede resolver, entonces capaz es mejor que se haga con encriptacion? no pero eso no me sirve porque desencriptar es costoso. Mejor le pongo una opcion al tipo para cancelar la aceptacion, y se come el gas pero recupera la prima
+        // NOTE: submitting the result encrypted and revealing the decryption key afterwards, so that it cannot be stolen,
+        // was discarded because decrypting on-chain is expensive. Instead, an executor that cannot deliver can cancel
+        // its acceptance: it loses the gas spent but recovers most of its stake
         require(msg.sender == address(requests[requestID].client), "You can only submit results through the client");
         if (requests[requestID].client.checkResult(requests[requestID].input, result)) {
             requests[requestID].result = result;
@@ -137,13 +149,13 @@ contract ExecutionBroker is Transferable {
         }
     }
 
+    /// @notice Resolves a request on-chain with the client's resolveOnChain, for cost comparison only.
+    /// @dev The broker itself becomes the executor of the request.
     function resolveRequestOnChain(uint requestID) external payable returns (bool) {
         require(msg.value == ACCEPTANCE_STAKE, "Incorrect amount of stake provided");
-        requests[requestID].executor = address(this);//msg.sender;
+        requests[requestID].executor = address(this);
         requests[requestID].acceptedTimestamp = block.timestamp;
         bytes memory result = requests[requestID].client.resolveOnChain(requests[requestID].input);
-        //bytes memory data = abi.encodeWithSelector(requests[requestID].client.submitResult.selector, requestID, result);
-        //(bool callSuccess, ) = address(requests[requestID].client).delegatecall(data);
         return requests[requestID].client.submitResult(requestID, result);
     }
 }
