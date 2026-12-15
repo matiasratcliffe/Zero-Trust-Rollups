@@ -413,7 +413,7 @@ contract ExecutionBroker is Transferable {
         }
     }
 
-    function liberateResult(uint requestID, Result memory result) public returns (bool) {
+    function liberateResult(uint requestID, Result memory result, bytes32 salt) public returns (bool) {
         uint initialGas = gasleft();
         Executor memory executor = getExecutorByAddress(msg.sender);
         require(requests[requestID].closed == false, "This request has already been closed"); //TODO test in python
@@ -425,7 +425,7 @@ contract ExecutionBroker is Transferable {
         require(result.issuer == msg.sender, "The issuer of the sent result does not match the transaction sender");
         
         bool hashMatched;
-        if (keccak256(abi.encode(result)) == taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].signedResultHash) {
+        if (keccak256(abi.encode(result, salt)) == taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].signedResultHash) {
             hashMatched = true;
             result.issuer = address(this);    
             taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].unsignedResultHash = keccak256(abi.encode(result));

@@ -52,7 +52,7 @@ class Executor:
     def _submitSignedHash(self, requestID, resultState=None):
         if resultState == None:
             resultState = self.resultsBuffer[requestID]
-        return self.broker.submitSignedResultHash(requestID, resultState.getHash(), {"from": self.account})
+        return self.broker.submitSignedResultHash(requestID, resultState.getSignedHash(), {"from": self.account})
     
     def _liberateResult(self, requestID):
-        return self.broker.liberateResult(requestID, self.resultsBuffer[requestID].toTuple(), {"from": self.account}) #TODO tx.wait(1)?
+        return self.broker.liberateResult(requestID, self.resultsBuffer[requestID].toTuple(), self.resultsBuffer[requestID].salt, {"from": self.account}) #TODO tx.wait(1)?
