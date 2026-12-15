@@ -1,4 +1,11 @@
 dotenv: .env
+compiler:
+  evm_version: istanbul
+  solc:
+    version: 0.8.23
+    optimizer:
+      enabled: true
+      runs: 200
 #dependencies:
 #  - OpenZeppelin/openzeppelin-contracts@4.9.2
 #compiler:

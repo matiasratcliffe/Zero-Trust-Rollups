@@ -73,10 +73,10 @@ contract TS3000 is BaseClient {
         Result memory result = abi.decode(resultData, (Result));
         keyFragments[result.fragmentIndex].passcode = result.passcode;
         if (result.fragmentIndex == keyFragments.length - 1) {
-            finalKey = keccak256(abi.encode(result.passcode));
+            finalKey = keccak256(abi.encode(keyFragments[result.fragmentIndex].localHash, result.passcode));
             emit keyFullyMined();
         } else {
-            keyFragments[result.fragmentIndex + 1].localHash = keccak256(abi.encode(result.passcode));
+            keyFragments[result.fragmentIndex + 1].localHash = keccak256(abi.encode(keyFragments[result.fragmentIndex].localHash, result.passcode));
             if (postProcessingEnabled) {
                 Input memory input = Input({
                     fragmentIndex: result.fragmentIndex + 1,
