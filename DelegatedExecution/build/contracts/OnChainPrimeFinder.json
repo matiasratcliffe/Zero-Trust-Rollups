@@ -71,21 +71,21 @@
     }
   ],
   "allSourcePaths": {
-    "0": "contracts/OnChainPrimeFinder.sol"
+    "4": "contracts\/OnChainPrimeFinder.sol"
   },
   "ast": {
-    "absolutePath": "contracts/OnChainPrimeFinder.sol",
+    "absolutePath": "contracts\/OnChainPrimeFinder.sol",
     "exportedSymbols": {
       "OnChainPrimeFinder": [
-        130
+        1826
       ]
     },
-    "id": 131,
+    "id": 1827,
     "license": "GPL-3.0",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 1,
+        "id": 1693,
         "literals": [
           "solidity",
           ">=",
@@ -96,7 +96,7 @@
           ".0"
         ],
         "nodeType": "PragmaDirective",
-        "src": "37:31:0"
+        "src": "37:31:4"
       },
       {
         "abstract": false,
@@ -104,25 +104,31 @@
         "canonicalName": "OnChainPrimeFinder",
         "contractDependencies": [],
         "contractKind": "contract",
+        "documentation": {
+          "id": 1694,
+          "nodeType": "StructuredDocumentation",
+          "src": "71:103:4",
+          "text": "@notice Baseline workload that finds and stores primes entirely on-chain, for gas cost comparison."
+        },
         "fullyImplemented": true,
-        "id": 130,
+        "id": 1826,
         "linearizedBaseContracts": [
-          130
+          1826
         ],
         "name": "OnChainPrimeFinder",
-        "nameLocation": "80:18:0",
+        "nameLocation": "183:18:4",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "constant": false,
             "functionSelector": "56147e43",
-            "id": 4,
+            "id": 1697,
             "mutability": "mutable",
             "name": "PRIMES",
-            "nameLocation": "120:6:0",
+            "nameLocation": "223:6:4",
             "nodeType": "VariableDeclaration",
-            "scope": 130,
-            "src": "106:20:0",
+            "scope": 1826,
+            "src": "209:20:4",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -131,18 +137,18 @@
             },
             "typeName": {
               "baseType": {
-                "id": 2,
+                "id": 1695,
                 "name": "uint",
                 "nodeType": "ElementaryTypeName",
-                "src": "106:4:0",
+                "src": "209:4:4",
                 "typeDescriptions": {
                   "typeIdentifier": "t_uint256",
                   "typeString": "uint256"
                 }
               },
-              "id": 3,
+              "id": 1696,
               "nodeType": "ArrayTypeName",
-              "src": "106:6:0",
+              "src": "209:6:4",
               "typeDescriptions": {
                 "typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
                 "typeString": "uint256[]"
@@ -152,23 +158,23 @@
           },
           {
             "body": {
-              "id": 13,
+              "id": 1706,
               "nodeType": "Block",
-              "src": "147:31:0",
+              "src": "250:31:4",
               "statements": [
                 {
                   "expression": {
                     "arguments": [
                       {
                         "hexValue": "32",
-                        "id": 10,
+                        "id": 1703,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "number",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "169:1:0",
+                        "src": "272:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_rational_2_by_1",
                           "typeString": "int_const 2"
@@ -184,32 +190,32 @@
                         }
                       ],
                       "expression": {
-                        "id": 7,
+                        "id": 1700,
                         "name": "PRIMES",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 4,
-                        "src": "157:6:0",
+                        "referencedDeclaration": 1697,
+                        "src": "260:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                           "typeString": "uint256[] storage ref"
                         }
                       },
-                      "id": 9,
+                      "id": 1702,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
-                      "memberLocation": "164:4:0",
+                      "memberLocation": "267:4:4",
                       "memberName": "push",
                       "nodeType": "MemberAccess",
-                      "src": "157:11:0",
+                      "src": "260:11:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_arraypush_nonpayable$_t_array$_t_uint256_$dyn_storage_ptr_$_t_uint256_$returns$__$attached_to$_t_array$_t_uint256_$dyn_storage_ptr_$",
                         "typeString": "function (uint256[] storage pointer,uint256)"
                       }
                     },
-                    "id": 11,
+                    "id": 1704,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -218,20 +224,20 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "157:14:0",
+                    "src": "260:14:4",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_tuple$__$",
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 12,
+                  "id": 1705,
                   "nodeType": "ExpressionStatement",
-                  "src": "157:14:0"
+                  "src": "260:14:4"
                 }
               ]
             },
-            "id": 14,
+            "id": 1707,
             "implemented": true,
             "kind": "constructor",
             "modifiers": [],
@@ -239,76 +245,82 @@
             "nameLocation": "-1:-1:-1",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 5,
+              "id": 1698,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "144:2:0"
+              "src": "247:2:4"
             },
             "returnParameters": {
-              "id": 6,
+              "id": 1699,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "147:0:0"
+              "src": "250:0:4"
             },
-            "scope": 130,
-            "src": "133:45:0",
+            "scope": 1826,
+            "src": "236:45:4",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 22,
+              "id": 1716,
               "nodeType": "Block",
-              "src": "241:30:0",
+              "src": "398:30:4",
               "statements": [
                 {
                   "expression": {
-                    "id": 20,
+                    "id": 1714,
                     "name": "PRIMES",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 4,
-                    "src": "258:6:0",
+                    "referencedDeclaration": 1697,
+                    "src": "415:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                       "typeString": "uint256[] storage ref"
                     }
                   },
-                  "functionReturnParameters": 19,
-                  "id": 21,
+                  "functionReturnParameters": 1713,
+                  "id": 1715,
                   "nodeType": "Return",
-                  "src": "251:13:0"
+                  "src": "408:13:4"
                 }
               ]
             },
+            "documentation": {
+              "id": 1708,
+              "nodeType": "StructuredDocumentation",
+              "src": "287:49:4",
+              "text": "@notice Returns all the primes stored so far."
+            },
             "functionSelector": "6444f114",
-            "id": 23,
+            "id": 1717,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "getPrimes",
-            "nameLocation": "193:9:0",
+            "nameLocation": "350:9:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 15,
+              "id": 1709,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "202:2:0"
+              "src": "359:2:4"
             },
             "returnParameters": {
-              "id": 19,
+              "id": 1713,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 18,
+                  "id": 1712,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 23,
-                  "src": "226:13:0",
+                  "scope": 1717,
+                  "src": "383:13:4",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -317,18 +329,18 @@
                   },
                   "typeName": {
                     "baseType": {
-                      "id": 16,
+                      "id": 1710,
                       "name": "uint",
                       "nodeType": "ElementaryTypeName",
-                      "src": "226:4:0",
+                      "src": "383:4:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "id": 17,
+                    "id": 1711,
                     "nodeType": "ArrayTypeName",
-                    "src": "226:6:0",
+                    "src": "383:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
                       "typeString": "uint256[]"
@@ -337,82 +349,88 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "225:15:0"
+              "src": "382:15:4"
             },
-            "scope": 130,
-            "src": "184:87:0",
+            "scope": 1826,
+            "src": "341:87:4",
             "stateMutability": "view",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 31,
+              "id": 1726,
               "nodeType": "Block",
-              "src": "331:37:0",
+              "src": "547:37:4",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 28,
+                      "id": 1723,
                       "name": "PRIMES",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 4,
-                      "src": "348:6:0",
+                      "referencedDeclaration": 1697,
+                      "src": "564:6:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                         "typeString": "uint256[] storage ref"
                       }
                     },
-                    "id": 29,
+                    "id": 1724,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
-                    "memberLocation": "355:6:0",
+                    "memberLocation": "571:6:4",
                     "memberName": "length",
                     "nodeType": "MemberAccess",
-                    "src": "348:13:0",
+                    "src": "564:13:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 27,
-                  "id": 30,
+                  "functionReturnParameters": 1722,
+                  "id": 1725,
                   "nodeType": "Return",
-                  "src": "341:20:0"
+                  "src": "557:20:4"
                 }
               ]
             },
+            "documentation": {
+              "id": 1718,
+              "nodeType": "StructuredDocumentation",
+              "src": "434:54:4",
+              "text": "@notice Returns how many primes are stored so far."
+            },
             "functionSelector": "cfb1c373",
-            "id": 32,
+            "id": 1727,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "getPrimesLength",
-            "nameLocation": "286:15:0",
+            "nameLocation": "502:15:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 24,
+              "id": 1719,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "301:2:0"
+              "src": "517:2:4"
             },
             "returnParameters": {
-              "id": 27,
+              "id": 1722,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 26,
+                  "id": 1721,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 32,
-                  "src": "325:4:0",
+                  "scope": 1727,
+                  "src": "541:4:4",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -420,10 +438,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 25,
+                    "id": 1720,
                     "name": "uint",
                     "nodeType": "ElementaryTypeName",
-                    "src": "325:4:0",
+                    "src": "541:4:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -432,34 +450,34 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "324:6:0"
+              "src": "540:6:4"
             },
-            "scope": 130,
-            "src": "277:91:0",
+            "scope": 1826,
+            "src": "493:91:4",
             "stateMutability": "view",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 76,
+              "id": 1772,
               "nodeType": "Block",
-              "src": "440:202:0",
+              "src": "765:202:4",
               "statements": [
                 {
                   "assignments": [
-                    41
+                    1737
                   ],
                   "declarations": [
                     {
                       "constant": false,
-                      "id": 41,
+                      "id": 1737,
                       "mutability": "mutable",
                       "name": "i",
-                      "nameLocation": "455:1:0",
+                      "nameLocation": "780:1:4",
                       "nodeType": "VariableDeclaration",
-                      "scope": 76,
-                      "src": "450:6:0",
+                      "scope": 1772,
+                      "src": "775:6:4",
                       "stateVariable": false,
                       "storageLocation": "default",
                       "typeDescriptions": {
@@ -467,10 +485,10 @@
                         "typeString": "uint256"
                       },
                       "typeName": {
-                        "id": 40,
+                        "id": 1736,
                         "name": "uint",
                         "nodeType": "ElementaryTypeName",
-                        "src": "450:4:0",
+                        "src": "775:4:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
@@ -479,26 +497,26 @@
                       "visibility": "internal"
                     }
                   ],
-                  "id": 42,
+                  "id": 1738,
                   "nodeType": "VariableDeclarationStatement",
-                  "src": "450:6:0"
+                  "src": "775:6:4"
                 },
                 {
                   "body": {
-                    "id": 72,
+                    "id": 1768,
                     "nodeType": "Block",
-                    "src": "525:88:0",
+                    "src": "850:88:4",
                     "statements": [
                       {
                         "condition": {
                           "arguments": [
                             {
-                              "id": 62,
+                              "id": 1758,
                               "name": "i",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 41,
-                              "src": "552:1:0",
+                              "referencedDeclaration": 1737,
+                              "src": "877:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
@@ -512,18 +530,18 @@
                                 "typeString": "uint256"
                               }
                             ],
-                            "id": 61,
+                            "id": 1757,
                             "name": "_isPrime",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 129,
-                            "src": "543:8:0",
+                            "referencedDeclaration": 1825,
+                            "src": "868:8:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_function_internal_pure$_t_uint256_$returns$_t_bool_$",
                               "typeString": "function (uint256) pure returns (bool)"
                             }
                           },
-                          "id": 63,
+                          "id": 1759,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -532,31 +550,31 @@
                           "nameLocations": [],
                           "names": [],
                           "nodeType": "FunctionCall",
-                          "src": "543:11:0",
+                          "src": "868:11:4",
                           "tryCall": false,
                           "typeDescriptions": {
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           }
                         },
-                        "id": 71,
+                        "id": 1767,
                         "nodeType": "IfStatement",
-                        "src": "539:64:0",
+                        "src": "864:64:4",
                         "trueBody": {
-                          "id": 70,
+                          "id": 1766,
                           "nodeType": "Block",
-                          "src": "556:47:0",
+                          "src": "881:47:4",
                           "statements": [
                             {
                               "expression": {
                                 "arguments": [
                                   {
-                                    "id": 67,
+                                    "id": 1763,
                                     "name": "i",
                                     "nodeType": "Identifier",
                                     "overloadedDeclarations": [],
-                                    "referencedDeclaration": 41,
-                                    "src": "586:1:0",
+                                    "referencedDeclaration": 1737,
+                                    "src": "911:1:4",
                                     "typeDescriptions": {
                                       "typeIdentifier": "t_uint256",
                                       "typeString": "uint256"
@@ -571,32 +589,32 @@
                                     }
                                   ],
                                   "expression": {
-                                    "id": 64,
+                                    "id": 1760,
                                     "name": "PRIMES",
                                     "nodeType": "Identifier",
                                     "overloadedDeclarations": [],
-                                    "referencedDeclaration": 4,
-                                    "src": "574:6:0",
+                                    "referencedDeclaration": 1697,
+                                    "src": "899:6:4",
                                     "typeDescriptions": {
                                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                                       "typeString": "uint256[] storage ref"
                                     }
                                   },
-                                  "id": 66,
+                                  "id": 1762,
                                   "isConstant": false,
                                   "isLValue": false,
                                   "isPure": false,
                                   "lValueRequested": false,
-                                  "memberLocation": "581:4:0",
+                                  "memberLocation": "906:4:4",
                                   "memberName": "push",
                                   "nodeType": "MemberAccess",
-                                  "src": "574:11:0",
+                                  "src": "899:11:4",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_function_arraypush_nonpayable$_t_array$_t_uint256_$dyn_storage_ptr_$_t_uint256_$returns$__$attached_to$_t_array$_t_uint256_$dyn_storage_ptr_$",
                                     "typeString": "function (uint256[] storage pointer,uint256)"
                                   }
                                 },
-                                "id": 68,
+                                "id": 1764,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": false,
@@ -605,16 +623,16 @@
                                 "nameLocations": [],
                                 "names": [],
                                 "nodeType": "FunctionCall",
-                                "src": "574:14:0",
+                                "src": "899:14:4",
                                 "tryCall": false,
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_tuple$__$",
                                   "typeString": "tuple()"
                                 }
                               },
-                              "id": 69,
+                              "id": 1765,
                               "nodeType": "ExpressionStatement",
-                              "src": "574:14:0"
+                              "src": "899:14:4"
                             }
                           ]
                         }
@@ -626,18 +644,18 @@
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     },
-                    "id": 56,
+                    "id": 1752,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
-                      "id": 54,
+                      "id": 1750,
                       "name": "i",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 41,
-                      "src": "506:1:0",
+                      "referencedDeclaration": 1737,
+                      "src": "831:1:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
@@ -646,38 +664,38 @@
                     "nodeType": "BinaryOperation",
                     "operator": "<",
                     "rightExpression": {
-                      "id": 55,
+                      "id": 1751,
                       "name": "limit",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 34,
-                      "src": "510:5:0",
+                      "referencedDeclaration": 1730,
+                      "src": "835:5:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "src": "506:9:0",
+                    "src": "831:9:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     }
                   },
-                  "id": 73,
+                  "id": 1769,
                   "initializationExpression": {
                     "expression": {
-                      "id": 52,
+                      "id": 1748,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 43,
+                        "id": 1739,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 41,
-                        "src": "471:1:0",
+                        "referencedDeclaration": 1737,
+                        "src": "796:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
@@ -690,57 +708,57 @@
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         },
-                        "id": 51,
+                        "id": 1747,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
                         "leftExpression": {
                           "baseExpression": {
-                            "id": 44,
+                            "id": 1740,
                             "name": "PRIMES",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 4,
-                            "src": "475:6:0",
+                            "referencedDeclaration": 1697,
+                            "src": "800:6:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                               "typeString": "uint256[] storage ref"
                             }
                           },
-                          "id": 49,
+                          "id": 1745,
                           "indexExpression": {
                             "commonType": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 48,
+                            "id": 1744,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
                               "expression": {
-                                "id": 45,
+                                "id": 1741,
                                 "name": "PRIMES",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 4,
-                                "src": "482:6:0",
+                                "referencedDeclaration": 1697,
+                                "src": "807:6:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                                   "typeString": "uint256[] storage ref"
                                 }
                               },
-                              "id": 46,
+                              "id": 1742,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
                               "lValueRequested": false,
-                              "memberLocation": "489:6:0",
+                              "memberLocation": "814:6:4",
                               "memberName": "length",
                               "nodeType": "MemberAccess",
-                              "src": "482:13:0",
+                              "src": "807:13:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
@@ -750,21 +768,21 @@
                             "operator": "-",
                             "rightExpression": {
                               "hexValue": "31",
-                              "id": 47,
+                              "id": 1743,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
                               "kind": "number",
                               "lValueRequested": false,
                               "nodeType": "Literal",
-                              "src": "498:1:0",
+                              "src": "823:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_rational_1_by_1",
                                 "typeString": "int_const 1"
                               },
                               "value": "1"
                             },
-                            "src": "482:17:0",
+                            "src": "807:17:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
@@ -775,7 +793,7 @@
                           "isPure": false,
                           "lValueRequested": false,
                           "nodeType": "IndexAccess",
-                          "src": "475:25:0",
+                          "src": "800:25:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
@@ -785,50 +803,50 @@
                         "operator": "|",
                         "rightExpression": {
                           "hexValue": "31",
-                          "id": 50,
+                          "id": 1746,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
                           "kind": "number",
                           "lValueRequested": false,
                           "nodeType": "Literal",
-                          "src": "503:1:0",
+                          "src": "828:1:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_rational_1_by_1",
                             "typeString": "int_const 1"
                           },
                           "value": "1"
                         },
-                        "src": "475:29:0",
+                        "src": "800:29:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         }
                       },
-                      "src": "471:33:0",
+                      "src": "796:33:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "id": 53,
+                    "id": 1749,
                     "nodeType": "ExpressionStatement",
-                    "src": "471:33:0"
+                    "src": "796:33:4"
                   },
                   "loopExpression": {
                     "expression": {
-                      "id": 59,
+                      "id": 1755,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 57,
+                        "id": 1753,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 41,
-                        "src": "517:1:0",
+                        "referencedDeclaration": 1737,
+                        "src": "842:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
@@ -838,74 +856,80 @@
                       "operator": "+=",
                       "rightHandSide": {
                         "hexValue": "32",
-                        "id": 58,
+                        "id": 1754,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "number",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "522:1:0",
+                        "src": "847:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_rational_2_by_1",
                           "typeString": "int_const 2"
                         },
                         "value": "2"
                       },
-                      "src": "517:6:0",
+                      "src": "842:6:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "id": 60,
+                    "id": 1756,
                     "nodeType": "ExpressionStatement",
-                    "src": "517:6:0"
+                    "src": "842:6:4"
                   },
                   "nodeType": "ForStatement",
-                  "src": "466:147:0"
+                  "src": "791:147:4"
                 },
                 {
                   "expression": {
-                    "id": 74,
+                    "id": 1770,
                     "name": "PRIMES",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 4,
-                    "src": "629:6:0",
+                    "referencedDeclaration": 1697,
+                    "src": "954:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                       "typeString": "uint256[] storage ref"
                     }
                   },
-                  "functionReturnParameters": 39,
-                  "id": 75,
+                  "functionReturnParameters": 1735,
+                  "id": 1771,
                   "nodeType": "Return",
-                  "src": "622:13:0"
+                  "src": "947:13:4"
                 }
               ]
             },
+            "documentation": {
+              "id": 1728,
+              "nodeType": "StructuredDocumentation",
+              "src": "590:104:4",
+              "text": "@notice Appends the primes below limit, starting at the last stored one, and returns the whole list."
+            },
             "functionSelector": "f0fa9be7",
-            "id": 77,
+            "id": 1773,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "findPrimes",
-            "nameLocation": "383:10:0",
+            "nameLocation": "708:10:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 35,
+              "id": 1731,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 34,
+                  "id": 1730,
                   "mutability": "mutable",
                   "name": "limit",
-                  "nameLocation": "402:5:0",
+                  "nameLocation": "727:5:4",
                   "nodeType": "VariableDeclaration",
-                  "scope": 77,
-                  "src": "394:13:0",
+                  "scope": 1773,
+                  "src": "719:13:4",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -913,10 +937,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 33,
+                    "id": 1729,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "394:7:0",
+                    "src": "719:7:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -925,21 +949,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "393:15:0"
+              "src": "718:15:4"
             },
             "returnParameters": {
-              "id": 39,
+              "id": 1735,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 38,
+                  "id": 1734,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 77,
-                  "src": "425:13:0",
+                  "scope": 1773,
+                  "src": "750:13:4",
                   "stateVariable": false,
                   "storageLocation": "memory",
                   "typeDescriptions": {
@@ -948,18 +972,18 @@
                   },
                   "typeName": {
                     "baseType": {
-                      "id": 36,
+                      "id": 1732,
                       "name": "uint",
                       "nodeType": "ElementaryTypeName",
-                      "src": "425:4:0",
+                      "src": "750:4:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "id": 37,
+                    "id": 1733,
                     "nodeType": "ArrayTypeName",
-                    "src": "425:6:0",
+                    "src": "750:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage_ptr",
                       "typeString": "uint256[]"
@@ -968,19 +992,19 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "424:15:0"
+              "src": "749:15:4"
             },
-            "scope": 130,
-            "src": "374:268:0",
+            "scope": 1826,
+            "src": "699:268:4",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 128,
+              "id": 1824,
               "nodeType": "Block",
-              "src": "710:263:0",
+              "src": "1035:263:4",
               "statements": [
                 {
                   "condition": {
@@ -988,7 +1012,7 @@
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     },
-                    "id": 97,
+                    "id": 1793,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -998,18 +1022,18 @@
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       },
-                      "id": 86,
+                      "id": 1782,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 84,
+                        "id": 1780,
                         "name": "number",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 79,
-                        "src": "724:6:0",
+                        "referencedDeclaration": 1775,
+                        "src": "1049:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
@@ -1019,21 +1043,21 @@
                       "operator": "<",
                       "rightExpression": {
                         "hexValue": "32",
-                        "id": 85,
+                        "id": 1781,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "number",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "733:1:0",
+                        "src": "1058:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_rational_2_by_1",
                           "typeString": "int_const 2"
                         },
                         "value": "2"
                       },
-                      "src": "724:10:0",
+                      "src": "1049:10:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_bool",
                         "typeString": "bool"
@@ -1048,7 +1072,7 @@
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           },
-                          "id": 95,
+                          "id": 1791,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -1058,7 +1082,7 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 91,
+                            "id": 1787,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
@@ -1068,18 +1092,18 @@
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
                               },
-                              "id": 89,
+                              "id": 1785,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
                               "lValueRequested": false,
                               "leftExpression": {
-                                "id": 87,
+                                "id": 1783,
                                 "name": "number",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 79,
-                                "src": "739:6:0",
+                                "referencedDeclaration": 1775,
+                                "src": "1064:6:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_uint256",
                                   "typeString": "uint256"
@@ -1089,21 +1113,21 @@
                               "operator": "%",
                               "rightExpression": {
                                 "hexValue": "32",
-                                "id": 88,
+                                "id": 1784,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": true,
                                 "kind": "number",
                                 "lValueRequested": false,
                                 "nodeType": "Literal",
-                                "src": "748:1:0",
+                                "src": "1073:1:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_rational_2_by_1",
                                   "typeString": "int_const 2"
                                 },
                                 "value": "2"
                               },
-                              "src": "739:10:0",
+                              "src": "1064:10:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
@@ -1113,21 +1137,21 @@
                             "operator": "==",
                             "rightExpression": {
                               "hexValue": "30",
-                              "id": 90,
+                              "id": 1786,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
                               "kind": "number",
                               "lValueRequested": false,
                               "nodeType": "Literal",
-                              "src": "753:1:0",
+                              "src": "1078:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_rational_0_by_1",
                                 "typeString": "int_const 0"
                               },
                               "value": "0"
                             },
-                            "src": "739:15:0",
+                            "src": "1064:15:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_bool",
                               "typeString": "bool"
@@ -1140,18 +1164,18 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 94,
+                            "id": 1790,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
-                              "id": 92,
+                              "id": 1788,
                               "name": "number",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 79,
-                              "src": "758:6:0",
+                              "referencedDeclaration": 1775,
+                              "src": "1083:6:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
@@ -1161,90 +1185,90 @@
                             "operator": ">",
                             "rightExpression": {
                               "hexValue": "32",
-                              "id": 93,
+                              "id": 1789,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
                               "kind": "number",
                               "lValueRequested": false,
                               "nodeType": "Literal",
-                              "src": "767:1:0",
+                              "src": "1092:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_rational_2_by_1",
                                 "typeString": "int_const 2"
                               },
                               "value": "2"
                             },
-                            "src": "758:10:0",
+                            "src": "1083:10:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_bool",
                               "typeString": "bool"
                             }
                           },
-                          "src": "739:29:0",
+                          "src": "1064:29:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           }
                         }
                       ],
-                      "id": 96,
+                      "id": 1792,
                       "isConstant": false,
                       "isInlineArray": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "nodeType": "TupleExpression",
-                      "src": "738:31:0",
+                      "src": "1063:31:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_bool",
                         "typeString": "bool"
                       }
                     },
-                    "src": "724:45:0",
+                    "src": "1049:45:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     }
                   },
-                  "id": 101,
+                  "id": 1797,
                   "nodeType": "IfStatement",
-                  "src": "720:88:0",
+                  "src": "1045:88:4",
                   "trueBody": {
-                    "id": 100,
+                    "id": 1796,
                     "nodeType": "Block",
-                    "src": "771:37:0",
+                    "src": "1096:37:4",
                     "statements": [
                       {
                         "expression": {
                           "hexValue": "66616c7365",
-                          "id": 98,
+                          "id": 1794,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
                           "kind": "bool",
                           "lValueRequested": false,
                           "nodeType": "Literal",
-                          "src": "792:5:0",
+                          "src": "1117:5:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           },
                           "value": "false"
                         },
-                        "functionReturnParameters": 83,
-                        "id": 99,
+                        "functionReturnParameters": 1779,
+                        "id": 1795,
                         "nodeType": "Return",
-                        "src": "785:12:0"
+                        "src": "1110:12:4"
                       }
                     ]
                   }
                 },
                 {
                   "body": {
-                    "id": 124,
+                    "id": 1820,
                     "nodeType": "Block",
-                    "src": "856:90:0",
+                    "src": "1181:90:4",
                     "statements": [
                       {
                         "condition": {
@@ -1252,7 +1276,7 @@
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           },
-                          "id": 119,
+                          "id": 1815,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -1262,18 +1286,18 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 117,
+                            "id": 1813,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
-                              "id": 115,
+                              "id": 1811,
                               "name": "number",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 79,
-                              "src": "874:6:0",
+                              "referencedDeclaration": 1775,
+                              "src": "1199:6:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
@@ -1282,18 +1306,18 @@
                             "nodeType": "BinaryOperation",
                             "operator": "%",
                             "rightExpression": {
-                              "id": 116,
+                              "id": 1812,
                               "name": "i",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 103,
-                              "src": "883:1:0",
+                              "referencedDeclaration": 1799,
+                              "src": "1208:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
                               }
                             },
-                            "src": "874:10:0",
+                            "src": "1199:10:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
@@ -1303,55 +1327,55 @@
                           "operator": "==",
                           "rightExpression": {
                             "hexValue": "30",
-                            "id": 118,
+                            "id": 1814,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": true,
                             "kind": "number",
                             "lValueRequested": false,
                             "nodeType": "Literal",
-                            "src": "888:1:0",
+                            "src": "1213:1:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_rational_0_by_1",
                               "typeString": "int_const 0"
                             },
                             "value": "0"
                           },
-                          "src": "874:15:0",
+                          "src": "1199:15:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           }
                         },
-                        "id": 123,
+                        "id": 1819,
                         "nodeType": "IfStatement",
-                        "src": "870:66:0",
+                        "src": "1195:66:4",
                         "trueBody": {
-                          "id": 122,
+                          "id": 1818,
                           "nodeType": "Block",
-                          "src": "891:45:0",
+                          "src": "1216:45:4",
                           "statements": [
                             {
                               "expression": {
                                 "hexValue": "66616c7365",
-                                "id": 120,
+                                "id": 1816,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": true,
                                 "kind": "bool",
                                 "lValueRequested": false,
                                 "nodeType": "Literal",
-                                "src": "916:5:0",
+                                "src": "1241:5:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_bool",
                                   "typeString": "bool"
                                 },
                                 "value": "false"
                               },
-                              "functionReturnParameters": 83,
-                              "id": 121,
+                              "functionReturnParameters": 1779,
+                              "id": 1817,
                               "nodeType": "Return",
-                              "src": "909:12:0"
+                              "src": "1234:12:4"
                             }
                           ]
                         }
@@ -1363,18 +1387,18 @@
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     },
-                    "id": 110,
+                    "id": 1806,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
-                      "id": 106,
+                      "id": 1802,
                       "name": "i",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 103,
-                      "src": "834:1:0",
+                      "referencedDeclaration": 1799,
+                      "src": "1159:1:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
@@ -1387,68 +1411,68 @@
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       },
-                      "id": 109,
+                      "id": 1805,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 107,
+                        "id": 1803,
                         "name": "number",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 79,
-                        "src": "838:6:0",
+                        "referencedDeclaration": 1775,
+                        "src": "1163:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         }
                       },
                       "nodeType": "BinaryOperation",
-                      "operator": "/",
+                      "operator": "\/",
                       "rightExpression": {
                         "hexValue": "32",
-                        "id": 108,
+                        "id": 1804,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "number",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "845:1:0",
+                        "src": "1170:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_rational_2_by_1",
                           "typeString": "int_const 2"
                         },
                         "value": "2"
                       },
-                      "src": "838:8:0",
+                      "src": "1163:8:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "src": "834:12:0",
+                    "src": "1159:12:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     }
                   },
-                  "id": 125,
+                  "id": 1821,
                   "initializationExpression": {
                     "assignments": [
-                      103
+                      1799
                     ],
                     "declarations": [
                       {
                         "constant": false,
-                        "id": 103,
+                        "id": 1799,
                         "mutability": "mutable",
                         "name": "i",
-                        "nameLocation": "827:1:0",
+                        "nameLocation": "1152:1:4",
                         "nodeType": "VariableDeclaration",
-                        "scope": 125,
-                        "src": "822:6:0",
+                        "scope": 1821,
+                        "src": "1147:6:4",
                         "stateVariable": false,
                         "storageLocation": "default",
                         "typeDescriptions": {
@@ -1456,10 +1480,10 @@
                           "typeString": "uint256"
                         },
                         "typeName": {
-                          "id": 102,
+                          "id": 1798,
                           "name": "uint",
                           "nodeType": "ElementaryTypeName",
-                          "src": "822:4:0",
+                          "src": "1147:4:4",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
@@ -1468,17 +1492,17 @@
                         "visibility": "internal"
                       }
                     ],
-                    "id": 105,
+                    "id": 1801,
                     "initialValue": {
                       "hexValue": "33",
-                      "id": 104,
+                      "id": 1800,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
                       "kind": "number",
                       "lValueRequested": false,
                       "nodeType": "Literal",
-                      "src": "831:1:0",
+                      "src": "1156:1:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_rational_3_by_1",
                         "typeString": "int_const 3"
@@ -1486,22 +1510,22 @@
                       "value": "3"
                     },
                     "nodeType": "VariableDeclarationStatement",
-                    "src": "822:10:0"
+                    "src": "1147:10:4"
                   },
                   "loopExpression": {
                     "expression": {
-                      "id": 113,
+                      "id": 1809,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 111,
+                        "id": 1807,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 103,
-                        "src": "848:1:0",
+                        "referencedDeclaration": 1799,
+                        "src": "1173:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
@@ -1511,77 +1535,77 @@
                       "operator": "+=",
                       "rightHandSide": {
                         "hexValue": "32",
-                        "id": 112,
+                        "id": 1808,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "number",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "853:1:0",
+                        "src": "1178:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_rational_2_by_1",
                           "typeString": "int_const 2"
                         },
                         "value": "2"
                       },
-                      "src": "848:6:0",
+                      "src": "1173:6:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "id": 114,
+                    "id": 1810,
                     "nodeType": "ExpressionStatement",
-                    "src": "848:6:0"
+                    "src": "1173:6:4"
                   },
                   "nodeType": "ForStatement",
-                  "src": "817:129:0"
+                  "src": "1142:129:4"
                 },
                 {
                   "expression": {
                     "hexValue": "74727565",
-                    "id": 126,
+                    "id": 1822,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
                     "kind": "bool",
                     "lValueRequested": false,
                     "nodeType": "Literal",
-                    "src": "962:4:0",
+                    "src": "1287:4:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     },
                     "value": "true"
                   },
-                  "functionReturnParameters": 83,
-                  "id": 127,
+                  "functionReturnParameters": 1779,
+                  "id": 1823,
                   "nodeType": "Return",
-                  "src": "955:11:0"
+                  "src": "1280:11:4"
                 }
               ]
             },
-            "id": 129,
+            "id": 1825,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_isPrime",
-            "nameLocation": "657:8:0",
+            "nameLocation": "982:8:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 80,
+              "id": 1776,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 79,
+                  "id": 1775,
                   "mutability": "mutable",
                   "name": "number",
-                  "nameLocation": "674:6:0",
+                  "nameLocation": "999:6:4",
                   "nodeType": "VariableDeclaration",
-                  "scope": 129,
-                  "src": "666:14:0",
+                  "scope": 1825,
+                  "src": "991:14:4",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1589,10 +1613,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 78,
+                    "id": 1774,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "666:7:0",
+                    "src": "991:7:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1601,21 +1625,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "665:16:0"
+              "src": "990:16:4"
             },
             "returnParameters": {
-              "id": 83,
+              "id": 1779,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 82,
+                  "id": 1778,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 129,
-                  "src": "704:4:0",
+                  "scope": 1825,
+                  "src": "1029:4:4",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1623,10 +1647,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 81,
+                    "id": 1777,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "704:4:0",
+                    "src": "1029:4:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -1635,23 +1659,23 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "703:6:0"
+              "src": "1028:6:4"
             },
-            "scope": 130,
-            "src": "648:325:0",
+            "scope": 1826,
+            "src": "973:325:4",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "private"
           }
         ],
-        "scope": 131,
-        "src": "71:904:0",
+        "scope": 1827,
+        "src": "174:1126:4",
         "usedErrors": []
       }
     ],
-    "src": "37:938:0"
+    "src": "37:1263:4"
   },
-  "bytecode": "608060405234801561001057600080fd5b506000805460018101825590805260027f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563909101556103b0806100546000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c806356147e43146100515780636444f11414610077578063cfb1c3731461008c578063f0fa9be714610094575b600080fd5b61006461005f366004610287565b6100a7565b6040519081526020015b60405180910390f35b61007f6100c8565b60405161006e91906102a0565b600054610064565b61007f6100a2366004610287565b610120565b600081815481106100b757600080fd5b600091825260209091200154905081565b6060600080548060200260200160405190810160405280929190818152602001828054801561011657602002820191906000526020600020905b815481526020019060010190808311610102575b5050505050905090565b6060600080600160008054905061013791906102fa565b8154811061014757610147610313565b906000526020600020015460011790505b828110156101b3576101698161020c565b156101a157600080546001810182559080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563018190555b6101ac600282610329565b9050610158565b60008054806020026020016040519081016040528092919081815260200182805480156101ff57602002820191906000526020600020905b8154815260200190600101908083116101eb575b5050505050915050919050565b600060028210806102305750610223600283610352565b1580156102305750600282115b1561023d57506000919050565b60035b61024b600284610366565b81101561027e5761025c8184610352565b60000361026c5750600092915050565b610277600282610329565b9050610240565b50600192915050565b60006020828403121561029957600080fd5b5035919050565b6020808252825182820181905260009190848201906040850190845b818110156102d8578351835292840192918401916001016102bc565b50909695505050505050565b634e487b7160e01b600052601160045260246000fd5b8181038181111561030d5761030d6102e4565b92915050565b634e487b7160e01b600052603260045260246000fd5b8082018082111561030d5761030d6102e4565b634e487b7160e01b600052601260045260246000fd5b6000826103615761036161033c565b500690565b6000826103755761037561033c565b50049056fea264697066735822122003c4e1b321604b3abbe1b7fd9f2bfa1aea2f2e83981139ed27ce316b5724929664736f6c63430008130033",
+  "bytecode": "608060405234801561001057600080fd5b506000805460018101825590805260027f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563909101556103b0806100546000396000f3fe608060405234801561001057600080fd5b506004361061004c5760003560e01c806356147e43146100515780636444f11414610077578063cfb1c3731461008c578063f0fa9be714610094575b600080fd5b61006461005f366004610287565b6100a7565b6040519081526020015b60405180910390f35b61007f6100c8565b60405161006e91906102a0565b600054610064565b61007f6100a2366004610287565b610120565b600081815481106100b757600080fd5b600091825260209091200154905081565b6060600080548060200260200160405190810160405280929190818152602001828054801561011657602002820191906000526020600020905b815481526020019060010190808311610102575b5050505050905090565b6060600080600160008054905061013791906102fa565b8154811061014757610147610313565b906000526020600020015460011790505b828110156101b3576101698161020c565b156101a157600080546001810182559080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563018190555b6101ac600282610329565b9050610158565b60008054806020026020016040519081016040528092919081815260200182805480156101ff57602002820191906000526020600020905b8154815260200190600101908083116101eb575b5050505050915050919050565b600060028210806102305750610223600283610352565b1580156102305750600282115b1561023d57506000919050565b60035b61024b600284610366565b81101561027e5761025c8184610352565b60000361026c5750600092915050565b610277600282610329565b9050610240565b50600192915050565b60006020828403121561029957600080fd5b5035919050565b6020808252825182820181905260009190848201906040850190845b818110156102d8578351835292840192918401916001016102bc565b50909695505050505050565b634e487b7160e01b600052601160045260246000fd5b8181038181111561030d5761030d6102e4565b92915050565b634e487b7160e01b600052603260045260246000fd5b8082018082111561030d5761030d6102e4565b634e487b7160e01b600052601260045260246000fd5b6000826103615761036161033c565b500690565b6000826103755761037561033c565b50049056fea264697066735822122098e282c3138b3ecd03cce1467cd10bda8e8d084c7aa90bbc1deef0e30e15f5cd64736f6c63430008130033",
   "bytecodeSha1": "6dc31a95745e6ab3a74311079bd9ee191d6bb85a",
   "compiler": {
     "evm_version": "istanbul",
@@ -1664,661 +1688,672 @@
   "contractName": "OnChainPrimeFinder",
   "coverageMap": {
     "branches": {
-      "0": {
+      "4": {
         "OnChainPrimeFinder._isPrime": {
           "11": [
-            724,
-            734,
+            1049,
+            1059,
             true
           ],
           "12": [
-            739,
-            754,
+            1064,
+            1079,
             false
           ],
           "13": [
-            758,
-            768,
+            1083,
+            1093,
             false
           ],
           "14": [
-            874,
-            889,
+            1199,
+            1214,
             false
           ]
         },
         "OnChainPrimeFinder.findPrimes": {
           "10": [
-            543,
-            554,
+            868,
+            879,
             false
           ]
         }
       }
     },
     "statements": {
-      "0": {
+      "4": {
         "OnChainPrimeFinder._isPrime": {
           "6": [
-            785,
-            797
+            1110,
+            1122
           ],
           "7": [
-            909,
-            921
+            1234,
+            1246
           ],
           "8": [
-            848,
-            854
+            1173,
+            1179
           ],
           "9": [
-            955,
-            966
+            1280,
+            1291
           ]
         },
         "OnChainPrimeFinder.findPrimes": {
           "2": [
-            471,
-            504
+            796,
+            829
           ],
           "3": [
-            574,
-            588
+            899,
+            913
           ],
           "4": [
-            517,
-            523
+            842,
+            848
           ],
           "5": [
-            622,
-            635
+            947,
+            960
           ]
         },
         "OnChainPrimeFinder.getPrimes": {
           "1": [
-            251,
-            264
+            408,
+            421
           ]
         },
         "OnChainPrimeFinder.getPrimesLength": {
           "0": [
-            341,
-            361
+            557,
+            577
           ]
         }
       }
     }
   },
   "dependencies": [],
-  "deployedBytecode": "608060405234801561001057600080fd5b506004361061004c5760003560e01c806356147e43146100515780636444f11414610077578063cfb1c3731461008c578063f0fa9be714610094575b600080fd5b61006461005f366004610287565b6100a7565b6040519081526020015b60405180910390f35b61007f6100c8565b60405161006e91906102a0565b600054610064565b61007f6100a2366004610287565b610120565b600081815481106100b757600080fd5b600091825260209091200154905081565b6060600080548060200260200160405190810160405280929190818152602001828054801561011657602002820191906000526020600020905b815481526020019060010190808311610102575b5050505050905090565b6060600080600160008054905061013791906102fa565b8154811061014757610147610313565b906000526020600020015460011790505b828110156101b3576101698161020c565b156101a157600080546001810182559080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563018190555b6101ac600282610329565b9050610158565b60008054806020026020016040519081016040528092919081815260200182805480156101ff57602002820191906000526020600020905b8154815260200190600101908083116101eb575b5050505050915050919050565b600060028210806102305750610223600283610352565b1580156102305750600282115b1561023d57506000919050565b60035b61024b600284610366565b81101561027e5761025c8184610352565b60000361026c5750600092915050565b610277600282610329565b9050610240565b50600192915050565b60006020828403121561029957600080fd5b5035919050565b6020808252825182820181905260009190848201906040850190845b818110156102d8578351835292840192918401916001016102bc565b50909695505050505050565b634e487b7160e01b600052601160045260246000fd5b8181038181111561030d5761030d6102e4565b92915050565b634e487b7160e01b600052603260045260246000fd5b8082018082111561030d5761030d6102e4565b634e487b7160e01b600052601260045260246000fd5b6000826103615761036161033c565b500690565b6000826103755761037561033c565b50049056fea264697066735822122003c4e1b321604b3abbe1b7fd9f2bfa1aea2f2e83981139ed27ce316b5724929664736f6c63430008130033",
-  "deployedSourceMap": "71:904:0:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;106:20;;;;;;:::i;:::-;;:::i;:::-;;;345:25:1;;;333:2;318:18;106:20:0;;;;;;;;184:87;;;:::i;:::-;;;;;;;:::i;277:91::-;325:4;348:13;277:91;;374:268;;;;;;:::i;:::-;;:::i;106:20::-;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;106:20:0;:::o;184:87::-;226:13;258:6;251:13;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;184:87;:::o;374:268::-;425:13;450:6;475;498:1;482:6;:13;;;;:17;;;;:::i;:::-;475:25;;;;;;;;:::i;:::-;;;;;;;;;503:1;475:29;471:33;;466:147;510:5;506:1;:9;466:147;;;543:11;552:1;543:8;:11::i;:::-;539:64;;;574:6;:14;;;;;;;;;;;;;;;539:64;517:6;522:1;517:6;;:::i;:::-;;;466:147;;;629:6;622:13;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;374:268;;;:::o;648:325::-;704:4;733:1;724:6;:10;:45;;;-1:-1:-1;739:10:0;748:1;739:6;:10;:::i;:::-;:15;:29;;;;;767:1;758:6;:10;739:29;720:88;;;-1:-1:-1;792:5:0;;648:325;-1:-1:-1;648:325:0:o;720:88::-;831:1;817:129;838:8;845:1;838:6;:8;:::i;:::-;834:1;:12;817:129;;;874:10;883:1;874:6;:10;:::i;:::-;888:1;874:15;870:66;;-1:-1:-1;916:5:0;;648:325;-1:-1:-1;;648:325:0:o;870:66::-;848:6;853:1;848:6;;:::i;:::-;;;817:129;;;-1:-1:-1;962:4:0;;648:325;-1:-1:-1;;648:325:0:o;14:180:1:-;73:6;126:2;114:9;105:7;101:23;97:32;94:52;;;142:1;139;132:12;94:52;-1:-1:-1;165:23:1;;14:180;-1:-1:-1;14:180:1:o;381:632::-;552:2;604:21;;;674:13;;577:18;;;696:22;;;523:4;;552:2;775:15;;;;749:2;734:18;;;523:4;818:169;832:6;829:1;826:13;818:169;;;893:13;;881:26;;962:15;;;;927:12;;;;854:1;847:9;818:169;;;-1:-1:-1;1004:3:1;;381:632;-1:-1:-1;;;;;;381:632:1:o;1018:127::-;1079:10;1074:3;1070:20;1067:1;1060:31;1110:4;1107:1;1100:15;1134:4;1131:1;1124:15;1150:128;1217:9;;;1238:11;;;1235:37;;;1252:18;;:::i;:::-;1150:128;;;;:::o;1283:127::-;1344:10;1339:3;1335:20;1332:1;1325:31;1375:4;1372:1;1365:15;1399:4;1396:1;1389:15;1415:125;1480:9;;;1501:10;;;1498:36;;;1514:18;;:::i;1545:127::-;1606:10;1601:3;1597:20;1594:1;1587:31;1637:4;1634:1;1627:15;1661:4;1658:1;1651:15;1677:112;1709:1;1735;1725:35;;1740:18;;:::i;:::-;-1:-1:-1;1774:9:1;;1677:112::o;1794:120::-;1834:1;1860;1850:35;;1865:18;;:::i;:::-;-1:-1:-1;1899:9:1;;1794:120::o",
+  "deployedBytecode": "608060405234801561001057600080fd5b506004361061004c5760003560e01c806356147e43146100515780636444f11414610077578063cfb1c3731461008c578063f0fa9be714610094575b600080fd5b61006461005f366004610287565b6100a7565b6040519081526020015b60405180910390f35b61007f6100c8565b60405161006e91906102a0565b600054610064565b61007f6100a2366004610287565b610120565b600081815481106100b757600080fd5b600091825260209091200154905081565b6060600080548060200260200160405190810160405280929190818152602001828054801561011657602002820191906000526020600020905b815481526020019060010190808311610102575b5050505050905090565b6060600080600160008054905061013791906102fa565b8154811061014757610147610313565b906000526020600020015460011790505b828110156101b3576101698161020c565b156101a157600080546001810182559080527f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563018190555b6101ac600282610329565b9050610158565b60008054806020026020016040519081016040528092919081815260200182805480156101ff57602002820191906000526020600020905b8154815260200190600101908083116101eb575b5050505050915050919050565b600060028210806102305750610223600283610352565b1580156102305750600282115b1561023d57506000919050565b60035b61024b600284610366565b81101561027e5761025c8184610352565b60000361026c5750600092915050565b610277600282610329565b9050610240565b50600192915050565b60006020828403121561029957600080fd5b5035919050565b6020808252825182820181905260009190848201906040850190845b818110156102d8578351835292840192918401916001016102bc565b50909695505050505050565b634e487b7160e01b600052601160045260246000fd5b8181038181111561030d5761030d6102e4565b92915050565b634e487b7160e01b600052603260045260246000fd5b8082018082111561030d5761030d6102e4565b634e487b7160e01b600052601260045260246000fd5b6000826103615761036161033c565b500690565b6000826103755761037561033c565b50049056fea264697066735822122098e282c3138b3ecd03cce1467cd10bda8e8d084c7aa90bbc1deef0e30e15f5cd64736f6c63430008130033",
+  "deployedSourceMap": "174:1126:4:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;209:20;;;;;;:::i;:::-;;:::i;:::-;;;345:25:8;;;333:2;318:18;209:20:4;;;;;;;;341:87;;;:::i;:::-;;;;;;;:::i;493:91::-;541:4;564:13;493:91;;699:268;;;;;;:::i;:::-;;:::i;209:20::-;;;;;;;;;;;;;;;;;;;;;;;;-1:-1:-1;209:20:4;:::o;341:87::-;383:13;415:6;408:13;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;341:87;:::o;699:268::-;750:13;775:6;800;823:1;807:6;:13;;;;:17;;;;:::i;:::-;800:25;;;;;;;;:::i;:::-;;;;;;;;;828:1;800:29;796:33;;791:147;835:5;831:1;:9;791:147;;;868:11;877:1;868:8;:11::i;:::-;864:64;;;899:6;:14;;;;;;;;;;;;;;;864:64;842:6;847:1;842:6;;:::i;:::-;;;791:147;;;954:6;947:13;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;699:268;;;:::o;973:325::-;1029:4;1058:1;1049:6;:10;:45;;;-1:-1:-1;1064:10:4;1073:1;1064:6;:10;:::i;:::-;:15;:29;;;;;1092:1;1083:6;:10;1064:29;1045:88;;;-1:-1:-1;1117:5:4;;973:325;-1:-1:-1;973:325:4:o;1045:88::-;1156:1;1142:129;1163:8;1170:1;1163:6;:8;:::i;:::-;1159:1;:12;1142:129;;;1199:10;1208:1;1199:6;:10;:::i;:::-;1213:1;1199:15;1195:66;;-1:-1:-1;1241:5:4;;973:325;-1:-1:-1;;973:325:4:o;1195:66::-;1173:6;1178:1;1173:6;;:::i;:::-;;;1142:129;;;-1:-1:-1;1287:4:4;;973:325;-1:-1:-1;;973:325:4:o;14:180:8:-;73:6;126:2;114:9;105:7;101:23;97:32;94:52;;;142:1;139;132:12;94:52;-1:-1:-1;165:23:8;;14:180;-1:-1:-1;14:180:8:o;381:632::-;552:2;604:21;;;674:13;;577:18;;;696:22;;;523:4;;552:2;775:15;;;;749:2;734:18;;;523:4;818:169;832:6;829:1;826:13;818:169;;;893:13;;881:26;;962:15;;;;927:12;;;;854:1;847:9;818:169;;;-1:-1:-1;1004:3:8;;381:632;-1:-1:-1;;;;;;381:632:8:o;1018:127::-;1079:10;1074:3;1070:20;1067:1;1060:31;1110:4;1107:1;1100:15;1134:4;1131:1;1124:15;1150:128;1217:9;;;1238:11;;;1235:37;;;1252:18;;:::i;:::-;1150:128;;;;:::o;1283:127::-;1344:10;1339:3;1335:20;1332:1;1325:31;1375:4;1372:1;1365:15;1399:4;1396:1;1389:15;1415:125;1480:9;;;1501:10;;;1498:36;;;1514:18;;:::i;1545:127::-;1606:10;1601:3;1597:20;1594:1;1587:31;1637:4;1634:1;1627:15;1661:4;1658:1;1651:15;1677:112;1709:1;1735;1725:35;;1740:18;;:::i;:::-;-1:-1:-1;1774:9:8;;1677:112::o;1794:120::-;1834:1;1860;1850:35;;1865:18;;:::i;:::-;-1:-1:-1;1899:9:8;;1794:120::o",
   "language": "Solidity",
   "natspec": {
     "kind": "dev",
-    "methods": {},
+    "methods": {
+      "findPrimes(uint256)": {
+        "notice": "Appends the primes below limit, starting at the last stored one, and returns the whole list."
+      },
+      "getPrimes()": {
+        "notice": "Returns all the primes stored so far."
+      },
+      "getPrimesLength()": {
+        "notice": "Returns how many primes are stored so far."
+      }
+    },
+    "notice": "Baseline workload that finds and stores primes entirely on-chain, for gas cost comparison.",
     "version": 1
   },
   "offset": [
-    71,
-    975
+    174,
+    1300
   ],
-  "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4C JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x56147E43 EQ PUSH2 0x51 JUMPI DUP1 PUSH4 0x6444F114 EQ PUSH2 0x77 JUMPI DUP1 PUSH4 0xCFB1C373 EQ PUSH2 0x8C JUMPI DUP1 PUSH4 0xF0FA9BE7 EQ PUSH2 0x94 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x64 PUSH2 0x5F CALLDATASIZE PUSH1 0x4 PUSH2 0x287 JUMP JUMPDEST PUSH2 0xA7 JUMP JUMPDEST PUSH1 0x40 MLOAD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x7F PUSH2 0xC8 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x6E SWAP2 SWAP1 PUSH2 0x2A0 JUMP JUMPDEST PUSH1 0x0 SLOAD PUSH2 0x64 JUMP JUMPDEST PUSH2 0x7F PUSH2 0xA2 CALLDATASIZE PUSH1 0x4 PUSH2 0x287 JUMP JUMPDEST PUSH2 0x120 JUMP JUMPDEST PUSH1 0x0 DUP2 DUP2 SLOAD DUP2 LT PUSH2 0xB7 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x0 SWAP2 DUP3 MSTORE PUSH1 0x20 SWAP1 SWAP2 KECCAK256 ADD SLOAD SWAP1 POP DUP2 JUMP JUMPDEST PUSH1 0x60 PUSH1 0x0 DUP1 SLOAD DUP1 PUSH1 0x20 MUL PUSH1 0x20 ADD PUSH1 0x40 MLOAD SWAP1 DUP2 ADD PUSH1 0x40 MSTORE DUP1 SWAP3 SWAP2 SWAP1 DUP2 DUP2 MSTORE PUSH1 0x20 ADD DUP3 DUP1 SLOAD DUP1 ISZERO PUSH2 0x116 JUMPI PUSH1 0x20 MUL DUP3 ADD SWAP2 SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 SWAP1 JUMPDEST DUP2 SLOAD DUP2 MSTORE PUSH1 0x20 ADD SWAP1 PUSH1 0x1 ADD SWAP1 DUP1 DUP4 GT PUSH2 0x102 JUMPI JUMPDEST POP POP POP POP POP SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x60 PUSH1 0x0 DUP1 PUSH1 0x1 PUSH1 0x0 DUP1 SLOAD SWAP1 POP PUSH2 0x137 SWAP2 SWAP1 PUSH2 0x2FA JUMP JUMPDEST DUP2 SLOAD DUP2 LT PUSH2 0x147 JUMPI PUSH2 0x147 PUSH2 0x313 JUMP JUMPDEST SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 ADD SLOAD PUSH1 0x1 OR SWAP1 POP JUMPDEST DUP3 DUP2 LT ISZERO PUSH2 0x1B3 JUMPI PUSH2 0x169 DUP2 PUSH2 0x20C JUMP JUMPDEST ISZERO PUSH2 0x1A1 JUMPI PUSH1 0x0 DUP1 SLOAD PUSH1 0x1 DUP2 ADD DUP3 SSTORE SWAP1 DUP1 MSTORE PUSH32 0x290DECD9548B62A8D60345A988386FC84BA6BC95484008F6362F93160EF3E563 ADD DUP2 SWAP1 SSTORE JUMPDEST PUSH2 0x1AC PUSH1 0x2 DUP3 PUSH2 0x329 JUMP JUMPDEST SWAP1 POP PUSH2 0x158 JUMP JUMPDEST PUSH1 0x0 DUP1 SLOAD DUP1 PUSH1 0x20 MUL PUSH1 0x20 ADD PUSH1 0x40 MLOAD SWAP1 DUP2 ADD PUSH1 0x40 MSTORE DUP1 SWAP3 SWAP2 SWAP1 DUP2 DUP2 MSTORE PUSH1 0x20 ADD DUP3 DUP1 SLOAD DUP1 ISZERO PUSH2 0x1FF JUMPI PUSH1 0x20 MUL DUP3 ADD SWAP2 SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 SWAP1 JUMPDEST DUP2 SLOAD DUP2 MSTORE PUSH1 0x20 ADD SWAP1 PUSH1 0x1 ADD SWAP1 DUP1 DUP4 GT PUSH2 0x1EB JUMPI JUMPDEST POP POP POP POP POP SWAP2 POP POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x2 DUP3 LT DUP1 PUSH2 0x230 JUMPI POP PUSH2 0x223 PUSH1 0x2 DUP4 PUSH2 0x352 JUMP JUMPDEST ISZERO DUP1 ISZERO PUSH2 0x230 JUMPI POP PUSH1 0x2 DUP3 GT JUMPDEST ISZERO PUSH2 0x23D JUMPI POP PUSH1 0x0 SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x3 JUMPDEST PUSH2 0x24B PUSH1 0x2 DUP5 PUSH2 0x366 JUMP JUMPDEST DUP2 LT ISZERO PUSH2 0x27E JUMPI PUSH2 0x25C DUP2 DUP5 PUSH2 0x352 JUMP JUMPDEST PUSH1 0x0 SUB PUSH2 0x26C JUMPI POP PUSH1 0x0 SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH2 0x277 PUSH1 0x2 DUP3 PUSH2 0x329 JUMP JUMPDEST SWAP1 POP PUSH2 0x240 JUMP JUMPDEST POP PUSH1 0x1 SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 DUP3 DUP5 SUB SLT ISZERO PUSH2 0x299 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP CALLDATALOAD SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x20 DUP1 DUP3 MSTORE DUP3 MLOAD DUP3 DUP3 ADD DUP2 SWAP1 MSTORE PUSH1 0x0 SWAP2 SWAP1 DUP5 DUP3 ADD SWAP1 PUSH1 0x40 DUP6 ADD SWAP1 DUP5 JUMPDEST DUP2 DUP2 LT ISZERO PUSH2 0x2D8 JUMPI DUP4 MLOAD DUP4 MSTORE SWAP3 DUP5 ADD SWAP3 SWAP2 DUP5 ADD SWAP2 PUSH1 0x1 ADD PUSH2 0x2BC JUMP JUMPDEST POP SWAP1 SWAP7 SWAP6 POP POP POP POP POP POP JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST DUP2 DUP2 SUB DUP2 DUP2 GT ISZERO PUSH2 0x30D JUMPI PUSH2 0x30D PUSH2 0x2E4 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x32 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST DUP1 DUP3 ADD DUP1 DUP3 GT ISZERO PUSH2 0x30D JUMPI PUSH2 0x30D PUSH2 0x2E4 JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x12 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST PUSH1 0x0 DUP3 PUSH2 0x361 JUMPI PUSH2 0x361 PUSH2 0x33C JUMP JUMPDEST POP MOD SWAP1 JUMP JUMPDEST PUSH1 0x0 DUP3 PUSH2 0x375 JUMPI PUSH2 0x375 PUSH2 0x33C JUMP JUMPDEST POP DIV SWAP1 JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 SUB 0xC4 0xE1 0xB3 0x21 PUSH1 0x4B GASPRICE 0xBB 0xE1 0xB7 REVERT SWAP16 0x2B STATICCALL BYTE 0xEA 0x2F 0x2E DUP4 SWAP9 GT CODECOPY 0xED 0x27 0xCE BALANCE PUSH12 0x5724929664736F6C63430008 SGT STOP CALLER ",
+  "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE CALLVALUE DUP1 ISZERO PUSH2 0x10 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP PUSH1 0x4 CALLDATASIZE LT PUSH2 0x4C JUMPI PUSH1 0x0 CALLDATALOAD PUSH1 0xE0 SHR DUP1 PUSH4 0x56147E43 EQ PUSH2 0x51 JUMPI DUP1 PUSH4 0x6444F114 EQ PUSH2 0x77 JUMPI DUP1 PUSH4 0xCFB1C373 EQ PUSH2 0x8C JUMPI DUP1 PUSH4 0xF0FA9BE7 EQ PUSH2 0x94 JUMPI JUMPDEST PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH2 0x64 PUSH2 0x5F CALLDATASIZE PUSH1 0x4 PUSH2 0x287 JUMP JUMPDEST PUSH2 0xA7 JUMP JUMPDEST PUSH1 0x40 MLOAD SWAP1 DUP2 MSTORE PUSH1 0x20 ADD JUMPDEST PUSH1 0x40 MLOAD DUP1 SWAP2 SUB SWAP1 RETURN JUMPDEST PUSH2 0x7F PUSH2 0xC8 JUMP JUMPDEST PUSH1 0x40 MLOAD PUSH2 0x6E SWAP2 SWAP1 PUSH2 0x2A0 JUMP JUMPDEST PUSH1 0x0 SLOAD PUSH2 0x64 JUMP JUMPDEST PUSH2 0x7F PUSH2 0xA2 CALLDATASIZE PUSH1 0x4 PUSH2 0x287 JUMP JUMPDEST PUSH2 0x120 JUMP JUMPDEST PUSH1 0x0 DUP2 DUP2 SLOAD DUP2 LT PUSH2 0xB7 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST PUSH1 0x0 SWAP2 DUP3 MSTORE PUSH1 0x20 SWAP1 SWAP2 KECCAK256 ADD SLOAD SWAP1 POP DUP2 JUMP JUMPDEST PUSH1 0x60 PUSH1 0x0 DUP1 SLOAD DUP1 PUSH1 0x20 MUL PUSH1 0x20 ADD PUSH1 0x40 MLOAD SWAP1 DUP2 ADD PUSH1 0x40 MSTORE DUP1 SWAP3 SWAP2 SWAP1 DUP2 DUP2 MSTORE PUSH1 0x20 ADD DUP3 DUP1 SLOAD DUP1 ISZERO PUSH2 0x116 JUMPI PUSH1 0x20 MUL DUP3 ADD SWAP2 SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 SWAP1 JUMPDEST DUP2 SLOAD DUP2 MSTORE PUSH1 0x20 ADD SWAP1 PUSH1 0x1 ADD SWAP1 DUP1 DUP4 GT PUSH2 0x102 JUMPI JUMPDEST POP POP POP POP POP SWAP1 POP SWAP1 JUMP JUMPDEST PUSH1 0x60 PUSH1 0x0 DUP1 PUSH1 0x1 PUSH1 0x0 DUP1 SLOAD SWAP1 POP PUSH2 0x137 SWAP2 SWAP1 PUSH2 0x2FA JUMP JUMPDEST DUP2 SLOAD DUP2 LT PUSH2 0x147 JUMPI PUSH2 0x147 PUSH2 0x313 JUMP JUMPDEST SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 ADD SLOAD PUSH1 0x1 OR SWAP1 POP JUMPDEST DUP3 DUP2 LT ISZERO PUSH2 0x1B3 JUMPI PUSH2 0x169 DUP2 PUSH2 0x20C JUMP JUMPDEST ISZERO PUSH2 0x1A1 JUMPI PUSH1 0x0 DUP1 SLOAD PUSH1 0x1 DUP2 ADD DUP3 SSTORE SWAP1 DUP1 MSTORE PUSH32 0x290DECD9548B62A8D60345A988386FC84BA6BC95484008F6362F93160EF3E563 ADD DUP2 SWAP1 SSTORE JUMPDEST PUSH2 0x1AC PUSH1 0x2 DUP3 PUSH2 0x329 JUMP JUMPDEST SWAP1 POP PUSH2 0x158 JUMP JUMPDEST PUSH1 0x0 DUP1 SLOAD DUP1 PUSH1 0x20 MUL PUSH1 0x20 ADD PUSH1 0x40 MLOAD SWAP1 DUP2 ADD PUSH1 0x40 MSTORE DUP1 SWAP3 SWAP2 SWAP1 DUP2 DUP2 MSTORE PUSH1 0x20 ADD DUP3 DUP1 SLOAD DUP1 ISZERO PUSH2 0x1FF JUMPI PUSH1 0x20 MUL DUP3 ADD SWAP2 SWAP1 PUSH1 0x0 MSTORE PUSH1 0x20 PUSH1 0x0 KECCAK256 SWAP1 JUMPDEST DUP2 SLOAD DUP2 MSTORE PUSH1 0x20 ADD SWAP1 PUSH1 0x1 ADD SWAP1 DUP1 DUP4 GT PUSH2 0x1EB JUMPI JUMPDEST POP POP POP POP POP SWAP2 POP POP SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x2 DUP3 LT DUP1 PUSH2 0x230 JUMPI POP PUSH2 0x223 PUSH1 0x2 DUP4 PUSH2 0x352 JUMP JUMPDEST ISZERO DUP1 ISZERO PUSH2 0x230 JUMPI POP PUSH1 0x2 DUP3 GT JUMPDEST ISZERO PUSH2 0x23D JUMPI POP PUSH1 0x0 SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x3 JUMPDEST PUSH2 0x24B PUSH1 0x2 DUP5 PUSH2 0x366 JUMP JUMPDEST DUP2 LT ISZERO PUSH2 0x27E JUMPI PUSH2 0x25C DUP2 DUP5 PUSH2 0x352 JUMP JUMPDEST PUSH1 0x0 SUB PUSH2 0x26C JUMPI POP PUSH1 0x0 SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH2 0x277 PUSH1 0x2 DUP3 PUSH2 0x329 JUMP JUMPDEST SWAP1 POP PUSH2 0x240 JUMP JUMPDEST POP PUSH1 0x1 SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH1 0x0 PUSH1 0x20 DUP3 DUP5 SUB SLT ISZERO PUSH2 0x299 JUMPI PUSH1 0x0 DUP1 REVERT JUMPDEST POP CALLDATALOAD SWAP2 SWAP1 POP JUMP JUMPDEST PUSH1 0x20 DUP1 DUP3 MSTORE DUP3 MLOAD DUP3 DUP3 ADD DUP2 SWAP1 MSTORE PUSH1 0x0 SWAP2 SWAP1 DUP5 DUP3 ADD SWAP1 PUSH1 0x40 DUP6 ADD SWAP1 DUP5 JUMPDEST DUP2 DUP2 LT ISZERO PUSH2 0x2D8 JUMPI DUP4 MLOAD DUP4 MSTORE SWAP3 DUP5 ADD SWAP3 SWAP2 DUP5 ADD SWAP2 PUSH1 0x1 ADD PUSH2 0x2BC JUMP JUMPDEST POP SWAP1 SWAP7 SWAP6 POP POP POP POP POP POP JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x11 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST DUP2 DUP2 SUB DUP2 DUP2 GT ISZERO PUSH2 0x30D JUMPI PUSH2 0x30D PUSH2 0x2E4 JUMP JUMPDEST SWAP3 SWAP2 POP POP JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x32 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST DUP1 DUP3 ADD DUP1 DUP3 GT ISZERO PUSH2 0x30D JUMPI PUSH2 0x30D PUSH2 0x2E4 JUMP JUMPDEST PUSH4 0x4E487B71 PUSH1 0xE0 SHL PUSH1 0x0 MSTORE PUSH1 0x12 PUSH1 0x4 MSTORE PUSH1 0x24 PUSH1 0x0 REVERT JUMPDEST PUSH1 0x0 DUP3 PUSH2 0x361 JUMPI PUSH2 0x361 PUSH2 0x33C JUMP JUMPDEST POP MOD SWAP1 JUMP JUMPDEST PUSH1 0x0 DUP3 PUSH2 0x375 JUMPI PUSH2 0x375 PUSH2 0x33C JUMP JUMPDEST POP DIV SWAP1 JUMP INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 SWAP9 0xE2 DUP3 0xC3 SGT DUP12 RETURNDATACOPY 0xCD SUB 0xCC 0xE1 CHAINID PUSH29 0xD10BDA8E8D084C7AA90BBC1DEEF0E30E15F5CD64736F6C634300081300 CALLER ",
   "pcMap": {
     "0": {
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x80"
     },
     "2": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "4": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "5": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "CALLVALUE",
-      "path": "0"
+      "path": "4"
     },
     "6": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "7": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "8": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x10"
     },
     "11": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "12": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "14": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "15": {
       "dev": "Cannot send ether to nonpayable function",
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "REVERT",
-      "path": "0"
+      "path": "4"
     },
     "16": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "17": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "18": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x4"
     },
     "20": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "CALLDATASIZE",
-      "path": "0"
+      "path": "4"
     },
     "21": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "22": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x4C"
     },
     "25": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "26": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "28": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "CALLDATALOAD",
-      "path": "0"
+      "path": "4"
     },
     "29": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0xE0"
     },
     "31": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "SHR",
-      "path": "0"
+      "path": "4"
     },
     "32": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "33": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH4",
-      "path": "0",
+      "path": "4",
       "value": "0x56147E43"
     },
     "38": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "EQ",
-      "path": "0"
+      "path": "4"
     },
     "39": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x51"
     },
     "42": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "43": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "44": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH4",
-      "path": "0",
+      "path": "4",
       "value": "0x6444F114"
     },
     "49": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "EQ",
-      "path": "0"
+      "path": "4"
     },
     "50": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x77"
     },
     "53": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "54": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "55": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH4",
-      "path": "0",
+      "path": "4",
       "value": "0xCFB1C373"
     },
     "60": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "EQ",
-      "path": "0"
+      "path": "4"
     },
     "61": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x8C"
     },
     "64": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "65": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "66": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH4",
-      "path": "0",
+      "path": "4",
       "value": "0xF0FA9BE7"
     },
     "71": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "EQ",
-      "path": "0"
+      "path": "4"
     },
     "72": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x94"
     },
     "75": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "76": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "77": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "79": {
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "80": {
       "first_revert": true,
       "fn": null,
       "offset": [
-        71,
-        975
+        174,
+        1300
       ],
       "op": "REVERT",
-      "path": "0"
+      "path": "4"
     },
     "81": {
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "82": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x64"
     },
     "85": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x5F"
     },
     "88": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "CALLDATASIZE",
-      "path": "0"
+      "path": "4"
     },
     "89": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x4"
     },
     "91": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x287"
     },
     "94": {
       "fn": null,
       "jump": "i",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "95": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "96": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0xA7"
     },
     "99": {
       "fn": null,
       "jump": "i",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "100": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "101": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "103": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "MLOAD",
-      "path": "0"
+      "path": "4"
     },
     "104": {
       "op": "SWAP1"
@@ -2338,2735 +2373,2735 @@
     },
     "110": {
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "111": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "113": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "MLOAD",
-      "path": "0"
+      "path": "4"
     },
     "114": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "115": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "116": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SUB",
-      "path": "0"
+      "path": "4"
     },
     "117": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "118": {
       "fn": null,
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "RETURN",
-      "path": "0"
+      "path": "4"
     },
     "119": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "120": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x7F"
     },
     "123": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0xC8"
     },
     "126": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "jump": "i",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "127": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "128": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "130": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "MLOAD",
-      "path": "0"
+      "path": "4"
     },
     "131": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x6E"
     },
     "134": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "135": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "136": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x2A0"
     },
     "139": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "jump": "i",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "140": {
       "fn": "OnChainPrimeFinder.getPrimesLength",
       "offset": [
-        277,
-        368
+        493,
+        584
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "141": {
       "fn": "OnChainPrimeFinder.getPrimesLength",
       "offset": [
-        325,
-        329
+        541,
+        545
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "143": {
       "fn": "OnChainPrimeFinder.getPrimesLength",
       "offset": [
-        348,
-        361
+        564,
+        577
       ],
       "op": "SLOAD",
-      "path": "0",
+      "path": "4",
       "statement": 0
     },
     "144": {
       "fn": "OnChainPrimeFinder.getPrimesLength",
       "offset": [
-        277,
-        368
+        493,
+        584
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x64"
     },
     "147": {
       "fn": "OnChainPrimeFinder.getPrimesLength",
       "offset": [
-        277,
-        368
+        493,
+        584
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "148": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "149": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x7F"
     },
     "152": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0xA2"
     },
     "155": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "CALLDATASIZE",
-      "path": "0"
+      "path": "4"
     },
     "156": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x4"
     },
     "158": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x287"
     },
     "161": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "162": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "163": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x120"
     },
     "166": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "167": {
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "168": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "170": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "171": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "172": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "173": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "174": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "175": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0xB7"
     },
     "178": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "179": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "181": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "182": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "REVERT",
-      "path": "0"
+      "path": "4"
     },
     "183": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "184": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "186": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "187": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "188": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "189": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "191": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "192": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "193": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "KECCAK256",
-      "path": "0"
+      "path": "4"
     },
     "194": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "195": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "196": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "197": {
       "op": "POP"
     },
     "198": {
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "199": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "o",
       "offset": [
-        106,
-        126
+        209,
+        229
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "200": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "201": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        226,
-        239
+        383,
+        396
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x60"
     },
     "203": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        258,
-        264
+        415,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 1,
       "value": "0x0"
     },
     "205": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "206": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "207": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "208": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "210": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MUL",
-      "path": "0"
+      "path": "4"
     },
     "211": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "213": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "214": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "216": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MLOAD",
-      "path": "0"
+      "path": "4"
     },
     "217": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "218": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "219": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "220": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "222": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "223": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "224": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP3",
-      "path": "0"
+      "path": "4"
     },
     "225": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "226": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "227": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "228": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "229": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "230": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "232": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "233": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "234": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "235": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "236": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "237": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "238": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x116"
     },
     "241": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "242": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "244": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MUL",
-      "path": "0"
+      "path": "4"
     },
     "245": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "246": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "247": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "248": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "249": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "251": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "252": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "254": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "256": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "KECCAK256",
-      "path": "0"
+      "path": "4"
     },
     "257": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "258": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "259": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "260": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "261": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "262": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "263": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "265": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "266": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "267": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x1"
     },
     "269": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "270": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "271": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "272": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "DUP4",
-      "path": "0"
+      "path": "4"
     },
     "273": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "GT",
-      "path": "0"
+      "path": "4"
     },
     "274": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x102"
     },
     "277": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "278": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "279": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "280": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "281": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "282": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "283": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "284": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "285": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        251,
-        264
+        408,
+        421
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "286": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "287": {
       "fn": "OnChainPrimeFinder.getPrimes",
       "jump": "o",
       "offset": [
-        184,
-        271
+        341,
+        428
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "288": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "289": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        425,
-        438
+        750,
+        763
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x60"
     },
     "291": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        450,
-        456
+        775,
+        781
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "293": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        481
+        800,
+        806
       ],
       "op": "DUP1",
-      "path": "0",
+      "path": "4",
       "statement": 2
     },
     "294": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        498,
-        499
+        823,
+        824
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x1"
     },
     "296": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        488
+        807,
+        813
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "298": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        495
+        807,
+        820
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "299": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        495
+        807,
+        820
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "300": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        495
+        807,
+        820
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "301": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        495
+        807,
+        820
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "302": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x137"
     },
     "305": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "306": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "307": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x2FA"
     },
     "310": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "311": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        482,
-        499
+        807,
+        824
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "312": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "313": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "314": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "315": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "316": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x147"
     },
     "319": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "320": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x147"
     },
     "323": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x313"
     },
     "326": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "327": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "328": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "329": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "331": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "332": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "334": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "336": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "KECCAK256",
-      "path": "0"
+      "path": "4"
     },
     "337": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "338": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        500
+        800,
+        825
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "339": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        503,
-        504
+        828,
+        829
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x1"
     },
     "341": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        475,
-        504
+        800,
+        829
       ],
       "op": "OR",
-      "path": "0"
+      "path": "4"
     },
     "342": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        471,
-        504
+        796,
+        829
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "343": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        471,
-        504
+        796,
+        829
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "344": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "345": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        510,
-        515
+        835,
+        840
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "346": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        506,
-        507
+        831,
+        832
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "347": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        506,
-        515
+        831,
+        840
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "348": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "349": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x1B3"
     },
     "352": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "353": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        543,
-        554
+        868,
+        879
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x169"
     },
     "356": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        552,
-        553
+        877,
+        878
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "357": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        543,
-        551
+        868,
+        876
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x20C"
     },
     "360": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        543,
-        554
+        868,
+        879
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "361": {
       "branch": 10,
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        543,
-        554
+        868,
+        879
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "362": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        539,
-        603
+        864,
+        928
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "363": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        539,
-        603
+        864,
+        928
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x1A1"
     },
     "366": {
       "branch": 10,
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        539,
-        603
+        864,
+        928
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "367": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        580
+        899,
+        905
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 3,
       "value": "0x0"
     },
     "369": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "370": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "371": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x1"
     },
     "373": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "374": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "375": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "376": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "SSTORE",
-      "path": "0"
+      "path": "4"
     },
     "377": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "378": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "379": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "380": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "PUSH32",
-      "path": "0",
+      "path": "4",
       "value": "0x290DECD9548B62A8D60345A988386FC84BA6BC95484008F6362F93160EF3E563"
     },
     "413": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "414": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "415": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "416": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        574,
-        588
+        899,
+        913
       ],
       "op": "SSTORE",
-      "path": "0"
+      "path": "4"
     },
     "417": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        539,
-        603
+        864,
+        928
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "418": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "statement": 4,
       "value": "0x1AC"
     },
     "421": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        522,
-        523
+        847,
+        848
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "423": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "424": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x329"
     },
     "427": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "i",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "428": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "429": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "430": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        517,
-        523
+        842,
+        848
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "431": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x158"
     },
     "434": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "435": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        466,
-        613
+        791,
+        938
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "436": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        629,
-        635
+        954,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 5,
       "value": "0x0"
     },
     "438": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "439": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "440": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "441": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "443": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MUL",
-      "path": "0"
+      "path": "4"
     },
     "444": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "446": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "447": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "449": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MLOAD",
-      "path": "0"
+      "path": "4"
     },
     "450": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "451": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "452": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "453": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x40"
     },
     "455": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "456": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "457": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP3",
-      "path": "0"
+      "path": "4"
     },
     "458": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "459": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "460": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "461": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "462": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "463": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "465": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "466": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "467": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "468": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "469": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "470": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "471": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x1FF"
     },
     "474": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "475": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "477": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MUL",
-      "path": "0"
+      "path": "4"
     },
     "478": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "479": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "480": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "481": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "482": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "484": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "485": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "487": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "489": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "KECCAK256",
-      "path": "0"
+      "path": "4"
     },
     "490": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "491": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "492": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "493": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SLOAD",
-      "path": "0"
+      "path": "4"
     },
     "494": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "495": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "MSTORE",
-      "path": "0"
+      "path": "4"
     },
     "496": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x20"
     },
     "498": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "499": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "500": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x1"
     },
     "502": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "ADD",
-      "path": "0"
+      "path": "4"
     },
     "503": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "504": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "505": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "DUP4",
-      "path": "0"
+      "path": "4"
     },
     "506": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "GT",
-      "path": "0"
+      "path": "4"
     },
     "507": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x1EB"
     },
     "510": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "511": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "512": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "513": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "514": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "515": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "516": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "517": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "518": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "519": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        622,
-        635
+        947,
+        960
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "520": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "521": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "522": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "523": {
       "fn": "OnChainPrimeFinder.findPrimes",
       "jump": "o",
       "offset": [
-        374,
-        642
+        699,
+        967
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "524": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "525": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        704,
-        708
+        1029,
+        1033
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "527": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        733,
-        734
+        1058,
+        1059
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "529": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        724,
-        730
+        1049,
+        1055
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "530": {
       "branch": 11,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        724,
-        734
+        1049,
+        1059
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "531": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        724,
-        769
+        1049,
+        1094
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "532": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        724,
-        769
+        1049,
+        1094
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x230"
     },
     "535": {
       "branch": 11,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        724,
-        769
+        1049,
+        1094
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "536": {
       "op": "POP"
@@ -5074,184 +5109,184 @@
     "537": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        749
+        1064,
+        1074
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x223"
     },
     "540": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        748,
-        749
+        1073,
+        1074
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "542": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        745
+        1064,
+        1070
       ],
       "op": "DUP4",
-      "path": "0"
+      "path": "4"
     },
     "543": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        749
+        1064,
+        1074
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x352"
     },
     "546": {
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "i",
       "offset": [
-        739,
-        749
+        1064,
+        1074
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "547": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        749
+        1064,
+        1074
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "548": {
       "branch": 12,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        754
+        1064,
+        1079
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "549": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "DUP1",
-      "path": "0"
+      "path": "4"
     },
     "550": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "551": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x230"
     },
     "554": {
       "branch": 12,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "555": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "556": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        767,
-        768
+        1092,
+        1093
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "558": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        758,
-        764
+        1083,
+        1089
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "559": {
       "branch": 13,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        758,
-        768
+        1083,
+        1093
       ],
       "op": "GT",
-      "path": "0"
+      "path": "4"
     },
     "560": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        739,
-        768
+        1064,
+        1093
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "561": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        720,
-        808
+        1045,
+        1133
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "562": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        720,
-        808
+        1045,
+        1133
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x23D"
     },
     "565": {
       "branch": 13,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        720,
-        808
+        1045,
+        1133
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "566": {
       "op": "POP"
@@ -5259,31 +5294,31 @@
     "567": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        792,
-        797
+        1117,
+        1122
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 6,
       "value": "0x0"
     },
     "569": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        792,
-        797
+        1117,
+        1122
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "570": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "571": {
       "op": "POP"
@@ -5292,240 +5327,240 @@
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "o",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "573": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        720,
-        808
+        1045,
+        1133
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "574": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        831,
-        832
+        1156,
+        1157
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x3"
     },
     "576": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "577": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        838,
-        846
+        1163,
+        1171
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x24B"
     },
     "580": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        845,
-        846
+        1170,
+        1171
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "582": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        838,
-        844
+        1163,
+        1169
       ],
       "op": "DUP5",
-      "path": "0"
+      "path": "4"
     },
     "583": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        838,
-        846
+        1163,
+        1171
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x366"
     },
     "586": {
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "i",
       "offset": [
-        838,
-        846
+        1163,
+        1171
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "587": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        838,
-        846
+        1163,
+        1171
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "588": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        834,
-        835
+        1159,
+        1160
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "589": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        834,
-        846
+        1159,
+        1171
       ],
       "op": "LT",
-      "path": "0"
+      "path": "4"
     },
     "590": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "ISZERO",
-      "path": "0"
+      "path": "4"
     },
     "591": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x27E"
     },
     "594": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "595": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        874,
-        884
+        1199,
+        1209
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x25C"
     },
     "598": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        883,
-        884
+        1208,
+        1209
       ],
       "op": "DUP2",
-      "path": "0"
+      "path": "4"
     },
     "599": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        874,
-        880
+        1199,
+        1205
       ],
       "op": "DUP5",
-      "path": "0"
+      "path": "4"
     },
     "600": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        874,
-        884
+        1199,
+        1209
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x352"
     },
     "603": {
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "i",
       "offset": [
-        874,
-        884
+        1199,
+        1209
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "604": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        874,
-        884
+        1199,
+        1209
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "605": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        888,
-        889
+        1213,
+        1214
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x0"
     },
     "607": {
       "branch": 14,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        874,
-        889
+        1199,
+        1214
       ],
       "op": "SUB",
-      "path": "0"
+      "path": "4"
     },
     "608": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        870,
-        936
+        1195,
+        1261
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x26C"
     },
     "611": {
       "branch": 14,
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        870,
-        936
+        1195,
+        1261
       ],
       "op": "JUMPI",
-      "path": "0"
+      "path": "4"
     },
     "612": {
       "op": "POP"
@@ -5533,31 +5568,31 @@
     "613": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        916,
-        921
+        1241,
+        1246
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 7,
       "value": "0x0"
     },
     "615": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        916,
-        921
+        1241,
+        1246
       ],
       "op": "SWAP3",
-      "path": "0"
+      "path": "4"
     },
     "616": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "617": {
       "op": "POP"
@@ -5569,125 +5604,125 @@
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "o",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "620": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        870,
-        936
+        1195,
+        1261
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "621": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "statement": 8,
       "value": "0x277"
     },
     "624": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        853,
-        854
+        1178,
+        1179
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "value": "0x2"
     },
     "626": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "DUP3",
-      "path": "0"
+      "path": "4"
     },
     "627": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x329"
     },
     "630": {
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "i",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "631": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "632": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "SWAP1",
-      "path": "0"
+      "path": "4"
     },
     "633": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        848,
-        854
+        1173,
+        1179
       ],
       "op": "POP",
-      "path": "0"
+      "path": "4"
     },
     "634": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "PUSH2",
-      "path": "0",
+      "path": "4",
       "value": "0x240"
     },
     "637": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "638": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        817,
-        946
+        1142,
+        1271
       ],
       "op": "JUMPDEST",
-      "path": "0"
+      "path": "4"
     },
     "639": {
       "op": "POP"
@@ -5695,31 +5730,31 @@
     "640": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        962,
-        966
+        1287,
+        1291
       ],
       "op": "PUSH1",
-      "path": "0",
+      "path": "4",
       "statement": 9,
       "value": "0x1"
     },
     "642": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        962,
-        966
+        1287,
+        1291
       ],
       "op": "SWAP3",
-      "path": "0"
+      "path": "4"
     },
     "643": {
       "fn": "OnChainPrimeFinder._isPrime",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "SWAP2",
-      "path": "0"
+      "path": "4"
     },
     "644": {
       "op": "POP"
@@ -5731,11 +5766,11 @@
       "fn": "OnChainPrimeFinder._isPrime",
       "jump": "o",
       "offset": [
-        648,
-        973
+        973,
+        1298
       ],
       "op": "JUMP",
-      "path": "0"
+      "path": "4"
     },
     "647": {
       "op": "JUMPDEST"
@@ -6314,9 +6349,9 @@
       "op": "JUMP"
     }
   },
-  "sha1": "3d69753729a2de772b9a7fb9fc3661a070d8daf6",
-  "source": "// SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.7.0 <0.9.0;\n\n\ncontract OnChainPrimeFinder {\n\n    uint[] public PRIMES;\n\n    constructor() {\n        PRIMES.push(2);\n    }\n\n    function getPrimes() public view returns (uint[] memory) {\n        return PRIMES;\n    }\n\n    function getPrimesLength() public view returns (uint) {\n        return PRIMES.length;\n    }\n\n    function findPrimes(uint256 limit) public returns (uint[] memory) {\n        uint i;\n        for (i = PRIMES[PRIMES.length - 1] | 1; i < limit; i += 2) {\n            if (_isPrime(i)) {\n                PRIMES.push(i);\n            }\n        }\n        return PRIMES;\n    }\n\n    function _isPrime(uint256 number) private pure returns (bool) {\n        if (number < 2 || (number % 2 == 0 && number > 2)) {\n            return false;\n        }\n        for (uint i = 3; i < number/2; i += 2) {\n            if (number % i == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
-  "sourceMap": "71:904:0:-:0;;;133:45;;;;;;;;;-1:-1:-1;157:6:0;:14;;;;;;;;;;169:1;157:14;;;;;71:904;;;;;;",
-  "sourcePath": "contracts/OnChainPrimeFinder.sol",
+  "sha1": "f606f32446aeb6664e5cf6b9e48d0313a2f280ae",
+  "source": "\/\/ SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.7.0 <0.9.0;\n\n\n\/\/\/ @notice Baseline workload that finds and stores primes entirely on-chain, for gas cost comparison.\ncontract OnChainPrimeFinder {\n\n    uint[] public PRIMES;\n\n    constructor() {\n        PRIMES.push(2);\n    }\n\n    \/\/\/ @notice Returns all the primes stored so far.\n    function getPrimes() public view returns (uint[] memory) {\n        return PRIMES;\n    }\n\n    \/\/\/ @notice Returns how many primes are stored so far.\n    function getPrimesLength() public view returns (uint) {\n        return PRIMES.length;\n    }\n\n    \/\/\/ @notice Appends the primes below limit, starting at the last stored one, and returns the whole list.\n    function findPrimes(uint256 limit) public returns (uint[] memory) {\n        uint i;\n        for (i = PRIMES[PRIMES.length - 1] | 1; i < limit; i += 2) {\n            if (_isPrime(i)) {\n                PRIMES.push(i);\n            }\n        }\n        return PRIMES;\n    }\n\n    function _isPrime(uint256 number) private pure returns (bool) {\n        if (number < 2 || (number % 2 == 0 && number > 2)) {\n            return false;\n        }\n        for (uint i = 3; i < number\/2; i += 2) {\n            if (number % i == 0) {\n                return false;\n            }\n        }\n        return true;\n    }\n}",
+  "sourceMap": "174:1126:4:-:0;;;236:45;;;;;;;;;-1:-1:-1;260:6:4;:14;;;;;;;;;;272:1;260:14;;;;;174:1126;;;;;;",
+  "sourcePath": "contracts\/OnChainPrimeFinder.sol",
   "type": "contract"
 }

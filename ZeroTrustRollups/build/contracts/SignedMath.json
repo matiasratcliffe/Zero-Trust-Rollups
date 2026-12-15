@@ -1,21 +1,21 @@
 {
   "abi": [],
   "allSourcePaths": {
-    "8": "contracts/utils/math/SignedMath.sol"
+    "10": "contracts\/utils\/math\/SignedMath.sol"
   },
   "ast": {
-    "absolutePath": "contracts/utils/math/SignedMath.sol",
+    "absolutePath": "contracts\/utils\/math\/SignedMath.sol",
     "exportedSymbols": {
       "SignedMath": [
-        2741
+        3293
       ]
     },
-    "id": 2742,
+    "id": 3294,
     "license": "MIT",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 2638,
+        "id": 3190,
         "literals": [
           "solidity",
           "^",
@@ -23,7 +23,7 @@
           ".20"
         ],
         "nodeType": "PragmaDirective",
-        "src": "109:24:8"
+        "src": "109:24:10"
       },
       {
         "abstract": false,
@@ -32,25 +32,25 @@
         "contractDependencies": [],
         "contractKind": "library",
         "documentation": {
-          "id": 2639,
+          "id": 3191,
           "nodeType": "StructuredDocumentation",
-          "src": "135:80:8",
+          "src": "135:80:10",
           "text": " @dev Standard signed math utilities missing in the Solidity language."
         },
         "fullyImplemented": true,
-        "id": 2741,
+        "id": 3293,
         "linearizedBaseContracts": [
-          2741
+          3293
         ],
         "name": "SignedMath",
-        "nameLocation": "224:10:8",
+        "nameLocation": "224:10:10",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 2656,
+              "id": 3208,
               "nodeType": "Block",
-              "src": "376:37:8",
+              "src": "376:37:10",
               "statements": [
                 {
                   "expression": {
@@ -59,18 +59,18 @@
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       },
-                      "id": 2651,
+                      "id": 3203,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 2649,
+                        "id": 3201,
                         "name": "a",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 2642,
-                        "src": "393:1:8",
+                        "referencedDeclaration": 3194,
+                        "src": "393:1:10",
                         "typeDescriptions": {
                           "typeIdentifier": "t_int256",
                           "typeString": "int256"
@@ -79,49 +79,49 @@
                       "nodeType": "BinaryOperation",
                       "operator": ">",
                       "rightExpression": {
-                        "id": 2650,
+                        "id": 3202,
                         "name": "b",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 2644,
-                        "src": "397:1:8",
+                        "referencedDeclaration": 3196,
+                        "src": "397:1:10",
                         "typeDescriptions": {
                           "typeIdentifier": "t_int256",
                           "typeString": "int256"
                         }
                       },
-                      "src": "393:5:8",
+                      "src": "393:5:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_bool",
                         "typeString": "bool"
                       }
                     },
                     "falseExpression": {
-                      "id": 2653,
+                      "id": 3205,
                       "name": "b",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 2644,
-                      "src": "405:1:8",
+                      "referencedDeclaration": 3196,
+                      "src": "405:1:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       }
                     },
-                    "id": 2654,
+                    "id": 3206,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "nodeType": "Conditional",
-                    "src": "393:13:8",
+                    "src": "393:13:10",
                     "trueExpression": {
-                      "id": 2652,
+                      "id": 3204,
                       "name": "a",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 2642,
-                      "src": "401:1:8",
+                      "referencedDeclaration": 3194,
+                      "src": "401:1:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
@@ -132,39 +132,39 @@
                       "typeString": "int256"
                     }
                   },
-                  "functionReturnParameters": 2648,
-                  "id": 2655,
+                  "functionReturnParameters": 3200,
+                  "id": 3207,
                   "nodeType": "Return",
-                  "src": "386:20:8"
+                  "src": "386:20:10"
                 }
               ]
             },
             "documentation": {
-              "id": 2640,
+              "id": 3192,
               "nodeType": "StructuredDocumentation",
-              "src": "241:66:8",
+              "src": "241:66:10",
               "text": " @dev Returns the largest of two signed numbers."
             },
-            "id": 2657,
+            "id": 3209,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "max",
-            "nameLocation": "321:3:8",
+            "nameLocation": "321:3:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2645,
+              "id": 3197,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2642,
+                  "id": 3194,
                   "mutability": "mutable",
                   "name": "a",
-                  "nameLocation": "332:1:8",
+                  "nameLocation": "332:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2657,
-                  "src": "325:8:8",
+                  "scope": 3209,
+                  "src": "325:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -172,10 +172,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2641,
+                    "id": 3193,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "325:6:8",
+                    "src": "325:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -185,13 +185,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 2644,
+                  "id": 3196,
                   "mutability": "mutable",
                   "name": "b",
-                  "nameLocation": "342:1:8",
+                  "nameLocation": "342:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2657,
-                  "src": "335:8:8",
+                  "scope": 3209,
+                  "src": "335:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -199,10 +199,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2643,
+                    "id": 3195,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "335:6:8",
+                    "src": "335:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -211,21 +211,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "324:20:8"
+              "src": "324:20:10"
             },
             "returnParameters": {
-              "id": 2648,
+              "id": 3200,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2647,
+                  "id": 3199,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2657,
-                  "src": "368:6:8",
+                  "scope": 3209,
+                  "src": "368:6:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -233,10 +233,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2646,
+                    "id": 3198,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "368:6:8",
+                    "src": "368:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -245,19 +245,19 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "367:8:8"
+              "src": "367:8:10"
             },
-            "scope": 2741,
-            "src": "312:101:8",
+            "scope": 3293,
+            "src": "312:101:10",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2674,
+              "id": 3226,
               "nodeType": "Block",
-              "src": "555:37:8",
+              "src": "555:37:10",
               "statements": [
                 {
                   "expression": {
@@ -266,18 +266,18 @@
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       },
-                      "id": 2669,
+                      "id": 3221,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 2667,
+                        "id": 3219,
                         "name": "a",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 2660,
-                        "src": "572:1:8",
+                        "referencedDeclaration": 3212,
+                        "src": "572:1:10",
                         "typeDescriptions": {
                           "typeIdentifier": "t_int256",
                           "typeString": "int256"
@@ -286,49 +286,49 @@
                       "nodeType": "BinaryOperation",
                       "operator": "<",
                       "rightExpression": {
-                        "id": 2668,
+                        "id": 3220,
                         "name": "b",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 2662,
-                        "src": "576:1:8",
+                        "referencedDeclaration": 3214,
+                        "src": "576:1:10",
                         "typeDescriptions": {
                           "typeIdentifier": "t_int256",
                           "typeString": "int256"
                         }
                       },
-                      "src": "572:5:8",
+                      "src": "572:5:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_bool",
                         "typeString": "bool"
                       }
                     },
                     "falseExpression": {
-                      "id": 2671,
+                      "id": 3223,
                       "name": "b",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 2662,
-                      "src": "584:1:8",
+                      "referencedDeclaration": 3214,
+                      "src": "584:1:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       }
                     },
-                    "id": 2672,
+                    "id": 3224,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "nodeType": "Conditional",
-                    "src": "572:13:8",
+                    "src": "572:13:10",
                     "trueExpression": {
-                      "id": 2670,
+                      "id": 3222,
                       "name": "a",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 2660,
-                      "src": "580:1:8",
+                      "referencedDeclaration": 3212,
+                      "src": "580:1:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
@@ -339,39 +339,39 @@
                       "typeString": "int256"
                     }
                   },
-                  "functionReturnParameters": 2666,
-                  "id": 2673,
+                  "functionReturnParameters": 3218,
+                  "id": 3225,
                   "nodeType": "Return",
-                  "src": "565:20:8"
+                  "src": "565:20:10"
                 }
               ]
             },
             "documentation": {
-              "id": 2658,
+              "id": 3210,
               "nodeType": "StructuredDocumentation",
-              "src": "419:67:8",
+              "src": "419:67:10",
               "text": " @dev Returns the smallest of two signed numbers."
             },
-            "id": 2675,
+            "id": 3227,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "min",
-            "nameLocation": "500:3:8",
+            "nameLocation": "500:3:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2663,
+              "id": 3215,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2660,
+                  "id": 3212,
                   "mutability": "mutable",
                   "name": "a",
-                  "nameLocation": "511:1:8",
+                  "nameLocation": "511:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2675,
-                  "src": "504:8:8",
+                  "scope": 3227,
+                  "src": "504:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -379,10 +379,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2659,
+                    "id": 3211,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "504:6:8",
+                    "src": "504:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -392,13 +392,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 2662,
+                  "id": 3214,
                   "mutability": "mutable",
                   "name": "b",
-                  "nameLocation": "521:1:8",
+                  "nameLocation": "521:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2675,
-                  "src": "514:8:8",
+                  "scope": 3227,
+                  "src": "514:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -406,10 +406,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2661,
+                    "id": 3213,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "514:6:8",
+                    "src": "514:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -418,21 +418,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "503:20:8"
+              "src": "503:20:10"
             },
             "returnParameters": {
-              "id": 2666,
+              "id": 3218,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2665,
+                  "id": 3217,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2675,
-                  "src": "547:6:8",
+                  "scope": 3227,
+                  "src": "547:6:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -440,10 +440,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2664,
+                    "id": 3216,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "547:6:8",
+                    "src": "547:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -452,34 +452,34 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "546:8:8"
+              "src": "546:8:10"
             },
-            "scope": 2741,
-            "src": "491:101:8",
+            "scope": 3293,
+            "src": "491:101:10",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2718,
+              "id": 3270,
               "nodeType": "Block",
-              "src": "797:162:8",
+              "src": "797:162:10",
               "statements": [
                 {
                   "assignments": [
-                    2686
+                    3238
                   ],
                   "declarations": [
                     {
                       "constant": false,
-                      "id": 2686,
+                      "id": 3238,
                       "mutability": "mutable",
                       "name": "x",
-                      "nameLocation": "866:1:8",
+                      "nameLocation": "866:1:10",
                       "nodeType": "VariableDeclaration",
-                      "scope": 2718,
-                      "src": "859:8:8",
+                      "scope": 3270,
+                      "src": "859:8:10",
                       "stateVariable": false,
                       "storageLocation": "default",
                       "typeDescriptions": {
@@ -487,10 +487,10 @@
                         "typeString": "int256"
                       },
                       "typeName": {
-                        "id": 2685,
+                        "id": 3237,
                         "name": "int256",
                         "nodeType": "ElementaryTypeName",
-                        "src": "859:6:8",
+                        "src": "859:6:10",
                         "typeDescriptions": {
                           "typeIdentifier": "t_int256",
                           "typeString": "int256"
@@ -499,13 +499,13 @@
                       "visibility": "internal"
                     }
                   ],
-                  "id": 2699,
+                  "id": 3251,
                   "initialValue": {
                     "commonType": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
                     },
-                    "id": 2698,
+                    "id": 3250,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -517,18 +517,18 @@
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           },
-                          "id": 2689,
+                          "id": 3241,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
                           "lValueRequested": false,
                           "leftExpression": {
-                            "id": 2687,
+                            "id": 3239,
                             "name": "a",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 2678,
-                            "src": "871:1:8",
+                            "referencedDeclaration": 3230,
+                            "src": "871:1:10",
                             "typeDescriptions": {
                               "typeIdentifier": "t_int256",
                               "typeString": "int256"
@@ -537,32 +537,32 @@
                           "nodeType": "BinaryOperation",
                           "operator": "&",
                           "rightExpression": {
-                            "id": 2688,
+                            "id": 3240,
                             "name": "b",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 2680,
-                            "src": "875:1:8",
+                            "referencedDeclaration": 3232,
+                            "src": "875:1:10",
                             "typeDescriptions": {
                               "typeIdentifier": "t_int256",
                               "typeString": "int256"
                             }
                           },
-                          "src": "871:5:8",
+                          "src": "871:5:10",
                           "typeDescriptions": {
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           }
                         }
                       ],
-                      "id": 2690,
+                      "id": 3242,
                       "isConstant": false,
                       "isInlineArray": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "nodeType": "TupleExpression",
-                      "src": "870:7:8",
+                      "src": "870:7:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
@@ -577,7 +577,7 @@
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           },
-                          "id": 2696,
+                          "id": 3248,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -589,18 +589,18 @@
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
                                 },
-                                "id": 2693,
+                                "id": 3245,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": false,
                                 "lValueRequested": false,
                                 "leftExpression": {
-                                  "id": 2691,
+                                  "id": 3243,
                                   "name": "a",
                                   "nodeType": "Identifier",
                                   "overloadedDeclarations": [],
-                                  "referencedDeclaration": 2678,
-                                  "src": "882:1:8",
+                                  "referencedDeclaration": 3230,
+                                  "src": "882:1:10",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_int256",
                                     "typeString": "int256"
@@ -609,32 +609,32 @@
                                 "nodeType": "BinaryOperation",
                                 "operator": "^",
                                 "rightExpression": {
-                                  "id": 2692,
+                                  "id": 3244,
                                   "name": "b",
                                   "nodeType": "Identifier",
                                   "overloadedDeclarations": [],
-                                  "referencedDeclaration": 2680,
-                                  "src": "886:1:8",
+                                  "referencedDeclaration": 3232,
+                                  "src": "886:1:10",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_int256",
                                     "typeString": "int256"
                                   }
                                 },
-                                "src": "882:5:8",
+                                "src": "882:5:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
                                 }
                               }
                             ],
-                            "id": 2694,
+                            "id": 3246,
                             "isConstant": false,
                             "isInlineArray": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "nodeType": "TupleExpression",
-                            "src": "881:7:8",
+                            "src": "881:7:10",
                             "typeDescriptions": {
                               "typeIdentifier": "t_int256",
                               "typeString": "int256"
@@ -644,48 +644,48 @@
                           "operator": ">>",
                           "rightExpression": {
                             "hexValue": "31",
-                            "id": 2695,
+                            "id": 3247,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": true,
                             "kind": "number",
                             "lValueRequested": false,
                             "nodeType": "Literal",
-                            "src": "892:1:8",
+                            "src": "892:1:10",
                             "typeDescriptions": {
                               "typeIdentifier": "t_rational_1_by_1",
                               "typeString": "int_const 1"
                             },
                             "value": "1"
                           },
-                          "src": "881:12:8",
+                          "src": "881:12:10",
                           "typeDescriptions": {
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           }
                         }
                       ],
-                      "id": 2697,
+                      "id": 3249,
                       "isConstant": false,
                       "isInlineArray": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "nodeType": "TupleExpression",
-                      "src": "880:14:8",
+                      "src": "880:14:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       }
                     },
-                    "src": "870:24:8",
+                    "src": "870:24:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
                     }
                   },
                   "nodeType": "VariableDeclarationStatement",
-                  "src": "859:35:8"
+                  "src": "859:35:10"
                 },
                 {
                   "expression": {
@@ -693,18 +693,18 @@
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
                     },
-                    "id": 2716,
+                    "id": 3268,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
-                      "id": 2700,
+                      "id": 3252,
                       "name": "x",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 2686,
-                      "src": "911:1:8",
+                      "referencedDeclaration": 3238,
+                      "src": "911:1:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
@@ -719,7 +719,7 @@
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           },
-                          "id": 2714,
+                          "id": 3266,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -731,7 +731,7 @@
                                   "typeIdentifier": "t_uint256",
                                   "typeString": "uint256"
                                 },
-                                "id": 2708,
+                                "id": 3260,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": false,
@@ -739,12 +739,12 @@
                                 "leftExpression": {
                                   "arguments": [
                                     {
-                                      "id": 2705,
+                                      "id": 3257,
                                       "name": "x",
                                       "nodeType": "Identifier",
                                       "overloadedDeclarations": [],
-                                      "referencedDeclaration": 2686,
-                                      "src": "931:1:8",
+                                      "referencedDeclaration": 3238,
+                                      "src": "931:1:10",
                                       "typeDescriptions": {
                                         "typeIdentifier": "t_int256",
                                         "typeString": "int256"
@@ -758,26 +758,26 @@
                                         "typeString": "int256"
                                       }
                                     ],
-                                    "id": 2704,
+                                    "id": 3256,
                                     "isConstant": false,
                                     "isLValue": false,
                                     "isPure": true,
                                     "lValueRequested": false,
                                     "nodeType": "ElementaryTypeNameExpression",
-                                    "src": "923:7:8",
+                                    "src": "923:7:10",
                                     "typeDescriptions": {
                                       "typeIdentifier": "t_type$_t_uint256_$",
                                       "typeString": "type(uint256)"
                                     },
                                     "typeName": {
-                                      "id": 2703,
+                                      "id": 3255,
                                       "name": "uint256",
                                       "nodeType": "ElementaryTypeName",
-                                      "src": "923:7:8",
+                                      "src": "923:7:10",
                                       "typeDescriptions": {}
                                     }
                                   },
-                                  "id": 2706,
+                                  "id": 3258,
                                   "isConstant": false,
                                   "isLValue": false,
                                   "isPure": false,
@@ -786,7 +786,7 @@
                                   "nameLocations": [],
                                   "names": [],
                                   "nodeType": "FunctionCall",
-                                  "src": "923:10:8",
+                                  "src": "923:10:10",
                                   "tryCall": false,
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_uint256",
@@ -797,21 +797,21 @@
                                 "operator": ">>",
                                 "rightExpression": {
                                   "hexValue": "323535",
-                                  "id": 2707,
+                                  "id": 3259,
                                   "isConstant": false,
                                   "isLValue": false,
                                   "isPure": true,
                                   "kind": "number",
                                   "lValueRequested": false,
                                   "nodeType": "Literal",
-                                  "src": "937:3:8",
+                                  "src": "937:3:10",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_rational_255_by_1",
                                     "typeString": "int_const 255"
                                   },
                                   "value": "255"
                                 },
-                                "src": "923:17:8",
+                                "src": "923:17:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_uint256",
                                   "typeString": "uint256"
@@ -825,26 +825,26 @@
                                   "typeString": "uint256"
                                 }
                               ],
-                              "id": 2702,
+                              "id": 3254,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
                               "lValueRequested": false,
                               "nodeType": "ElementaryTypeNameExpression",
-                              "src": "916:6:8",
+                              "src": "916:6:10",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_type$_t_int256_$",
                                 "typeString": "type(int256)"
                               },
                               "typeName": {
-                                "id": 2701,
+                                "id": 3253,
                                 "name": "int256",
                                 "nodeType": "ElementaryTypeName",
-                                "src": "916:6:8",
+                                "src": "916:6:10",
                                 "typeDescriptions": {}
                               }
                             },
-                            "id": 2709,
+                            "id": 3261,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
@@ -853,7 +853,7 @@
                             "nameLocations": [],
                             "names": [],
                             "nodeType": "FunctionCall",
-                            "src": "916:25:8",
+                            "src": "916:25:10",
                             "tryCall": false,
                             "typeDescriptions": {
                               "typeIdentifier": "t_int256",
@@ -869,18 +869,18 @@
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
                                 },
-                                "id": 2712,
+                                "id": 3264,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": false,
                                 "lValueRequested": false,
                                 "leftExpression": {
-                                  "id": 2710,
+                                  "id": 3262,
                                   "name": "a",
                                   "nodeType": "Identifier",
                                   "overloadedDeclarations": [],
-                                  "referencedDeclaration": 2678,
-                                  "src": "945:1:8",
+                                  "referencedDeclaration": 3230,
+                                  "src": "945:1:10",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_int256",
                                     "typeString": "int256"
@@ -889,96 +889,96 @@
                                 "nodeType": "BinaryOperation",
                                 "operator": "^",
                                 "rightExpression": {
-                                  "id": 2711,
+                                  "id": 3263,
                                   "name": "b",
                                   "nodeType": "Identifier",
                                   "overloadedDeclarations": [],
-                                  "referencedDeclaration": 2680,
-                                  "src": "949:1:8",
+                                  "referencedDeclaration": 3232,
+                                  "src": "949:1:10",
                                   "typeDescriptions": {
                                     "typeIdentifier": "t_int256",
                                     "typeString": "int256"
                                   }
                                 },
-                                "src": "945:5:8",
+                                "src": "945:5:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
                                 }
                               }
                             ],
-                            "id": 2713,
+                            "id": 3265,
                             "isConstant": false,
                             "isInlineArray": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "nodeType": "TupleExpression",
-                            "src": "944:7:8",
+                            "src": "944:7:10",
                             "typeDescriptions": {
                               "typeIdentifier": "t_int256",
                               "typeString": "int256"
                             }
                           },
-                          "src": "916:35:8",
+                          "src": "916:35:10",
                           "typeDescriptions": {
                             "typeIdentifier": "t_int256",
                             "typeString": "int256"
                           }
                         }
                       ],
-                      "id": 2715,
+                      "id": 3267,
                       "isConstant": false,
                       "isInlineArray": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "nodeType": "TupleExpression",
-                      "src": "915:37:8",
+                      "src": "915:37:10",
                       "typeDescriptions": {
                         "typeIdentifier": "t_int256",
                         "typeString": "int256"
                       }
                     },
-                    "src": "911:41:8",
+                    "src": "911:41:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
                     }
                   },
-                  "functionReturnParameters": 2684,
-                  "id": 2717,
+                  "functionReturnParameters": 3236,
+                  "id": 3269,
                   "nodeType": "Return",
-                  "src": "904:48:8"
+                  "src": "904:48:10"
                 }
               ]
             },
             "documentation": {
-              "id": 2676,
+              "id": 3228,
               "nodeType": "StructuredDocumentation",
-              "src": "598:126:8",
+              "src": "598:126:10",
               "text": " @dev Returns the average of two signed numbers without overflow.\n The result is rounded towards zero."
             },
-            "id": 2719,
+            "id": 3271,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "average",
-            "nameLocation": "738:7:8",
+            "nameLocation": "738:7:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2681,
+              "id": 3233,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2678,
+                  "id": 3230,
                   "mutability": "mutable",
                   "name": "a",
-                  "nameLocation": "753:1:8",
+                  "nameLocation": "753:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2719,
-                  "src": "746:8:8",
+                  "scope": 3271,
+                  "src": "746:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -986,10 +986,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2677,
+                    "id": 3229,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "746:6:8",
+                    "src": "746:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -999,13 +999,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 2680,
+                  "id": 3232,
                   "mutability": "mutable",
                   "name": "b",
-                  "nameLocation": "763:1:8",
+                  "nameLocation": "763:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2719,
-                  "src": "756:8:8",
+                  "scope": 3271,
+                  "src": "756:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1013,10 +1013,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2679,
+                    "id": 3231,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "756:6:8",
+                    "src": "756:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -1025,21 +1025,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "745:20:8"
+              "src": "745:20:10"
             },
             "returnParameters": {
-              "id": 2684,
+              "id": 3236,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2683,
+                  "id": 3235,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2719,
-                  "src": "789:6:8",
+                  "scope": 3271,
+                  "src": "789:6:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1047,10 +1047,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2682,
+                    "id": 3234,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "789:6:8",
+                    "src": "789:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -1059,24 +1059,24 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "788:8:8"
+              "src": "788:8:10"
             },
-            "scope": 2741,
-            "src": "729:230:8",
+            "scope": 3293,
+            "src": "729:230:10",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "internal"
           },
           {
             "body": {
-              "id": 2739,
+              "id": 3291,
               "nodeType": "Block",
-              "src": "1103:158:8",
+              "src": "1103:158:10",
               "statements": [
                 {
-                  "id": 2738,
+                  "id": 3290,
                   "nodeType": "UncheckedBlock",
-                  "src": "1113:142:8",
+                  "src": "1113:142:10",
                   "statements": [
                     {
                       "expression": {
@@ -1087,18 +1087,18 @@
                                 "typeIdentifier": "t_int256",
                                 "typeString": "int256"
                               },
-                              "id": 2731,
+                              "id": 3283,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
                               "lValueRequested": false,
                               "leftExpression": {
-                                "id": 2729,
+                                "id": 3281,
                                 "name": "n",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 2722,
-                                "src": "1228:1:8",
+                                "referencedDeclaration": 3274,
+                                "src": "1228:1:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
@@ -1108,28 +1108,28 @@
                               "operator": ">=",
                               "rightExpression": {
                                 "hexValue": "30",
-                                "id": 2730,
+                                "id": 3282,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": true,
                                 "kind": "number",
                                 "lValueRequested": false,
                                 "nodeType": "Literal",
-                                "src": "1233:1:8",
+                                "src": "1233:1:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_rational_0_by_1",
                                   "typeString": "int_const 0"
                                 },
                                 "value": "0"
                               },
-                              "src": "1228:6:8",
+                              "src": "1228:6:10",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_bool",
                                 "typeString": "bool"
                               }
                             },
                             "falseExpression": {
-                              "id": 2734,
+                              "id": 3286,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
@@ -1137,14 +1137,14 @@
                               "nodeType": "UnaryOperation",
                               "operator": "-",
                               "prefix": true,
-                              "src": "1241:2:8",
+                              "src": "1241:2:10",
                               "subExpression": {
-                                "id": 2733,
+                                "id": 3285,
                                 "name": "n",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 2722,
-                                "src": "1242:1:8",
+                                "referencedDeclaration": 3274,
+                                "src": "1242:1:10",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_int256",
                                   "typeString": "int256"
@@ -1155,20 +1155,20 @@
                                 "typeString": "int256"
                               }
                             },
-                            "id": 2735,
+                            "id": 3287,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "nodeType": "Conditional",
-                            "src": "1228:15:8",
+                            "src": "1228:15:10",
                             "trueExpression": {
-                              "id": 2732,
+                              "id": 3284,
                               "name": "n",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 2722,
-                              "src": "1237:1:8",
+                              "referencedDeclaration": 3274,
+                              "src": "1237:1:10",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_int256",
                                 "typeString": "int256"
@@ -1187,26 +1187,26 @@
                               "typeString": "int256"
                             }
                           ],
-                          "id": 2728,
+                          "id": 3280,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
                           "lValueRequested": false,
                           "nodeType": "ElementaryTypeNameExpression",
-                          "src": "1220:7:8",
+                          "src": "1220:7:10",
                           "typeDescriptions": {
                             "typeIdentifier": "t_type$_t_uint256_$",
                             "typeString": "type(uint256)"
                           },
                           "typeName": {
-                            "id": 2727,
+                            "id": 3279,
                             "name": "uint256",
                             "nodeType": "ElementaryTypeName",
-                            "src": "1220:7:8",
+                            "src": "1220:7:10",
                             "typeDescriptions": {}
                           }
                         },
-                        "id": 2736,
+                        "id": 3288,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -1215,48 +1215,48 @@
                         "nameLocations": [],
                         "names": [],
                         "nodeType": "FunctionCall",
-                        "src": "1220:24:8",
+                        "src": "1220:24:10",
                         "tryCall": false,
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         }
                       },
-                      "functionReturnParameters": 2726,
-                      "id": 2737,
+                      "functionReturnParameters": 3278,
+                      "id": 3289,
                       "nodeType": "Return",
-                      "src": "1213:31:8"
+                      "src": "1213:31:10"
                     }
                   ]
                 }
               ]
             },
             "documentation": {
-              "id": 2720,
+              "id": 3272,
               "nodeType": "StructuredDocumentation",
-              "src": "965:78:8",
+              "src": "965:78:10",
               "text": " @dev Returns the absolute unsigned value of a signed value."
             },
-            "id": 2740,
+            "id": 3292,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "abs",
-            "nameLocation": "1057:3:8",
+            "nameLocation": "1057:3:10",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 2723,
+              "id": 3275,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2722,
+                  "id": 3274,
                   "mutability": "mutable",
                   "name": "n",
-                  "nameLocation": "1068:1:8",
+                  "nameLocation": "1068:1:10",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2740,
-                  "src": "1061:8:8",
+                  "scope": 3292,
+                  "src": "1061:8:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1264,10 +1264,10 @@
                     "typeString": "int256"
                   },
                   "typeName": {
-                    "id": 2721,
+                    "id": 3273,
                     "name": "int256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1061:6:8",
+                    "src": "1061:6:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_int256",
                       "typeString": "int256"
@@ -1276,21 +1276,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1060:10:8"
+              "src": "1060:10:10"
             },
             "returnParameters": {
-              "id": 2726,
+              "id": 3278,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 2725,
+                  "id": 3277,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 2740,
-                  "src": "1094:7:8",
+                  "scope": 3292,
+                  "src": "1094:7:10",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1298,10 +1298,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 2724,
+                    "id": 3276,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1094:7:8",
+                    "src": "1094:7:10",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1310,24 +1310,24 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1093:9:8"
+              "src": "1093:9:10"
             },
-            "scope": 2741,
-            "src": "1048:213:8",
+            "scope": 3293,
+            "src": "1048:213:10",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "internal"
           }
         ],
-        "scope": 2742,
-        "src": "216:1047:8",
+        "scope": 3294,
+        "src": "216:1047:10",
         "usedErrors": [],
         "usedEvents": []
       }
     ],
-    "src": "109:1155:8"
+    "src": "109:1155:10"
   },
-  "bytecode": "60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea26469706673582212204d85c9ab0e3c1b164cb1557c45f11dbf0e49ca8b1cc1b1e1c15746d7944b1cda64736f6c63430008170033",
+  "bytecode": "60566037600b82828239805160001a607314602a57634e487b7160e01b600052600060045260246000fd5b30600052607381538281f3fe73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220f24e6270266b510530a4187bbefc2d7b14c4d560bf609ae48c2856d04ce2aab264736f6c63430008170033",
   "bytecodeSha1": "1ce946f6a4eaa185320328620ccf999b9e86db7c",
   "compiler": {
     "evm_version": "istanbul",
@@ -1340,15 +1340,15 @@
   "contractName": "SignedMath",
   "coverageMap": {
     "branches": {
-      "8": {}
+      "10": {}
     },
     "statements": {
-      "8": {}
+      "10": {}
     }
   },
   "dependencies": [],
-  "deployedBytecode": "73000000000000000000000000000000000000000030146080604052600080fdfea26469706673582212204d85c9ab0e3c1b164cb1557c45f11dbf0e49ca8b1cc1b1e1c15746d7944b1cda64736f6c63430008170033",
-  "deployedSourceMap": "216:1047:8:-:0;;;;;;;;",
+  "deployedBytecode": "73000000000000000000000000000000000000000030146080604052600080fdfea2646970667358221220f24e6270266b510530a4187bbefc2d7b14c4d560bf609ae48c2856d04ce2aab264736f6c63430008170033",
+  "deployedSourceMap": "216:1047:10:-:0;;;;;;;;",
   "language": "Solidity",
   "natspec": {
     "details": "Standard signed math utilities missing in the Solidity language.",
@@ -1360,7 +1360,7 @@
     216,
     1263
   ],
-  "opcodes": "PUSH20 0x0 ADDRESS EQ PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 0x4D DUP6 0xC9 0xAB 0xE EXTCODECOPY SHL AND 0x4C 0xB1 SSTORE PUSH29 0x45F11DBF0E49CA8B1CC1B1E1C15746D7944B1CDA64736F6C6343000817 STOP CALLER ",
+  "opcodes": "PUSH20 0x0 ADDRESS EQ PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 CALLCODE 0x4E PUSH3 0x70266B MLOAD SDIV ADDRESS LOG4 XOR PUSH28 0xBEFC2D7B14C4D560BF609AE48C2856D04CE2AAB264736F6C63430008 OR STOP CALLER ",
   "pcMap": {
     "0": {
       "offset": [
@@ -1368,7 +1368,7 @@
         1263
       ],
       "op": "PUSH20",
-      "path": "8",
+      "path": "10",
       "value": "0x0"
     },
     "21": {
@@ -1378,7 +1378,7 @@
         1263
       ],
       "op": "ADDRESS",
-      "path": "8"
+      "path": "10"
     },
     "22": {
       "fn": null,
@@ -1387,7 +1387,7 @@
         1263
       ],
       "op": "EQ",
-      "path": "8"
+      "path": "10"
     },
     "23": {
       "fn": null,
@@ -1396,7 +1396,7 @@
         1263
       ],
       "op": "PUSH1",
-      "path": "8",
+      "path": "10",
       "value": "0x80"
     },
     "25": {
@@ -1406,7 +1406,7 @@
         1263
       ],
       "op": "PUSH1",
-      "path": "8",
+      "path": "10",
       "value": "0x40"
     },
     "27": {
@@ -1416,7 +1416,7 @@
         1263
       ],
       "op": "MSTORE",
-      "path": "8"
+      "path": "10"
     },
     "28": {
       "fn": null,
@@ -1425,7 +1425,7 @@
         1263
       ],
       "op": "PUSH1",
-      "path": "8",
+      "path": "10",
       "value": "0x0"
     },
     "30": {
@@ -1435,7 +1435,7 @@
         1263
       ],
       "op": "DUP1",
-      "path": "8"
+      "path": "10"
     },
     "31": {
       "fn": null,
@@ -1444,12 +1444,12 @@
         1263
       ],
       "op": "REVERT",
-      "path": "8"
+      "path": "10"
     }
   },
   "sha1": "a5e931bd50678731b5d162892cff6c1acc9eb048",
-  "source": "// SPDX-License-Identifier: MIT\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/math/SignedMath.sol)\n\npragma solidity ^0.8.20;\n\n/**\n * @dev Standard signed math utilities missing in the Solidity language.\n */\nlibrary SignedMath {\n    /**\n     * @dev Returns the largest of two signed numbers.\n     */\n    function max(int256 a, int256 b) internal pure returns (int256) {\n        return a > b ? a : b;\n    }\n\n    /**\n     * @dev Returns the smallest of two signed numbers.\n     */\n    function min(int256 a, int256 b) internal pure returns (int256) {\n        return a < b ? a : b;\n    }\n\n    /**\n     * @dev Returns the average of two signed numbers without overflow.\n     * The result is rounded towards zero.\n     */\n    function average(int256 a, int256 b) internal pure returns (int256) {\n        // Formula from the book \"Hacker's Delight\"\n        int256 x = (a & b) + ((a ^ b) >> 1);\n        return x + (int256(uint256(x) >> 255) & (a ^ b));\n    }\n\n    /**\n     * @dev Returns the absolute unsigned value of a signed value.\n     */\n    function abs(int256 n) internal pure returns (uint256) {\n        unchecked {\n            // must be unchecked in order to support `n = type(int256).min`\n            return uint256(n >= 0 ? n : -n);\n        }\n    }\n}\n",
-  "sourceMap": "216:1047:8:-:0;;;;;;;;;;;;;;;-1:-1:-1;;;216:1047:8;;;;;;;;;;;;;;;;;",
-  "sourcePath": "contracts/utils/math/SignedMath.sol",
+  "source": "\/\/ SPDX-License-Identifier: MIT\n\/\/ OpenZeppelin Contracts (last updated v5.0.0) (utils\/math\/SignedMath.sol)\n\npragma solidity ^0.8.20;\n\n\/**\n * @dev Standard signed math utilities missing in the Solidity language.\n *\/\nlibrary SignedMath {\n    \/**\n     * @dev Returns the largest of two signed numbers.\n     *\/\n    function max(int256 a, int256 b) internal pure returns (int256) {\n        return a > b ? a : b;\n    }\n\n    \/**\n     * @dev Returns the smallest of two signed numbers.\n     *\/\n    function min(int256 a, int256 b) internal pure returns (int256) {\n        return a < b ? a : b;\n    }\n\n    \/**\n     * @dev Returns the average of two signed numbers without overflow.\n     * The result is rounded towards zero.\n     *\/\n    function average(int256 a, int256 b) internal pure returns (int256) {\n        \/\/ Formula from the book \"Hacker's Delight\"\n        int256 x = (a & b) + ((a ^ b) >> 1);\n        return x + (int256(uint256(x) >> 255) & (a ^ b));\n    }\n\n    \/**\n     * @dev Returns the absolute unsigned value of a signed value.\n     *\/\n    function abs(int256 n) internal pure returns (uint256) {\n        unchecked {\n            \/\/ must be unchecked in order to support `n = type(int256).min`\n            return uint256(n >= 0 ? n : -n);\n        }\n    }\n}\n",
+  "sourceMap": "216:1047:10:-:0;;;;;;;;;;;;;;;-1:-1:-1;;;216:1047:10;;;;;;;;;;;;;;;;;",
+  "sourcePath": "contracts\/utils\/math\/SignedMath.sol",
   "type": "library"
 }
