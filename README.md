@@ -51,7 +51,7 @@ Requirements: Python 3.11, [eth-brownie](https://pypi.org/project/eth-brownie/) 
 `pycryptodome`, and Node.js with [Ganache](https://www.npmjs.com/package/ganache) 7.
 
 ```
-pip install eth-brownie pycryptodome
+pip install eth-brownie pycryptodome colorama
 npm install --global ganache
 ```
 

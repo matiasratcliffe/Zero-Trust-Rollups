@@ -26,7 +26,7 @@ jobs:
           node-version: "20"
       - name: Install Brownie and Ganache
         run: |
-          pip install eth-brownie==1.22.2 pycryptodome
+          pip install eth-brownie==1.22.2 pycryptodome colorama
           npm install --global ganache@7.9.2
       - name: Run Brownie's development network on Ganache
         run: brownie networks modify development cmd=ganache-cli evm_version=istanbul
