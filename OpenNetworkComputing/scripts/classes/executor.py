@@ -37,7 +37,7 @@ class Executor:
         return self.broker.activateExecutor({"from": self.account, "value": funds})
 
     def solveRound(self):
-        """Read the request assigned to this executor when the broker reports it as locked."""
+        """Unfinished: meant to read the assigned request when locked; the check compares the broker's numeric state to "locked", so it never passes."""
         # NOTE: unfinished: the result is not computed, buffered, submitted or liberated here; the tests call those steps directly
         if self.broker.getExecutorStateByAddress(self.account) == "locked":
             executor = dict(self.broker.getExecutorByAddress(self.account))

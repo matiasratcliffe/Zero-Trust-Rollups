@@ -164,6 +164,7 @@ contract ExecutionBroker is Transferable {
     }
 
     /// @notice Returns the addresses of the active executors, as one array per category.
+    /// @dev NOTE: the write index is shared across categories, so the call reverts when more than one category has active executors.
     function getActiveExecutorsList() public view returns (address[][] memory) {
         address[][] memory addresses = new address[][](3);
         uint24 j = 0;
@@ -274,6 +275,7 @@ contract ExecutionBroker is Transferable {
     }
 
     /// @notice Returns the active executor at a position counted across HIGHEST, STANDARD and LOWEST, in order.
+    /// @dev NOTE: a position equal to the number of HIGHEST executors reverts when there are STANDARD executors, so the first STANDARD executor is never returned.
     function getActiveExecutorByAbsolutePosition(uint position) public view returns (Executor memory executor) {
         if (position < executorsCollection.executorCategories[uint8(CategoryIdentifiers.HIGHEST)].amountOfActiveExecutors) {
             return getActiveExecutorByRelativePosition(position, CategoryIdentifiers.HIGHEST);

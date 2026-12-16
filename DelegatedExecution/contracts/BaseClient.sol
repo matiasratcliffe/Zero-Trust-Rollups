@@ -33,7 +33,7 @@ abstract contract BaseClient is Ownable {
     /// @notice Runs the client's computation on the given input and returns the encoded result.
     /// @dev Must be pure, so that an on-chain challenge reproduces the off-chain execution.
     function clientLogic(ClientInput calldata input) external virtual pure returns (bytes memory);
-    /// @notice Post-processes the result of a solidified request; does nothing unless overridden.
+    /// @notice Post-processes the result of a request once it is solidified; does nothing unless overridden.
     /// @dev Callable only by this contract, which limits its gas to the request's postProcessingGas.
     function processResult(bytes memory result) public virtual onlyClient {}
     /// @notice Returns the struct layout of the input data expected by the given function ID.
@@ -70,6 +70,7 @@ abstract contract BaseClient is Ownable {
     }
 
     /// @notice Challenges the unsolidified submission of one of this client's requests; true if it was wrong.
+    /// @dev NOTE: post-processing receives the result as submitted before the challenge, even when the challenge replaced it.
     function challengeSubmission(uint requestID) external returns (bool) {
         require(activeRequestIDs[requestID] == true, "This ID does not belong to an active request within this client");
         Request memory request = brokerContract.getRequest(requestID);
