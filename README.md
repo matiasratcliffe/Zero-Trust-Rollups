@@ -1,1 +1,130 @@
-# DelegatedExecution
+# Zero Trust Rollups
+
+Source code of the Computer Engineering thesis *Zero Trust Rollups: Off-chain delegated execution
+with on-chain result retribution* (Matías Ratcliffe, Pontificia Universidad Católica Argentina, 2024)
+and of the short paper condensed from it.
+
+The thesis asks whether Ethereum can coordinate and pay for a decentralized computing network in
+which the work is done off-chain and only coordination, incentives and results touch the chain. It
+proposes three protocols, implements each one in Solidity and measures its gas cost on a local chain.
+This repository holds those three implementations, with the Python scripts and tests used to take the
+measurements.
+
+Both documents are in [`ZTR_revised_documents.zip`](ZTR_revised_documents.zip) (Word and PDF), and
+the slides of the thesis defence are in `Zero trust rollups.pptx`.
+
+## The three protocols
+
+| Folder | Protocol | Thesis section | How a result is trusted |
+|---|---|---|---|
+| [`DelegatedExecution`](DelegatedExecution) | Optimistic Execution | 5.1 | One executor publishes the result. Anyone can challenge it during a dispute window by re-running the logic on-chain. |
+| [`OpenNetworkComputing`](OpenNetworkComputing) | Open Chain Computing | 5.2 | Several staked executors, assigned pseudo-randomly, commit to a salted hash of their result and then reveal it. The majority result wins. |
+| [`ZeroTrustRollups`](ZeroTrustRollups) | Zero Trust Rollups | 5.3 | The client contract verifies every result on-chain the moment it is published. For problems that are hard to solve and cheap to verify. |
+
+Usage examples implemented here:
+
+- **Prime numbers** (Optimistic Execution, section 5.1.5): `PrimeFinder` delegates the search for
+  primes; `OnChainPrimeFinder` does the same search on-chain, for comparison.
+- **API registration** (Zero Trust Rollups, section 5.3.5): `APIProvider` maps an API to its signing
+  address and `APIConsumer` verifies on-chain that a response was signed by it.
+- **TS3000** (Zero Trust Rollups, section 5.3.5): a key split into chained fragments, each one found
+  by brute force off-chain and verified on-chain. `OnchainTS3000` is the simplified all-on-chain
+  version used for the cost comparison.
+
+Open Chain Computing has no usage example: as section 5.2.5 explains, its execution environment is
+outside the scope of the thesis, and the tests measure the cost of distributing requests.
+
+## Layout
+
+Each folder is an independent [Brownie](https://eth-brownie.readthedocs.io) project:
+
+- `contracts/`: the Solidity contracts. `ExecutionBroker` manages requests, executors and payments;
+  `BaseClient` is the base of the contracts that create requests and process their results.
+- `scripts/classes/`: Python classes that play the roles of the protocol (requestor, executor, miner,
+  oracle) against the contracts.
+- `tests/`: the tests, including the cost tests whose printouts appear as figures in the thesis.
+- `build/contracts/`: the compiled contracts.
+
+## Running the tests
+
+Requirements: Python 3.11, [eth-brownie](https://pypi.org/project/eth-brownie/) 1.22,
+`pycryptodome`, and Node.js with [Ganache](https://www.npmjs.com/package/ganache) 7.
+
+```
+pip install eth-brownie pycryptodome
+npm install --global ganache
+```
+
+Then, inside any of the three folders:
+
+```
+cp .env.example .env
+brownie test -s
+```
+
+`-s` shows what the tests print, including the gas cost of each operation. The tests run on
+Brownie's `development` network, a local Ganache chain that Brownie starts and stops by itself.
+
+`test_onchain_ts3000` brute-forces thirty fragments on-chain. A single transaction of that test can
+use about 15 million gas, so it is skipped unless the local chain has a block gas limit of at least
+16 million, and it takes several minutes:
+
+```
+brownie networks modify development gas_limit=20000000
+```
+
+## Compiler
+
+The contracts are compiled with Solidity 0.8.23, the optimizer at 200 runs and the Istanbul EVM
+version, the settings used for the measurements in the thesis. `OpenNetworkComputing` and
+`ZeroTrustRollups` pin them in `brownie-config.yaml`. `DelegatedExecution` does not: the `PrimeFinder`
+artifact in `build/contracts/` was compiled by Solidity 0.8.19, the figures of the prime-number
+example were measured on it, and it is kept as it is. Gas consumption is deterministic for a given
+compiler and EVM version, so recompiling with other settings changes the figures.
+
+## Status and known limitations
+
+This is a research prototype written to measure costs. It has not been audited and must not be
+deployed with real funds.
+
+The contracts are kept exactly as they were measured, including the defects found since. The tests
+that hit one are marked as expected failures, and the tests of behaviour that this version of the
+contracts does not have are skipped, each with its reason. Section 5.5 of the thesis lists the
+assumptions and limitations of the three protocols.
+
+Known defects:
+
+- `DelegatedExecution`
+  - `ExecutionBroker.cancelAcceptance` clears the acceptor before refunding it, so the insurance
+    refund goes to the zero address.
+  - `ExecutionBroker._solidify` does not stop after refunding the unused confirmer fees, so a request
+    solidified without confirmers refunds its client three fees for the two it paid.
+  - `ExecutionBroker.challengeSubmission` gives the confirmers' deposits to a successful challenger
+    only when a confirmer slot is empty; with every slot taken they stay in the broker.
+  - `BaseClient.challengeSubmission` post-processes the result as it was before the challenge, even
+    when the challenge replaced it.
+  - `OnChainPrimeFinder.findPrimes` stores the last prime again when it is called a second time.
+- `OpenNetworkComputing`
+  - `ExecutionBroker.getActiveExecutorsList` reverts when more than one category has active
+    executors.
+  - `ExecutionBroker.getActiveExecutorByAbsolutePosition` reverts for a position equal to the number
+    of executors in the highest category when the standard one is not empty, so `submitRequest` can
+    revert depending on its seed.
+  - `ExecutionBroker.registerExecutor` lets an executor that has left the lowest category register a
+    second time.
+  - `rotateExecutors`, `truncateExecutors` and `forceResultLiberation` are disabled, so a request
+    waits for all its executors.
+- `ZeroTrustRollups`
+  - `ExecutionBroker.submitResult` clears the executor of a rejected result before refunding its
+    stake, so the refund goes to the zero address.
+
+## Citing
+
+> M. Ratcliffe, "Zero Trust Rollups: Off-chain delegated execution with on-chain result retribution,"
+> Computer Engineering thesis, Pontificia Universidad Católica Argentina, 2024.
+
+To cite the code, cite a release tag of this repository.
+
+## License
+
+[GNU General Public License v3.0](LICENSE).
