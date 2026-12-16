@@ -28,6 +28,8 @@ jobs:
         run: |
           pip install eth-brownie==1.22.2 pycryptodome
           npm install --global ganache@7.9.2
+      - name: Run Brownie's development network on Ganache
+        run: brownie networks modify development cmd=ganache-cli evm_version=istanbul
       - name: Create the .env file the project expects
         run: cp .env.example .env
       - name: Run the tests

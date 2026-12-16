@@ -4,7 +4,7 @@ from scripts.classes.utils.logger import Logger
 from brownie.convert.datatypes import HexString
 from scripts.classes.requestor import Requestor
 from scripts.classes.executor import Executor
-from brownie import network
+from brownie import network, chain
 import pytest
 import time
 
@@ -81,7 +81,7 @@ class TestExecutor:
         assert executor1.account.balance() == originalBalance1 - (transaction1.gas_used * transaction1.gas_price) - broker.requests(reqID).dict()["challengeInsurance"]
         with pytest.raises(Exception, match="There already is an unexpired acceptance for this request"):
             executor2._acceptRequest(reqID)
-        time.sleep(6)
+        chain.sleep(6)  # Moves the chain's clock past the acceptance's expiry
         originalBalance1 = executor1.account.balance()
         originalBalance2 = executor2.account.balance()
         transaction2 = executor2._acceptRequest(reqID)

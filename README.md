@@ -55,6 +55,13 @@ pip install eth-brownie pycryptodome
 npm install --global ganache
 ```
 
+Brownie 1.22 starts Anvil for its `development` network. The measurements were taken on Ganache
+with the Istanbul rules, so point that network at Ganache once:
+
+```
+brownie networks modify development cmd=ganache-cli evm_version=istanbul
+```
+
 Then, inside any of the three folders:
 
 ```
@@ -62,8 +69,8 @@ cp .env.example .env
 brownie test -s
 ```
 
-`-s` shows what the tests print, including the gas cost of each operation. The tests run on
-Brownie's `development` network, a local Ganache chain that Brownie starts and stops by itself.
+`-s` shows what the tests print, including the gas cost of each operation. Brownie starts and stops
+the local chain by itself.
 
 `test_onchain_ts3000` brute-forces thirty fragments on-chain. A single transaction of that test can
 use about 15 million gas, so it is skipped unless the local chain has a block gas limit of at least
