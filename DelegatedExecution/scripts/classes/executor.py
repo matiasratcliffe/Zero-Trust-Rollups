@@ -56,10 +56,10 @@ class Executor:
         requests = [self.broker.requests(reqID) for reqID in range(self.broker.requestCount())]
         for index, req in enumerate(requests):
             if not req.dict()['cancelled']:
-                if int(req.dict()['acceptance'][0], 16) == 0:
+                if int(req['acceptance'][0], 16) == 0:
                     Logger.log(f"Added request {index} to unaccepted requests")
                     self.unacceptedRequests.append(index)
-                elif int(req.dict()['submission'][0], 16) != 0 and not req.dict()['submission'][3]:
+                elif int(req['submission'][0], 16) != 0 and not req['submission'][3]:
                     Logger.log(f"Added request {index} to unsolidified submissions")
                     self.unsolidifiedSubmissions.append(index)
     
@@ -87,7 +87,7 @@ class Executor:
             client = ClientFactory.at(address=self.broker.requests(requestID).dict()['client'])
         except:
             client = DummyFactory.at(address=self.broker.requests(requestID).dict()['client'])
-        return client.clientLogic(self.broker.requests(requestID).dict()['input'])
+        return client.clientLogic(self.broker.requests(requestID)['input'])
 
     def _submitResult(self, requestID, result, gas_price=0):
         """Submit the result for the request and return the transaction."""
@@ -128,7 +128,7 @@ class Executor:
             requestID = self.unacceptedRequests.pop(0)
             self._acceptRequest(requestID)
             time.sleep(2)
-            if str(self.broker.requests(requestID).dict()['acceptance'][0]) == self.account.address:
+            if str(self.broker.requests(requestID)['acceptance'][0]) == self.account.address:
                 result = self._computeResult(requestID)
                 self._submitResult(requestID, result)
         else:

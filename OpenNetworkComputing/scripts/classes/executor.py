@@ -1,5 +1,13 @@
 from scripts.classes.executionState import ExecutionState
 from scripts.classes.utils.logger import Logger
+from enum import IntEnum
+
+
+class ExecutorState(IntEnum):
+    """Mirror of the broker's ExecutorState enum, which the contract returns as a number."""
+    ACTIVE = 0
+    INACTIVE = 1
+    LOCKED = 2
 
 
 @Logger.LogClassMethods()

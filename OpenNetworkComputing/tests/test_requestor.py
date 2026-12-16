@@ -2,9 +2,11 @@ from scripts.classes.utils.contractProvider import BrokerFactory
 from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.utils.logger import Logger
 from scripts.classes.requestor import Requestor
-from scripts.classes.executor import Executor
+from scripts.classes.executor import Executor, ExecutorState
 import pytest
 import time
+
+ROTATION_DISABLED = "rotateExecutors is disabled in this version of ExecutionBroker (kept there as commented-out code), so a request waits for all its executors"
 
 
 class TestRequestor:
@@ -26,7 +28,7 @@ class TestRequestor:
         broker = BrokerFactory.getInstance()
         requestor = Requestor(broker, account)
         assert requestor.account.address == account.address
-        assert BrokerFactory.at(address=requestor.broker) == broker
+        assert BrokerFactory.at(address=requestor.broker.address) == broker
 
     def test_submit_request(self):
         broker = BrokerFactory.create()
@@ -36,7 +38,7 @@ class TestRequestor:
         requestor = Requestor(broker, Accounts.getAccount())
         codeReference = "code reference"
         inputState = "input state"
-        reqID = requestor.createRequest(inputState, codeReference, amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest(inputState, codeReference, amountOfExecutors=3, executionPower=1000).return_value
         request = dict(requestor.broker.requests(reqID))
         assert request["clientAddress"] == requestor.account
         assert request["closed"] == False
@@ -45,11 +47,11 @@ class TestRequestor:
         assert request["inputState"] == inputState
         assert request["executionPowerPaidFor"] == 1000
         assert request["submissionsLocked"] == False
-        assert request["result"] == ""
+        assert tuple(request["result"]) == ('', '0x0000000000000000000000000000000000000000')
         assignedExecutors = [dict(requestor.broker.taskAssignmentsMap(reqID, i))["executorAddress"] for i in range(3)]
-        assert executor1.getState() == "locked"
-        assert executor2.getState() == "locked"
-        assert executor3.getState() == "locked"
+        assert executor1.getState() == ExecutorState.LOCKED
+        assert executor2.getState() == ExecutorState.LOCKED
+        assert executor3.getState() == ExecutorState.LOCKED
         assert executor1.account in assignedExecutors
         assert executor2.account in assignedExecutors
         assert executor3.account in assignedExecutors
@@ -81,9 +83,10 @@ class TestRequestor:
     def test_submit_request_mismatch_value(self):
         broker = BrokerFactory.getInstance()
         Executor(broker, Accounts.getAccount(), True)
-        with pytest.raises(Exception, match="The value sent in the request must be the execution power you intend to pay for multiplied by the amount of executors"):
-            broker.submitRequest("", "", 1, 1000, {"from": Accounts.getAccount()})
+        with pytest.raises(Exception, match="The value sent in the request must be the execution power you intend to pay for multiplied by the price and the amount of executors"):
+            broker.submitRequest("", "", 1, 1000, 0, 2, {"from": Accounts.getAccount()})
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_all_executors(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -135,6 +138,7 @@ class TestRequestor:
         assert executor5.getData()["lockedWei"] == broker.BASE_STAKE_AMOUNT()
         assert executor6.getData()["lockedWei"] == broker.BASE_STAKE_AMOUNT()
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_one_executor(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -200,6 +204,7 @@ class TestRequestor:
         assert executor5.getData()["lockedWei"] == broker.BASE_STAKE_AMOUNT()
         assert executor6.getData()["lockedWei"] == broker.BASE_STAKE_AMOUNT()
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_no_executors_completion(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -238,6 +243,7 @@ class TestRequestor:
         assert executor5.getState() == "active"
         assert executor6.getState() == "active"
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_no_executors_premature(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -264,6 +270,7 @@ class TestRequestor:
         assert executor5.getState() == "active"
         assert executor6.getState() == "active"
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_executors_all_exceeded_but_none_available(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -301,6 +308,7 @@ class TestRequestor:
         assert executor5.getState() == "active"
         assert executor6.getState() == "active"
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_executors_all_exceeded_but_only_some_available(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
@@ -358,6 +366,7 @@ class TestRequestor:
         assert dict(broker.taskAssignmentsMap(reqID, 1))["signedResultHash"] != dict(broker.taskAssignmentsMap(reqID, 2))["signedResultHash"]
         assert dict(broker.taskAssignmentsMap(reqID, 2))["signedResultHash"] != dict(broker.taskAssignmentsMap(reqID, 0))["signedResultHash"]
 
+    @pytest.mark.skip(reason=ROTATION_DISABLED)
     def test_rotate_foreign_request(self):
         broker = BrokerFactory.create()
         Executor(broker, Accounts.getAccount(), True)

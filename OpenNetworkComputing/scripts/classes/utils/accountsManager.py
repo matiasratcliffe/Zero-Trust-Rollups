@@ -1,5 +1,6 @@
 from brownie import network, config, accounts
 from random import randint
+from os import urandom
 
 
 class Accounts:
@@ -13,6 +14,11 @@ class Accounts:
     def count():
         """Return the number of available accounts."""
         return len(accounts)
+
+    def ensureCount(amount):
+        """Add new accounts, each funded with 1 ether by the first one, until at least the given number is available."""
+        while Accounts.count() < amount:
+            Accounts.getFromIndex(0).transfer(accounts.add(urandom(32)), "1 ether")
 
     def _loadAccounts():
         """Add the wallets configured for the active network; raise if the network has no entry."""

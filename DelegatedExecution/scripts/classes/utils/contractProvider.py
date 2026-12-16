@@ -37,7 +37,7 @@ class BrokerFactory:
             return ExecutionBroker.at(address)
         if index and not address:
             return ExecutionBroker[index]
-        raise "This method requires 1 keyValue parameter (address XOR index)"
+        raise ValueError("This method requires 1 keyValue parameter (address XOR index)")
 
     def count():
         """Return the number of ExecutionBroker deployments known to Brownie."""
@@ -56,12 +56,12 @@ class ClientFactory:
             return ClientFactory.create(broker=BrokerFactory.getInstance(), owner=Accounts.getAccount())
 
     def create(broker, owner=None, gas_price=None):
-        """Deploy a new PrimeFinder linked to the given broker."""
+        """Deploy a new PrimeFinder linked to the given broker, from the given or a random account."""
+        if owner == None:
+            owner = Accounts.getAccount()
         transactionMetadata = {"from": owner}
         if gas_price != None:
             transactionMetadata["gas_price"] = gas_price
-        if owner == None:
-            owner = Accounts.getAccount()
         return PrimeFinder.deploy(
             broker.address,
             transactionMetadata,
@@ -74,7 +74,7 @@ class ClientFactory:
             return PrimeFinder.at(address)
         if index and not address:
             return PrimeFinder[index]
-        raise "This method requires 1 keyValue parameter (address XOR index)"
+        raise ValueError("This method requires 1 keyValue parameter (address XOR index)")
 
     def count():
         """Return the number of PrimeFinder deployments known to Brownie."""
@@ -92,12 +92,12 @@ class DummyFactory:
             return ClientFactory.create(broker=BrokerFactory.getInstance(), owner=Accounts.getAccount())
 
     def create(broker, owner=None, gas_price=None):
-        """Deploy a new DummyClient linked to the given broker."""
+        """Deploy a new DummyClient linked to the given broker, from the given or a random account."""
+        if owner == None:
+            owner = Accounts.getAccount()
         transactionMetadata = {"from": owner}
         if gas_price != None:
             transactionMetadata["gas_price"] = gas_price
-        if owner == None:
-            owner = Accounts.getAccount()
         return DummyClient.deploy(
             broker.address,
             transactionMetadata,
@@ -110,7 +110,7 @@ class DummyFactory:
             return DummyClient.at(address)
         if index and not address:
             return DummyClient[index]
-        raise "This method requires 1 keyValue parameter (address XOR index)"
+        raise ValueError("This method requires 1 keyValue parameter (address XOR index)")
 
     def count():
         """Return the number of DummyClient deployments known to Brownie."""

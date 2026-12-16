@@ -40,7 +40,7 @@ class BrokerFactory:
             return ExecutionBroker.at(address)
         if index and not address:
             return ExecutionBroker[index]
-        raise "This method requires 1 keyValue parameter (address XOR index)"
+        raise ValueError("This method requires 1 keyValue parameter (address XOR index)")
 
     def count():
         """Return the number of ExecutionBroker deployments known to Brownie."""

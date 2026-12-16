@@ -3,7 +3,7 @@ from brownie import OnChainPrimeFinder, accounts
 
 class TestOnChainPrimeFinder:
     """Measures the gas used to find the primes below 1000 entirely on-chain."""
-    def setup(self):
+    def setup_method(self, method):
         self.reference_gas_price = 58160642908  # 58 GWei
         self.primes = [
             2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 

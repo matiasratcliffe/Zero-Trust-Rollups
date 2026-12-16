@@ -1,3 +1,4 @@
+import os
 from scripts.classes.utils.contractProvider import BrokerFactory
 from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.TS3000Requestor import TS3000Requestor, AESCipher
@@ -21,6 +22,9 @@ class TestTS3000:
 
     def test_ts3000_ztr(self):
         fileName = "text_file"
+        if not os.path.exists(fileName):
+            with open(fileName, "w") as f:
+                f.write("Sample text encrypted with the TS3000 key. " * 25)
         broker = BrokerFactory.getInstance()
         requestorAccount = Accounts.getFromIndex(0)
         initialRequestorBalance = requestorAccount.balance()
@@ -53,8 +57,6 @@ class TestTS3000:
         print(f"totalMiningCost: {totalMiningCost:,}")
         print(f"finalKey: {requestor.client.finalKey()}")
         print("============================== short test summary info ================================")
-
-        raise "Interactive Console"
 
         with open(f"{fileName}.decrypted", "w") as f1:
             decryptedText = AESCipher(finalKey).decryptFile("text_file.encrypted")

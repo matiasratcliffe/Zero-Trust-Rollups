@@ -1,9 +1,10 @@
 from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.utils.logger import Logger
-from brownie import OnchainTS3000
+from brownie import OnchainTS3000, chain
 from eth_utils import keccak
 from eth_abi import encode
 from random import randint
+import pytest
 
 
 class TestOnchainTS3000:
@@ -34,6 +35,9 @@ class TestOnchainTS3000:
         return passcodes, hashes 
 
     def test_onchain_ts3000(self):
+        # NOTE: at difficulty 4 one resolveOnChain call can use about 15.1 million gas (passcode 9999)
+        if chain[-1].gasLimit < 16000000:
+            pytest.skip("needs a local chain with a block gas limit of at least 16,000,000")
         amount = 30
         difficulty = 4
         passcodes, hashes = self.get_test_data(amount, difficulty)
@@ -60,4 +64,4 @@ class TestOnchainTS3000:
         print(f"Original Passcodes: {passcodes}")
         print(f"Calculated Passcodes: {calculatedPasscodes}")
 
-        raise "Interactive Console"
+        assert calculatedPasscodes == passcodes

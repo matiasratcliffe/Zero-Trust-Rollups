@@ -2,7 +2,7 @@ from scripts.classes.utils.contractProvider import BrokerFactory
 from scripts.classes.utils.accountsManager import Accounts
 from scripts.classes.utils.logger import Logger
 from scripts.classes.requestor import Requestor
-from scripts.classes.executor import Executor
+from scripts.classes.executor import Executor, ExecutorState
 from eth_utils import keccak
 from eth_abi import encode
 from os import urandom
@@ -34,7 +34,8 @@ class TestExecutor:
         for i in range(amountOfExecutors):
             registrationCosts[i] = registrationCosts[i] - Accounts.getFromIndex(i + 2).balance()
         requestor = Requestor(broker, Accounts.getFromIndex(1))
-        request = requestor.createRequest(executionStateSampleValue, "code reference", amountOfExecutors=i+1, executionPower=1000)
+        # NOTE: these are the references used for the measurements of Table II of the thesis; the input one grows with the number of executors, not with the result size
+        request = requestor.createRequest(f"{registrationCosts} - {executors}", f"{amountOfExecutors} {resultSize}", amountOfExecutors=i+1, executionPower=1000)
         requestCreationCost = request.gas_used
         reqID = request.return_value
         results = []
@@ -53,11 +54,11 @@ class TestExecutor:
             liberationTXs.append(executors[i]._liberateResult(reqID))
             firstLiberationsAvgCost += liberationTXs[-1].gas_used / (amountOfExecutors - 1)
         assert dict(broker.requests(reqID))["closed"] == False
-        assert dict(broker.requests(reqID))["result"] == ('', '0x0000000000000000000000000000000000000000')
+        assert tuple(dict(broker.requests(reqID))["result"]) == ('', '0x0000000000000000000000000000000000000000')
         liberationTXs.append(executors[-1]._liberateResult(reqID))
         results[0].signingAddress = broker.address
         assert dict(broker.requests(reqID))["closed"] == True
-        assert dict(broker.requests(reqID))["result"] == results[0].toTuple()
+        assert tuple(dict(broker.requests(reqID))["result"]) == results[0].toTuple()
         if printInfo:
             for i in range(amountOfExecutors):
                 print(f"Executor {i + 1} registration cost: {registrationCosts[i]}")
@@ -76,12 +77,12 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor = Executor(broker, account)
         assert executor.account.address == account.address
-        assert BrokerFactory.at(address=executor.broker) == broker
+        assert BrokerFactory.at(address=executor.broker.address) == broker
     
     def test_create_and_register_new_executor_check_state(self):
         broker = BrokerFactory.create()
         executor = Executor(broker, Accounts.getAccount(), True)
-        assert broker.getExecutorStateByAddress(executor.account) == "active"
+        assert broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
         executorData = executor.getData()
         assert executorData["accurateSolvings"] == 0
         assert executorData["assignedRequestID"] == 0
@@ -101,15 +102,15 @@ class TestExecutor:
         broker = BrokerFactory.create()
         account = Accounts.getAccount()
         Executor(broker, account, True)
-        assert broker.getExecutorStateByAddress(account) == "active"
+        assert broker.getExecutorStateByAddress(account) == ExecutorState.ACTIVE
         executor = Executor(broker, account, False)
-        assert broker.getExecutorStateByAddress(executor.account) == "active"
+        assert broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
 
     def test_create_and_register_existing_executor(self):
         broker = BrokerFactory.create()
         account = Accounts.getAccount()
         Executor(broker, account, True)
-        assert broker.getExecutorStateByAddress(account) == "active"
+        assert broker.getExecutorStateByAddress(account) == ExecutorState.ACTIVE
         with pytest.raises(Exception, match="This address is already registered as an active executor"):
             Executor(broker, account, True)
 
@@ -119,30 +120,30 @@ class TestExecutor:
 
     def test_pause_executor(self):
         executor = Executor(BrokerFactory.create(), Accounts.getAccount(), True)
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "active"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
         executor.pauseExecutor()
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "inactive"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.INACTIVE
         assert executor.getData()['lockedWei'] == executor.broker.BASE_STAKE_AMOUNT()
     
     def test_pause_paused_executor(self):
         executor = Executor(BrokerFactory.create(), Accounts.getAccount(), True)
         executor.pauseExecutor()
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "inactive"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.INACTIVE
         with pytest.raises(Exception, match="This address does not belong to an active executor"):
             executor.pauseExecutor()
     
     def test_pause_non_registered_executor(self):
         executor = Executor(BrokerFactory.create(), Accounts.getAccount())
-        with pytest.raises(Exception, match="This address does not belong to an active executor"):
+        with pytest.raises(Exception, match="This address does not belong to a registered executor"):
             executor.pauseExecutor()
 
     def test_pause_executor_withdraw(self):
         executor = Executor(BrokerFactory.create(), Accounts.getAccount(), True)
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "active"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
         stake = executor.getData()["lockedWei"]
         originalBalance = executor.account.balance()
         transaction = executor.pauseExecutor(True)
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "inactive"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.INACTIVE
         assert executor.account.balance() == originalBalance - (transaction.gas_used * transaction.gas_price) + stake
         assert executor.getData()['lockedWei'] == 0
 
@@ -151,7 +152,7 @@ class TestExecutor:
         account = Accounts.getAccount()
         executor = Executor(broker, account, True)
         executor.pauseExecutor()
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "inactive"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.INACTIVE
         with pytest.raises(Exception, match="The executor is already present, but inactive"):
             Executor(broker, account, True)
 
@@ -160,9 +161,9 @@ class TestExecutor:
         account = Accounts.getAccount()
         executor = Executor(broker, account, True)
         executor.pauseExecutor()
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "inactive"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.INACTIVE
         executor.activateExecutor()
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "active"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
 
     def test_activate_non_paused_executor(self):
         executor = Executor(BrokerFactory.create(), Accounts.getAccount(), True)
@@ -184,14 +185,14 @@ class TestExecutor:
         executor = Executor(BrokerFactory.create(), Accounts.getAccount(), True)
         executor.pauseExecutor(True)
         executor.activateExecutor(executor.broker.BASE_STAKE_AMOUNT())
-        assert executor.broker.getExecutorStateByAddress(executor.account) == "active"
+        assert executor.broker.getExecutorStateByAddress(executor.account) == ExecutorState.ACTIVE
 
     def test_register_already_present_busy_executor(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
         requestor.createRequest("input reference", "code reference", amountOfExecutors=1, executionPower=1000)
-        assert executor1.getState() == "locked"
+        assert executor1.getState() == ExecutorState.LOCKED
         with pytest.raises(Exception, match="The executor is already present, but busy"):
             Executor(broker, Accounts.getFromIndex(0), True)
 
@@ -201,7 +202,7 @@ class TestExecutor:
         Executor(broker, Accounts.getFromIndex(1), True)
         Executor(broker, Accounts.getFromIndex(2), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000).return_value
         executor1 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 0))["executorAddress"]), False)
         executor2 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 1))["executorAddress"]), False)
         executor3 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 2))["executorAddress"]), False)
@@ -226,7 +227,7 @@ class TestExecutor:
         Executor(broker, Accounts.getFromIndex(1), True)
         Executor(broker, Accounts.getFromIndex(2), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000).return_value
         executor1 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 0))["executorAddress"]), False)
         executor2 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 1))["executorAddress"]), False)
         executor3 = Executor(broker, Accounts.getFromKey(dict(broker.taskAssignmentsMap(reqID, 2))["executorAddress"]), False)
@@ -255,7 +256,7 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code referece", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code referece", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
@@ -268,7 +269,7 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
@@ -280,7 +281,7 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
@@ -293,7 +294,7 @@ class TestExecutor:
         executor2 = Executor(broker, Accounts.getFromIndex(1), True)
         executor3 = Executor(broker, Accounts.getFromIndex(2), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         result2 = executor2._calculateFinalState(reqID)
@@ -309,7 +310,7 @@ class TestExecutor:
         assert executor1.getAssignment()["signedResultHash"].hex() == result1.getSignedHash().hex()
         result1.signingAddress = broker.address
         assert executor1.getAssignment()["unsignedResultHash"].hex() == keccak(encode(['(string,address)'], [result1.toTuple()])).hex()
-        assert executor1.getAssignment()["result"] == result1.toTuple()
+        assert tuple(executor1.getAssignment()["result"]) == result1.toTuple()
         assert dict(broker.requests(reqID))["closed"] == False
 
     def test_liberate_last_result_all_correct(self):
@@ -354,22 +355,20 @@ class TestExecutor:
         for line in lastLiberationCosts:
             print(line)
 
-        raise "interactive console"
-
     def test_executor_registration_costs(self):
         broker = BrokerFactory.create()
+        Accounts.ensureCount(30)
         executors = []
         for i in range(30):
             executors.append(Executor(broker, Accounts.getFromIndex(i), True))
         for i, executor in enumerate(executors):
             print(f"Executor {(i+1):02d} registration cost: {executor.registrationCost}")
-        raise "print results"
 
     def test_liberate_result_from_unregistered_executor(self):
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
@@ -381,7 +380,7 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == True
@@ -405,7 +404,7 @@ class TestExecutor:
         executor2 = Executor(broker, Accounts.getFromIndex(1), True)
         executor3 = Executor(broker, Accounts.getFromIndex(2), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         result2 = executor2._calculateFinalState(reqID)
         result3 = executor3._calculateFinalState(reqID)
@@ -420,7 +419,7 @@ class TestExecutor:
         broker = BrokerFactory.create()
         executor1 = Executor(broker, Accounts.getFromIndex(0), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=1, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         assert dict(broker.requests(reqID))["submissionsLocked"] == False
         with pytest.raises(Exception, match="You must first submit a signed result hash before you can liberate it"):
@@ -432,7 +431,7 @@ class TestExecutor:
         Executor(broker, Accounts.getFromIndex(1), True)
         Executor(broker, Accounts.getFromIndex(2), True)
         requestor = Requestor(broker, Accounts.getAccount())
-        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000)
+        reqID = requestor.createRequest("input state", "code reference", amountOfExecutors=3, executionPower=1000).return_value
         result1 = executor1._calculateFinalState(reqID)
         executor1._submitSignedHash(reqID, result1)
         assert dict(broker.requests(reqID))["submissionsLocked"] == False
