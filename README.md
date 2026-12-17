@@ -94,10 +94,27 @@ compiler and EVM version, so recompiling with other settings changes the figures
 This is a research prototype written to measure costs. It has not been audited and must not be
 deployed with real funds.
 
-The contracts are kept exactly as they were measured, including the defects found since. The tests
-that hit one are marked as expected failures, and the tests of behaviour that this version of the
-contracts does not have are skipped, each with its reason. Section 5.5 of the thesis lists the
-assumptions and limitations of the three protocols.
+The contracts are kept as they were measured in 2023, including the defects found since, except
+for the three changes listed below. The tests that hit a defect are marked as expected failures, and
+the tests of behaviour that this version of the contracts does not have are skipped, each with its
+reason. Section 5.5 of the thesis lists the assumptions and limitations of the three protocols.
+
+Changes since the measurements, with their effect on the figures of the thesis:
+
+- `OpenNetworkComputing`: the result commitment includes a salt, so that a result with few possible
+  values cannot be guessed from its hash. Each result liberation uses about 550 gas more.
+- `ZeroTrustRollups`: each TS3000 key fragment is chained to the previous one, so that the fragments
+  cannot be mined in parallel. Deploying a TS3000 request and mining its fragments use about 1 % more
+  gas in total, the next change included (the thirty-fragment test: deployment 2,442,982 against
+  2,417,677, mining 14,925,124 against 14,768,008).
+- `DelegatedExecution` and `ZeroTrustRollups`: the broker itself checks that a request has a
+  submission (or an executor) and is not yet solidified (or closed) before it pays. These checks
+  were made only by `BaseClient`, which a client contract is not forced to extend, so such a client
+  could be paid more than once, out of the funds of other requests. Each payment claim, challenge and
+  result submission uses 3,497 gas more. `tests/test_foreign_client.py` covers it in both projects,
+  in `ZeroTrustRollups` with the test-only contract `ForeignClient`.
+
+None of them changes a comparison made in the thesis.
 
 Known defects:
 

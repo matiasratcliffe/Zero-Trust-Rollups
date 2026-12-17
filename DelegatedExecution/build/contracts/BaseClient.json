@@ -282,10 +282,10 @@
         442
       ],
       "ExecutionBroker": [
-        1683
+        1731
       ],
       "Ownable": [
-        1872
+        1920
       ],
       "Request": [
         518
@@ -294,7 +294,7 @@
         532
       ],
       "Transferable": [
-        2356
+        2404
       ]
     },
     "id": 443,
@@ -322,7 +322,7 @@
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
         "scope": 443,
-        "sourceUnit": 1684,
+        "sourceUnit": 1732,
         "src": "70:31:0",
         "symbolAliases": [],
         "unitAlias": ""
@@ -334,7 +334,7 @@
         "nameLocation": "-1:-1:-1",
         "nodeType": "ImportDirective",
         "scope": 443,
-        "sourceUnit": 1873,
+        "sourceUnit": 1921,
         "src": "102:23:0",
         "symbolAliases": [],
         "unitAlias": ""
@@ -350,7 +350,7 @@
                 "266:7:0"
               ],
               "nodeType": "IdentifierPath",
-              "referencedDeclaration": 1872,
+              "referencedDeclaration": 1920,
               "src": "266:7:0"
             },
             "id": 6,
@@ -371,7 +371,7 @@
         "id": 442,
         "linearizedBaseContracts": [
           442,
-          1872
+          1920
         ],
         "name": "BaseClient",
         "nameLocation": "252:10:0",
@@ -456,7 +456,7 @@
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
-              "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+              "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
               "typeString": "contract ExecutionBroker"
             },
             "typeName": {
@@ -469,13 +469,13 @@
                   "361:15:0"
                 ],
                 "nodeType": "IdentifierPath",
-                "referencedDeclaration": 1683,
+                "referencedDeclaration": 1731,
                 "src": "361:15:0"
               },
-              "referencedDeclaration": 1683,
+              "referencedDeclaration": 1731,
               "src": "361:15:0",
               "typeDescriptions": {
-                "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                 "typeString": "contract ExecutionBroker"
               }
             },
@@ -862,7 +862,7 @@
                       "referencedDeclaration": 14,
                       "src": "795:14:0",
                       "typeDescriptions": {
-                        "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                        "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                         "typeString": "contract ExecutionBroker"
                       }
                     },
@@ -894,10 +894,10 @@
                         "name": "ExecutionBroker",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1683,
+                        "referencedDeclaration": 1731,
                         "src": "812:15:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_type$_t_contract$_ExecutionBroker_$1683_$",
+                          "typeIdentifier": "t_type$_t_contract$_ExecutionBroker_$1731_$",
                           "typeString": "type(contract ExecutionBroker)"
                         }
                       },
@@ -913,13 +913,13 @@
                       "src": "812:30:0",
                       "tryCall": false,
                       "typeDescriptions": {
-                        "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                        "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                         "typeString": "contract ExecutionBroker"
                       }
                     },
                     "src": "795:47:0",
                     "typeDescriptions": {
-                      "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                      "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                       "typeString": "contract ExecutionBroker"
                     }
                   },
@@ -944,7 +944,7 @@
                     "733:7:0"
                   ],
                   "nodeType": "IdentifierPath",
-                  "referencedDeclaration": 1872,
+                  "referencedDeclaration": 1920,
                   "src": "733:7:0"
                 },
                 "nodeType": "ModifierInvocation",
@@ -1421,7 +1421,7 @@
                     "1982:9:0"
                   ],
                   "nodeType": "IdentifierPath",
-                  "referencedDeclaration": 1839,
+                  "referencedDeclaration": 1887,
                   "src": "1982:9:0"
                 },
                 "nodeType": "ModifierInvocation",
@@ -1745,7 +1745,7 @@
                                     "referencedDeclaration": 14,
                                     "src": "2324:14:0",
                                     "typeDescriptions": {
-                                      "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                                      "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                                       "typeString": "contract ExecutionBroker"
                                     }
                                   },
@@ -1800,7 +1800,7 @@
                                   "referencedDeclaration": 14,
                                   "src": "2364:14:0",
                                   "typeDescriptions": {
-                                    "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                                    "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                                     "typeString": "contract ExecutionBroker"
                                   }
                                 },
@@ -2206,7 +2206,7 @@
                           "referencedDeclaration": 14,
                           "src": "2565:14:0",
                           "typeDescriptions": {
-                            "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                            "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                             "typeString": "contract ExecutionBroker"
                           }
                         },
@@ -2655,7 +2655,7 @@
                         "referencedDeclaration": 14,
                         "src": "2977:14:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                          "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                           "typeString": "contract ExecutionBroker"
                         }
                       },
@@ -2717,7 +2717,7 @@
                     "2957:9:0"
                   ],
                   "nodeType": "IdentifierPath",
-                  "referencedDeclaration": 1839,
+                  "referencedDeclaration": 1887,
                   "src": "2957:9:0"
                 },
                 "nodeType": "ModifierInvocation",
@@ -3113,7 +3113,7 @@
                     "3282:9:0"
                   ],
                   "nodeType": "IdentifierPath",
-                  "referencedDeclaration": 1839,
+                  "referencedDeclaration": 1887,
                   "src": "3282:9:0"
                 },
                 "nodeType": "ModifierInvocation",
@@ -3413,7 +3413,7 @@
                         "referencedDeclaration": 14,
                         "src": "3917:14:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                          "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                           "typeString": "contract ExecutionBroker"
                         }
                       },
@@ -3425,7 +3425,7 @@
                       "memberLocation": "3932:10:0",
                       "memberName": "getRequest",
                       "nodeType": "MemberAccess",
-                      "referencedDeclaration": 1554,
+                      "referencedDeclaration": 1602,
                       "src": "3917:25:0",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_view$_t_uint256_$returns$_t_struct$_Request_$518_memory_ptr_$",
@@ -3858,7 +3858,7 @@
                         "referencedDeclaration": 14,
                         "src": "4203:14:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                          "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                           "typeString": "contract ExecutionBroker"
                         }
                       },
@@ -3870,7 +3870,7 @@
                       "memberLocation": "4218:19:0",
                       "memberName": "challengeSubmission",
                       "nodeType": "MemberAccess",
-                      "referencedDeclaration": 1461,
+                      "referencedDeclaration": 1485,
                       "src": "4203:34:0",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_nonpayable$_t_uint256_$_t_address_$returns$_t_bool_$",
@@ -4702,7 +4702,7 @@
                         "referencedDeclaration": 14,
                         "src": "4916:14:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                          "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                           "typeString": "contract ExecutionBroker"
                         }
                       },
@@ -4714,7 +4714,7 @@
                       "memberLocation": "4931:10:0",
                       "memberName": "getRequest",
                       "nodeType": "MemberAccess",
-                      "referencedDeclaration": 1554,
+                      "referencedDeclaration": 1602,
                       "src": "4916:25:0",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_view$_t_uint256_$returns$_t_struct$_Request_$518_memory_ptr_$",
@@ -5470,7 +5470,7 @@
                         "referencedDeclaration": 14,
                         "src": "5408:14:0",
                         "typeDescriptions": {
-                          "typeIdentifier": "t_contract$_ExecutionBroker_$1683",
+                          "typeIdentifier": "t_contract$_ExecutionBroker_$1731",
                           "typeString": "contract ExecutionBroker"
                         }
                       },
@@ -5482,7 +5482,7 @@
                       "memberLocation": "5423:12:0",
                       "memberName": "claimPayment",
                       "nodeType": "MemberAccess",
-                      "referencedDeclaration": 1492,
+                      "referencedDeclaration": 1540,
                       "src": "5408:27:0",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_external_nonpayable$_t_uint256_$returns$_t_bool_$",

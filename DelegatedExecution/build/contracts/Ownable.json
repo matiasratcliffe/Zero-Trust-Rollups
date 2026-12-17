@@ -39,15 +39,15 @@
     "absolutePath": "contracts\/Ownable.sol",
     "exportedSymbols": {
       "Ownable": [
-        1872
+        1920
       ]
     },
-    "id": 1873,
+    "id": 1921,
     "license": "GPL-3.0",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 1828,
+        "id": 1876,
         "literals": [
           "solidity",
           ">=",
@@ -67,15 +67,15 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 1829,
+          "id": 1877,
           "nodeType": "StructuredDocumentation",
           "src": "70:90:5",
           "text": "@notice Records the deployer as the owner and provides the onlyOwner access modifier."
         },
         "fullyImplemented": true,
-        "id": 1872,
+        "id": 1920,
         "linearizedBaseContracts": [
-          1872
+          1920
         ],
         "name": "Ownable",
         "nameLocation": "169:7:5",
@@ -83,7 +83,7 @@
         "nodes": [
           {
             "body": {
-              "id": 1838,
+              "id": 1886,
               "nodeType": "Block",
               "src": "202:77:5",
               "statements": [
@@ -94,18 +94,18 @@
                         "arguments": [],
                         "expression": {
                           "argumentTypes": [],
-                          "id": 1832,
+                          "id": 1880,
                           "name": "isOwner",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 1871,
+                          "referencedDeclaration": 1919,
                           "src": "216:7:5",
                           "typeDescriptions": {
                             "typeIdentifier": "t_function_internal_view$__$returns$_t_bool_$",
                             "typeString": "function () view returns (bool)"
                           }
                         },
-                        "id": 1833,
+                        "id": 1881,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
@@ -123,7 +123,7 @@
                       },
                       {
                         "hexValue": "46756e6374696f6e2061636365737369626c65206f6e6c7920627920746865206f776e6572",
-                        "id": 1834,
+                        "id": 1882,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -149,7 +149,7 @@
                           "typeString": "literal_string \"Function accessible only by the owner\""
                         }
                       ],
-                      "id": 1831,
+                      "id": 1879,
                       "name": "require",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [
@@ -163,7 +163,7 @@
                         "typeString": "function (bool,string memory) pure"
                       }
                     },
-                    "id": 1835,
+                    "id": 1883,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -179,23 +179,23 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 1836,
+                  "id": 1884,
                   "nodeType": "ExpressionStatement",
                   "src": "208:59:5"
                 },
                 {
-                  "id": 1837,
+                  "id": 1885,
                   "nodeType": "PlaceholderStatement",
                   "src": "273:1:5"
                 }
               ]
             },
-            "id": 1839,
+            "id": 1887,
             "name": "onlyOwner",
             "nameLocation": "190:9:5",
             "nodeType": "ModifierDefinition",
             "parameters": {
-              "id": 1830,
+              "id": 1878,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "199:2:5"
@@ -206,12 +206,12 @@
           },
           {
             "constant": false,
-            "id": 1841,
+            "id": 1889,
             "mutability": "mutable",
             "name": "_owner",
             "nameLocation": "298:6:5",
             "nodeType": "VariableDeclaration",
-            "scope": 1872,
+            "scope": 1920,
             "src": "282:22:5",
             "stateVariable": true,
             "storageLocation": "default",
@@ -220,7 +220,7 @@
               "typeString": "address"
             },
             "typeName": {
-              "id": 1840,
+              "id": 1888,
               "name": "address",
               "nodeType": "ElementaryTypeName",
               "src": "282:7:5",
@@ -234,23 +234,23 @@
           },
           {
             "body": {
-              "id": 1849,
+              "id": 1897,
               "nodeType": "Block",
               "src": "322:24:5",
               "statements": [
                 {
                   "expression": {
-                    "id": 1847,
+                    "id": 1895,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftHandSide": {
-                      "id": 1844,
+                      "id": 1892,
                       "name": "_owner",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1841,
+                      "referencedDeclaration": 1889,
                       "src": "324:6:5",
                       "typeDescriptions": {
                         "typeIdentifier": "t_address",
@@ -261,7 +261,7 @@
                     "operator": "=",
                     "rightHandSide": {
                       "expression": {
-                        "id": 1845,
+                        "id": 1893,
                         "name": "msg",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
@@ -272,7 +272,7 @@
                           "typeString": "msg"
                         }
                       },
-                      "id": 1846,
+                      "id": 1894,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -292,13 +292,13 @@
                       "typeString": "address"
                     }
                   },
-                  "id": 1848,
+                  "id": 1896,
                   "nodeType": "ExpressionStatement",
                   "src": "324:19:5"
                 }
               ]
             },
-            "id": 1850,
+            "id": 1898,
             "implemented": true,
             "kind": "constructor",
             "modifiers": [],
@@ -306,18 +306,18 @@
             "nameLocation": "-1:-1:-1",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1842,
+              "id": 1890,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "319:2:5"
             },
             "returnParameters": {
-              "id": 1843,
+              "id": 1891,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "322:0:5"
             },
-            "scope": 1872,
+            "scope": 1920,
             "src": "308:38:5",
             "stateMutability": "nonpayable",
             "virtual": false,
@@ -325,38 +325,38 @@
           },
           {
             "body": {
-              "id": 1858,
+              "id": 1906,
               "nodeType": "Block",
               "src": "443:18:5",
               "statements": [
                 {
                   "expression": {
-                    "id": 1856,
+                    "id": 1904,
                     "name": "_owner",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 1841,
+                    "referencedDeclaration": 1889,
                     "src": "452:6:5",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     }
                   },
-                  "functionReturnParameters": 1855,
-                  "id": 1857,
+                  "functionReturnParameters": 1903,
+                  "id": 1905,
                   "nodeType": "Return",
                   "src": "445:13:5"
                 }
               ]
             },
             "documentation": {
-              "id": 1851,
+              "id": 1899,
               "nodeType": "StructuredDocumentation",
               "src": "349:45:5",
               "text": "@notice Returns the address of the owner."
             },
             "functionSelector": "8da5cb5b",
-            "id": 1859,
+            "id": 1907,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -364,23 +364,23 @@
             "nameLocation": "406:5:5",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1852,
+              "id": 1900,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "411:2:5"
             },
             "returnParameters": {
-              "id": 1855,
+              "id": 1903,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1854,
+                  "id": 1902,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1859,
+                  "scope": 1907,
                   "src": "434:7:5",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -389,7 +389,7 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 1853,
+                    "id": 1901,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
                     "src": "434:7:5",
@@ -404,7 +404,7 @@
               ],
               "src": "433:9:5"
             },
-            "scope": 1872,
+            "scope": 1920,
             "src": "397:64:5",
             "stateMutability": "view",
             "virtual": false,
@@ -412,7 +412,7 @@
           },
           {
             "body": {
-              "id": 1870,
+              "id": 1918,
               "nodeType": "Block",
               "src": "566:32:5",
               "statements": [
@@ -422,14 +422,14 @@
                       "typeIdentifier": "t_address",
                       "typeString": "address"
                     },
-                    "id": 1868,
+                    "id": 1916,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
                       "expression": {
-                        "id": 1865,
+                        "id": 1913,
                         "name": "msg",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
@@ -440,7 +440,7 @@
                           "typeString": "msg"
                         }
                       },
-                      "id": 1866,
+                      "id": 1914,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -457,11 +457,11 @@
                     "nodeType": "BinaryOperation",
                     "operator": "==",
                     "rightExpression": {
-                      "id": 1867,
+                      "id": 1915,
                       "name": "_owner",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1841,
+                      "referencedDeclaration": 1889,
                       "src": "589:6:5",
                       "typeDescriptions": {
                         "typeIdentifier": "t_address",
@@ -474,21 +474,21 @@
                       "typeString": "bool"
                     }
                   },
-                  "functionReturnParameters": 1864,
-                  "id": 1869,
+                  "functionReturnParameters": 1912,
+                  "id": 1917,
                   "nodeType": "Return",
                   "src": "568:27:5"
                 }
               ]
             },
             "documentation": {
-              "id": 1860,
+              "id": 1908,
               "nodeType": "StructuredDocumentation",
               "src": "466:52:5",
               "text": "@notice Returns whether the caller is the owner."
             },
             "functionSelector": "8f32d59b",
-            "id": 1871,
+            "id": 1919,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -496,23 +496,23 @@
             "nameLocation": "530:7:5",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1861,
+              "id": 1909,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "537:2:5"
             },
             "returnParameters": {
-              "id": 1864,
+              "id": 1912,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1863,
+                  "id": 1911,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1871,
+                  "scope": 1919,
                   "src": "560:4:5",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -521,7 +521,7 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 1862,
+                    "id": 1910,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
                     "src": "560:4:5",
@@ -535,14 +535,14 @@
               ],
               "src": "559:6:5"
             },
-            "scope": 1872,
+            "scope": 1920,
             "src": "521:77:5",
             "stateMutability": "view",
             "virtual": false,
             "visibility": "public"
           }
         ],
-        "scope": 1873,
+        "scope": 1921,
         "src": "160:440:5",
         "usedErrors": [],
         "usedEvents": []

@@ -45,21 +45,21 @@
     }
   ],
   "allSourcePaths": {
-    "7": "contracts\/Transferable.sol"
+    "8": "contracts\/Transferable.sol"
   },
   "ast": {
     "absolutePath": "contracts\/Transferable.sol",
     "exportedSymbols": {
       "Transferable": [
-        1878
+        1964
       ]
     },
-    "id": 1879,
+    "id": 1965,
     "license": "GPL-3.0",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 1794,
+        "id": 1880,
         "literals": [
           "solidity",
           ">=",
@@ -70,7 +70,7 @@
           ".0"
         ],
         "nodeType": "PragmaDirective",
-        "src": "37:31:7"
+        "src": "37:31:8"
       },
       {
         "abstract": false,
@@ -79,30 +79,30 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 1795,
+          "id": 1881,
           "nodeType": "StructuredDocumentation",
-          "src": "269:104:7",
+          "src": "269:104:8",
           "text": "@notice Sends ether; an amount that cannot be delivered is credited to the payee to redirect later."
         },
         "fullyImplemented": true,
-        "id": 1878,
+        "id": 1964,
         "linearizedBaseContracts": [
-          1878
+          1964
         ],
         "name": "Transferable",
-        "nameLocation": "382:12:7",
+        "nameLocation": "382:12:8",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "constant": false,
             "functionSelector": "6ef9e145",
-            "id": 1799,
+            "id": 1885,
             "mutability": "mutable",
             "name": "weiBalances",
-            "nameLocation": "434:11:7",
+            "nameLocation": "434:11:8",
             "nodeType": "VariableDeclaration",
-            "scope": 1878,
-            "src": "402:43:7",
+            "scope": 1964,
+            "src": "402:43:8",
             "stateVariable": true,
             "storageLocation": "default",
             "typeDescriptions": {
@@ -110,21 +110,21 @@
               "typeString": "mapping(address => uint256)"
             },
             "typeName": {
-              "id": 1798,
+              "id": 1884,
               "keyName": "",
               "keyNameLocation": "-1:-1:-1",
               "keyType": {
-                "id": 1796,
+                "id": 1882,
                 "name": "address",
                 "nodeType": "ElementaryTypeName",
-                "src": "410:7:7",
+                "src": "410:7:8",
                 "typeDescriptions": {
                   "typeIdentifier": "t_address",
                   "typeString": "address"
                 }
               },
               "nodeType": "Mapping",
-              "src": "402:24:7",
+              "src": "402:24:8",
               "typeDescriptions": {
                 "typeIdentifier": "t_mapping$_t_address_$_t_uint256_$",
                 "typeString": "mapping(address => uint256)"
@@ -132,10 +132,10 @@
               "valueName": "",
               "valueNameLocation": "-1:-1:-1",
               "valueType": {
-                "id": 1797,
+                "id": 1883,
                 "name": "uint",
                 "nodeType": "ElementaryTypeName",
-                "src": "421:4:7",
+                "src": "421:4:8",
                 "typeDescriptions": {
                   "typeIdentifier": "t_uint256",
                   "typeString": "uint256"
@@ -146,9 +146,9 @@
           },
           {
             "body": {
-              "id": 1854,
+              "id": 1940,
               "nodeType": "Block",
-              "src": "778:472:7",
+              "src": "778:472:8",
               "statements": [
                 {
                   "expression": {
@@ -158,47 +158,47 @@
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         },
-                        "id": 1815,
+                        "id": 1901,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
                         "leftExpression": {
                           "baseExpression": {
-                            "id": 1810,
+                            "id": 1896,
                             "name": "weiBalances",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 1799,
-                            "src": "796:11:7",
+                            "referencedDeclaration": 1885,
+                            "src": "796:11:8",
                             "typeDescriptions": {
                               "typeIdentifier": "t_mapping$_t_address_$_t_uint256_$",
                               "typeString": "mapping(address => uint256)"
                             }
                           },
-                          "id": 1813,
+                          "id": 1899,
                           "indexExpression": {
                             "expression": {
-                              "id": 1811,
+                              "id": 1897,
                               "name": "msg",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
                               "referencedDeclaration": -15,
-                              "src": "808:3:7",
+                              "src": "808:3:8",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_magic_message",
                                 "typeString": "msg"
                               }
                             },
-                            "id": 1812,
+                            "id": 1898,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
-                            "memberLocation": "812:6:7",
+                            "memberLocation": "812:6:8",
                             "memberName": "sender",
                             "nodeType": "MemberAccess",
-                            "src": "808:10:7",
+                            "src": "808:10:8",
                             "typeDescriptions": {
                               "typeIdentifier": "t_address",
                               "typeString": "address"
@@ -209,7 +209,7 @@
                           "isPure": false,
                           "lValueRequested": false,
                           "nodeType": "IndexAccess",
-                          "src": "796:23:7",
+                          "src": "796:23:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
@@ -218,18 +218,18 @@
                         "nodeType": "BinaryOperation",
                         "operator": ">=",
                         "rightExpression": {
-                          "id": 1814,
+                          "id": 1900,
                           "name": "amount",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 1802,
-                          "src": "823:6:7",
+                          "referencedDeclaration": 1888,
+                          "src": "823:6:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           }
                         },
-                        "src": "796:33:7",
+                        "src": "796:33:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_bool",
                           "typeString": "bool"
@@ -237,14 +237,14 @@
                       },
                       {
                         "hexValue": "53656e64657220646f6573206e6f74206861766520656e6f7567682066756e6473",
-                        "id": 1816,
+                        "id": 1902,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "string",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "831:35:7",
+                        "src": "831:35:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_stringliteral_73eadb23ae6db933eec9c4e37ff40fbcaa063938192dcf810ed9f79d9f343008",
                           "typeString": "literal_string \"Sender does not have enough funds\""
@@ -263,7 +263,7 @@
                           "typeString": "literal_string \"Sender does not have enough funds\""
                         }
                       ],
-                      "id": 1809,
+                      "id": 1895,
                       "name": "require",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [
@@ -271,13 +271,13 @@
                         -18
                       ],
                       "referencedDeclaration": -18,
-                      "src": "788:7:7",
+                      "src": "788:7:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_require_pure$_t_bool_$_t_string_memory_ptr_$returns$__$",
                         "typeString": "function (bool,string memory) pure"
                       }
                     },
-                    "id": 1817,
+                    "id": 1903,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -286,60 +286,60 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "788:79:7",
+                    "src": "788:79:8",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_tuple$__$",
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 1818,
+                  "id": 1904,
                   "nodeType": "ExpressionStatement",
-                  "src": "788:79:7"
+                  "src": "788:79:8"
                 },
                 {
                   "expression": {
-                    "id": 1824,
+                    "id": 1910,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftHandSide": {
                       "baseExpression": {
-                        "id": 1819,
+                        "id": 1905,
                         "name": "weiBalances",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1799,
-                        "src": "877:11:7",
+                        "referencedDeclaration": 1885,
+                        "src": "877:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_mapping$_t_address_$_t_uint256_$",
                           "typeString": "mapping(address => uint256)"
                         }
                       },
-                      "id": 1822,
+                      "id": 1908,
                       "indexExpression": {
                         "expression": {
-                          "id": 1820,
+                          "id": 1906,
                           "name": "msg",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
                           "referencedDeclaration": -15,
-                          "src": "889:3:7",
+                          "src": "889:3:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_magic_message",
                             "typeString": "msg"
                           }
                         },
-                        "id": 1821,
+                        "id": 1907,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
-                        "memberLocation": "893:6:7",
+                        "memberLocation": "893:6:8",
                         "memberName": "sender",
                         "nodeType": "MemberAccess",
-                        "src": "889:10:7",
+                        "src": "889:10:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
@@ -350,7 +350,7 @@
                       "isPure": false,
                       "lValueRequested": true,
                       "nodeType": "IndexAccess",
-                      "src": "877:23:7",
+                      "src": "877:23:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
@@ -359,41 +359,41 @@
                     "nodeType": "Assignment",
                     "operator": "-=",
                     "rightHandSide": {
-                      "id": 1823,
+                      "id": 1909,
                       "name": "amount",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1802,
-                      "src": "904:6:7",
+                      "referencedDeclaration": 1888,
+                      "src": "904:6:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "src": "877:33:7",
+                    "src": "877:33:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     }
                   },
-                  "id": 1825,
+                  "id": 1911,
                   "nodeType": "ExpressionStatement",
-                  "src": "877:33:7"
+                  "src": "877:33:8"
                 },
                 {
                   "assignments": [
-                    1827
+                    1913
                   ],
                   "declarations": [
                     {
                       "constant": false,
-                      "id": 1827,
+                      "id": 1913,
                       "mutability": "mutable",
                       "name": "payee",
-                      "nameLocation": "936:5:7",
+                      "nameLocation": "936:5:8",
                       "nodeType": "VariableDeclaration",
-                      "scope": 1854,
-                      "src": "920:21:7",
+                      "scope": 1940,
+                      "src": "920:21:8",
                       "stateVariable": false,
                       "storageLocation": "default",
                       "typeDescriptions": {
@@ -401,10 +401,10 @@
                         "typeString": "address payable"
                       },
                       "typeName": {
-                        "id": 1826,
+                        "id": 1912,
                         "name": "address",
                         "nodeType": "ElementaryTypeName",
-                        "src": "920:15:7",
+                        "src": "920:15:8",
                         "stateMutability": "payable",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address_payable",
@@ -414,16 +414,16 @@
                       "visibility": "internal"
                     }
                   ],
-                  "id": 1832,
+                  "id": 1918,
                   "initialValue": {
                     "arguments": [
                       {
-                        "id": 1830,
+                        "id": 1916,
                         "name": "destination",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1804,
-                        "src": "952:11:7",
+                        "referencedDeclaration": 1890,
+                        "src": "952:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
@@ -437,27 +437,27 @@
                           "typeString": "address"
                         }
                       ],
-                      "id": 1829,
+                      "id": 1915,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
                       "lValueRequested": false,
                       "nodeType": "ElementaryTypeNameExpression",
-                      "src": "944:8:7",
+                      "src": "944:8:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_type$_t_address_payable_$",
                         "typeString": "type(address payable)"
                       },
                       "typeName": {
-                        "id": 1828,
+                        "id": 1914,
                         "name": "address",
                         "nodeType": "ElementaryTypeName",
-                        "src": "944:8:7",
+                        "src": "944:8:8",
                         "stateMutability": "payable",
                         "typeDescriptions": {}
                       }
                     },
-                    "id": 1831,
+                    "id": 1917,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -466,7 +466,7 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "944:20:7",
+                    "src": "944:20:8",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_address_payable",
@@ -474,23 +474,23 @@
                     }
                   },
                   "nodeType": "VariableDeclarationStatement",
-                  "src": "920:44:7"
+                  "src": "920:44:8"
                 },
                 {
                   "assignments": [
-                    1834,
+                    1920,
                     null
                   ],
                   "declarations": [
                     {
                       "constant": false,
-                      "id": 1834,
+                      "id": 1920,
                       "mutability": "mutable",
                       "name": "transferSuccess",
-                      "nameLocation": "980:15:7",
+                      "nameLocation": "980:15:8",
                       "nodeType": "VariableDeclaration",
-                      "scope": 1854,
-                      "src": "975:20:7",
+                      "scope": 1940,
+                      "src": "975:20:8",
                       "stateVariable": false,
                       "storageLocation": "default",
                       "typeDescriptions": {
@@ -498,10 +498,10 @@
                         "typeString": "bool"
                       },
                       "typeName": {
-                        "id": 1833,
+                        "id": 1919,
                         "name": "bool",
                         "nodeType": "ElementaryTypeName",
-                        "src": "975:4:7",
+                        "src": "975:4:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_bool",
                           "typeString": "bool"
@@ -511,19 +511,19 @@
                     },
                     null
                   ],
-                  "id": 1841,
+                  "id": 1927,
                   "initialValue": {
                     "arguments": [
                       {
                         "hexValue": "",
-                        "id": 1839,
+                        "id": 1925,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
                         "kind": "string",
                         "lValueRequested": false,
                         "nodeType": "Literal",
-                        "src": "1027:2:7",
+                        "src": "1027:2:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_stringliteral_c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470",
                           "typeString": "literal_string \"\""
@@ -546,32 +546,32 @@
                           }
                         ],
                         "expression": {
-                          "id": 1835,
+                          "id": 1921,
                           "name": "payee",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 1827,
-                          "src": "1001:5:7",
+                          "referencedDeclaration": 1913,
+                          "src": "1001:5:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_address_payable",
                             "typeString": "address payable"
                           }
                         },
-                        "id": 1836,
+                        "id": 1922,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
-                        "memberLocation": "1007:4:7",
+                        "memberLocation": "1007:4:8",
                         "memberName": "call",
                         "nodeType": "MemberAccess",
-                        "src": "1001:10:7",
+                        "src": "1001:10:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_function_barecall_payable$_t_bytes_memory_ptr_$returns$_t_bool_$_t_bytes_memory_ptr_$",
                           "typeString": "function (bytes memory) payable returns (bool,bytes memory)"
                         }
                       },
-                      "id": 1838,
+                      "id": 1924,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -582,25 +582,25 @@
                       "nodeType": "FunctionCallOptions",
                       "options": [
                         {
-                          "id": 1837,
+                          "id": 1923,
                           "name": "amount",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
-                          "referencedDeclaration": 1802,
-                          "src": "1019:6:7",
+                          "referencedDeclaration": 1888,
+                          "src": "1019:6:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           }
                         }
                       ],
-                      "src": "1001:25:7",
+                      "src": "1001:25:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_barecall_payable$_t_bytes_memory_ptr_$returns$_t_bool_$_t_bytes_memory_ptr_$value",
                         "typeString": "function (bytes memory) payable returns (bool,bytes memory)"
                       }
                     },
-                    "id": 1840,
+                    "id": 1926,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -609,7 +609,7 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "1001:29:7",
+                    "src": "1001:29:8",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_tuple$_t_bool_$_t_bytes_memory_ptr_$",
@@ -617,11 +617,11 @@
                     }
                   },
                   "nodeType": "VariableDeclarationStatement",
-                  "src": "974:56:7"
+                  "src": "974:56:8"
                 },
                 {
                   "condition": {
-                    "id": 1843,
+                    "id": 1929,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -629,14 +629,14 @@
                     "nodeType": "UnaryOperation",
                     "operator": "!",
                     "prefix": true,
-                    "src": "1044:16:7",
+                    "src": "1044:16:8",
                     "subExpression": {
-                      "id": 1842,
+                      "id": 1928,
                       "name": "transferSuccess",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1834,
-                      "src": "1045:15:7",
+                      "referencedDeclaration": 1920,
+                      "src": "1045:15:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_bool",
                         "typeString": "bool"
@@ -647,42 +647,42 @@
                       "typeString": "bool"
                     }
                   },
-                  "id": 1851,
+                  "id": 1937,
                   "nodeType": "IfStatement",
-                  "src": "1040:172:7",
+                  "src": "1040:172:8",
                   "trueBody": {
-                    "id": 1850,
+                    "id": 1936,
                     "nodeType": "Block",
-                    "src": "1062:150:7",
+                    "src": "1062:150:8",
                     "statements": [
                       {
                         "expression": {
-                          "id": 1848,
+                          "id": 1934,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
                           "lValueRequested": false,
                           "leftHandSide": {
                             "baseExpression": {
-                              "id": 1844,
+                              "id": 1930,
                               "name": "weiBalances",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1799,
-                              "src": "1167:11:7",
+                              "referencedDeclaration": 1885,
+                              "src": "1167:11:8",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_mapping$_t_address_$_t_uint256_$",
                                 "typeString": "mapping(address => uint256)"
                               }
                             },
-                            "id": 1846,
+                            "id": 1932,
                             "indexExpression": {
-                              "id": 1845,
+                              "id": 1931,
                               "name": "destination",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1804,
-                              "src": "1179:11:7",
+                              "referencedDeclaration": 1890,
+                              "src": "1179:11:8",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_address",
                                 "typeString": "address"
@@ -693,7 +693,7 @@
                             "isPure": false,
                             "lValueRequested": true,
                             "nodeType": "IndexAccess",
-                            "src": "1167:24:7",
+                            "src": "1167:24:8",
                             "typeDescriptions": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
@@ -702,77 +702,77 @@
                           "nodeType": "Assignment",
                           "operator": "+=",
                           "rightHandSide": {
-                            "id": 1847,
+                            "id": 1933,
                             "name": "amount",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 1802,
-                            "src": "1195:6:7",
+                            "referencedDeclaration": 1888,
+                            "src": "1195:6:8",
                             "typeDescriptions": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             }
                           },
-                          "src": "1167:34:7",
+                          "src": "1167:34:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           }
                         },
-                        "id": 1849,
+                        "id": 1935,
                         "nodeType": "ExpressionStatement",
-                        "src": "1167:34:7"
+                        "src": "1167:34:8"
                       }
                     ]
                   }
                 },
                 {
                   "expression": {
-                    "id": 1852,
+                    "id": 1938,
                     "name": "transferSuccess",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 1834,
-                    "src": "1228:15:7",
+                    "referencedDeclaration": 1920,
+                    "src": "1228:15:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     }
                   },
-                  "functionReturnParameters": 1808,
-                  "id": 1853,
+                  "functionReturnParameters": 1894,
+                  "id": 1939,
                   "nodeType": "Return",
-                  "src": "1221:22:7"
+                  "src": "1221:22:8"
                 }
               ]
             },
             "documentation": {
-              "id": 1800,
+              "id": 1886,
               "nodeType": "StructuredDocumentation",
-              "src": "508:180:7",
+              "src": "508:180:8",
               "text": "@notice Sends `amount` wei of the caller's credited balance to `destination`.\n @dev If the transfer fails, the amount is credited to `destination` and false is returned."
             },
             "functionSelector": "0d45c199",
-            "id": 1855,
+            "id": 1941,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "publicTransferFunds",
-            "nameLocation": "702:19:7",
+            "nameLocation": "702:19:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1805,
+              "id": 1891,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1802,
+                  "id": 1888,
                   "mutability": "mutable",
                   "name": "amount",
-                  "nameLocation": "727:6:7",
+                  "nameLocation": "727:6:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1855,
-                  "src": "722:11:7",
+                  "scope": 1941,
+                  "src": "722:11:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -780,10 +780,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 1801,
+                    "id": 1887,
                     "name": "uint",
                     "nodeType": "ElementaryTypeName",
-                    "src": "722:4:7",
+                    "src": "722:4:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -793,13 +793,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 1804,
+                  "id": 1890,
                   "mutability": "mutable",
                   "name": "destination",
-                  "nameLocation": "743:11:7",
+                  "nameLocation": "743:11:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1855,
-                  "src": "735:19:7",
+                  "scope": 1941,
+                  "src": "735:19:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -807,10 +807,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 1803,
+                    "id": 1889,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "735:7:7",
+                    "src": "735:7:8",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -820,21 +820,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "721:34:7"
+              "src": "721:34:8"
             },
             "returnParameters": {
-              "id": 1808,
+              "id": 1894,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1807,
+                  "id": 1893,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1855,
-                  "src": "772:4:7",
+                  "scope": 1941,
+                  "src": "772:4:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -842,10 +842,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 1806,
+                    "id": 1892,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "772:4:7",
+                    "src": "772:4:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -854,63 +854,63 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "771:6:7"
+              "src": "771:6:8"
             },
-            "scope": 1878,
-            "src": "693:557:7",
+            "scope": 1964,
+            "src": "693:557:8",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "public"
           },
           {
             "body": {
-              "id": 1876,
+              "id": 1962,
               "nodeType": "Block",
-              "src": "1409:107:7",
+              "src": "1409:107:8",
               "statements": [
                 {
                   "expression": {
-                    "id": 1869,
+                    "id": 1955,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftHandSide": {
                       "baseExpression": {
-                        "id": 1864,
+                        "id": 1950,
                         "name": "weiBalances",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1799,
-                        "src": "1419:11:7",
+                        "referencedDeclaration": 1885,
+                        "src": "1419:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_mapping$_t_address_$_t_uint256_$",
                           "typeString": "mapping(address => uint256)"
                         }
                       },
-                      "id": 1867,
+                      "id": 1953,
                       "indexExpression": {
                         "expression": {
-                          "id": 1865,
+                          "id": 1951,
                           "name": "msg",
                           "nodeType": "Identifier",
                           "overloadedDeclarations": [],
                           "referencedDeclaration": -15,
-                          "src": "1431:3:7",
+                          "src": "1431:3:8",
                           "typeDescriptions": {
                             "typeIdentifier": "t_magic_message",
                             "typeString": "msg"
                           }
                         },
-                        "id": 1866,
+                        "id": 1952,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
-                        "memberLocation": "1435:6:7",
+                        "memberLocation": "1435:6:8",
                         "memberName": "sender",
                         "nodeType": "MemberAccess",
-                        "src": "1431:10:7",
+                        "src": "1431:10:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
@@ -921,7 +921,7 @@
                       "isPure": false,
                       "lValueRequested": true,
                       "nodeType": "IndexAccess",
-                      "src": "1419:23:7",
+                      "src": "1419:23:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
@@ -930,49 +930,49 @@
                     "nodeType": "Assignment",
                     "operator": "+=",
                     "rightHandSide": {
-                      "id": 1868,
+                      "id": 1954,
                       "name": "amount",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1857,
-                      "src": "1446:6:7",
+                      "referencedDeclaration": 1943,
+                      "src": "1446:6:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       }
                     },
-                    "src": "1419:33:7",
+                    "src": "1419:33:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     }
                   },
-                  "id": 1870,
+                  "id": 1956,
                   "nodeType": "ExpressionStatement",
-                  "src": "1419:33:7"
+                  "src": "1419:33:8"
                 },
                 {
                   "expression": {
                     "arguments": [
                       {
-                        "id": 1872,
+                        "id": 1958,
                         "name": "amount",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1857,
-                        "src": "1489:6:7",
+                        "referencedDeclaration": 1943,
+                        "src": "1489:6:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         }
                       },
                       {
-                        "id": 1873,
+                        "id": 1959,
                         "name": "destination",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1859,
-                        "src": "1497:11:7",
+                        "referencedDeclaration": 1945,
+                        "src": "1497:11:8",
                         "typeDescriptions": {
                           "typeIdentifier": "t_address",
                           "typeString": "address"
@@ -990,18 +990,18 @@
                           "typeString": "address"
                         }
                       ],
-                      "id": 1871,
+                      "id": 1957,
                       "name": "publicTransferFunds",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1855,
-                      "src": "1469:19:7",
+                      "referencedDeclaration": 1941,
+                      "src": "1469:19:8",
                       "typeDescriptions": {
                         "typeIdentifier": "t_function_internal_nonpayable$_t_uint256_$_t_address_$returns$_t_bool_$",
                         "typeString": "function (uint256,address) returns (bool)"
                       }
                     },
-                    "id": 1874,
+                    "id": 1960,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1010,40 +1010,40 @@
                     "nameLocations": [],
                     "names": [],
                     "nodeType": "FunctionCall",
-                    "src": "1469:40:7",
+                    "src": "1469:40:8",
                     "tryCall": false,
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     }
                   },
-                  "functionReturnParameters": 1863,
-                  "id": 1875,
+                  "functionReturnParameters": 1949,
+                  "id": 1961,
                   "nodeType": "Return",
-                  "src": "1462:47:7"
+                  "src": "1462:47:8"
                 }
               ]
             },
-            "id": 1877,
+            "id": 1963,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "_internalTransferFunds",
-            "nameLocation": "1328:22:7",
+            "nameLocation": "1328:22:8",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1860,
+              "id": 1946,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1857,
+                  "id": 1943,
                   "mutability": "mutable",
                   "name": "amount",
-                  "nameLocation": "1356:6:7",
+                  "nameLocation": "1356:6:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1877,
-                  "src": "1351:11:7",
+                  "scope": 1963,
+                  "src": "1351:11:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1051,10 +1051,10 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 1856,
+                    "id": 1942,
                     "name": "uint",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1351:4:7",
+                    "src": "1351:4:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
@@ -1064,13 +1064,13 @@
                 },
                 {
                   "constant": false,
-                  "id": 1859,
+                  "id": 1945,
                   "mutability": "mutable",
                   "name": "destination",
-                  "nameLocation": "1372:11:7",
+                  "nameLocation": "1372:11:8",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1877,
-                  "src": "1364:19:7",
+                  "scope": 1963,
+                  "src": "1364:19:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1078,10 +1078,10 @@
                     "typeString": "address"
                   },
                   "typeName": {
-                    "id": 1858,
+                    "id": 1944,
                     "name": "address",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1364:7:7",
+                    "src": "1364:7:8",
                     "stateMutability": "nonpayable",
                     "typeDescriptions": {
                       "typeIdentifier": "t_address",
@@ -1091,21 +1091,21 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1350:34:7"
+              "src": "1350:34:8"
             },
             "returnParameters": {
-              "id": 1863,
+              "id": 1949,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1862,
+                  "id": 1948,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1877,
-                  "src": "1403:4:7",
+                  "scope": 1963,
+                  "src": "1403:4:8",
                   "stateVariable": false,
                   "storageLocation": "default",
                   "typeDescriptions": {
@@ -1113,10 +1113,10 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 1861,
+                    "id": 1947,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
-                    "src": "1403:4:7",
+                    "src": "1403:4:8",
                     "typeDescriptions": {
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
@@ -1125,22 +1125,22 @@
                   "visibility": "internal"
                 }
               ],
-              "src": "1402:6:7"
+              "src": "1402:6:8"
             },
-            "scope": 1878,
-            "src": "1319:197:7",
+            "scope": 1964,
+            "src": "1319:197:8",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "internal"
           }
         ],
-        "scope": 1879,
-        "src": "373:1145:7",
+        "scope": 1965,
+        "src": "373:1145:8",
         "usedErrors": [],
         "usedEvents": []
       }
     ],
-    "src": "37:1481:7"
+    "src": "37:1481:8"
   },
   "bytecode": "608060405234801561001057600080fd5b50610291806100206000396000f3fe608060405234801561001057600080fd5b50600436106100365760003560e01c80630d45c1991461003b5780636ef9e14514610063575b600080fd5b61004e6100493660046101d1565b610091565b60405190151581526020015b60405180910390f35b6100836100713660046101fd565b60006020819052908152604090205481565b60405190815260200161005a565b336000908152602081905260408120548311156100fe5760405162461bcd60e51b815260206004820152602160248201527f53656e64657220646f6573206e6f74206861766520656e6f7567682066756e646044820152607360f81b606482015260840160405180910390fd5b336000908152602081905260408120805485929061011d908490610235565b909155505060405182906000906001600160a01b0383169086908381818185875af1925050503d806000811461016f576040519150601f19603f3d011682016040523d82523d6000602084013e610174565b606091505b50509050806101ab576001600160a01b038416600090815260208190526040812080548792906101a5908490610248565b90915550505b9150505b92915050565b80356001600160a01b03811681146101cc57600080fd5b919050565b600080604083850312156101e457600080fd5b823591506101f4602084016101b5565b90509250929050565b60006020828403121561020f57600080fd5b610218826101b5565b9392505050565b634e487b7160e01b600052601160045260246000fd5b818103818111156101af576101af61021f565b808201808211156101af576101af61021f56fea2646970667358221220ae0f97ccfba624a48c18e86880ad28d457a9c72028fe8dae526d6b1c333685ed64736f6c63430008170033",
   "bytecodeSha1": "46d8302b7b373057f7bb873d07b598531307e853",
@@ -1155,7 +1155,7 @@
   "contractName": "Transferable",
   "coverageMap": {
     "branches": {
-      "7": {
+      "8": {
         "Transferable.publicTransferFunds": {
           "4": [
             796,
@@ -1171,7 +1171,7 @@
       }
     },
     "statements": {
-      "7": {
+      "8": {
         "Transferable.publicTransferFunds": {
           "0": [
             788,
@@ -1195,7 +1195,7 @@
   },
   "dependencies": [],
   "deployedBytecode": "608060405234801561001057600080fd5b50600436106100365760003560e01c80630d45c1991461003b5780636ef9e14514610063575b600080fd5b61004e6100493660046101d1565b610091565b60405190151581526020015b60405180910390f35b6100836100713660046101fd565b60006020819052908152604090205481565b60405190815260200161005a565b336000908152602081905260408120548311156100fe5760405162461bcd60e51b815260206004820152602160248201527f53656e64657220646f6573206e6f74206861766520656e6f7567682066756e646044820152607360f81b606482015260840160405180910390fd5b336000908152602081905260408120805485929061011d908490610235565b909155505060405182906000906001600160a01b0383169086908381818185875af1925050503d806000811461016f576040519150601f19603f3d011682016040523d82523d6000602084013e610174565b606091505b50509050806101ab576001600160a01b038416600090815260208190526040812080548792906101a5908490610248565b90915550505b9150505b92915050565b80356001600160a01b03811681146101cc57600080fd5b919050565b600080604083850312156101e457600080fd5b823591506101f4602084016101b5565b90509250929050565b60006020828403121561020f57600080fd5b610218826101b5565b9392505050565b634e487b7160e01b600052601160045260246000fd5b818103818111156101af576101af61021f565b808201808211156101af576101af61021f56fea2646970667358221220ae0f97ccfba624a48c18e86880ad28d457a9c72028fe8dae526d6b1c333685ed64736f6c63430008170033",
-  "deployedSourceMap": "373:1145:7:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;693:557;;;;;;:::i;:::-;;:::i;:::-;;;616:14:11;;609:22;591:41;;579:2;564:18;693:557:7;;;;;;;;402:43;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;980:25:11;;;968:2;953:18;402:43:7;834:177:11;693:557:7;808:10;772:4;796:23;;;;;;;;;;;:33;-1:-1:-1;796:33:7;788:79;;;;-1:-1:-1;;;788:79:7;;1218:2:11;788:79:7;;;1200:21:11;1257:2;1237:18;;;1230:30;1296:34;1276:18;;;1269:62;-1:-1:-1;;;1347:18:11;;;1340:31;1388:19;;788:79:7;;;;;;;;889:10;877:11;:23;;;;;;;;;;:33;;904:6;;877:11;:33;;904:6;;877:33;:::i;:::-;;;;-1:-1:-1;;1001:29:7;;952:11;;920:21;;-1:-1:-1;;;;;1001:10:7;;;1019:6;;920:21;1001:29;920:21;1001:29;1019:6;1001:10;:29;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;974:56;;;1045:15;1040:172;;-1:-1:-1;;;;;1167:24:7;;:11;:24;;;;;;;;;;:34;;1195:6;;1167:11;:34;;1195:6;;1167:34;:::i;:::-;;;;-1:-1:-1;;1040:172:7;1228:15;-1:-1:-1;;693:557:7;;;;;:::o;14:173:11:-;82:20;;-1:-1:-1;;;;;131:31:11;;121:42;;111:70;;177:1;174;167:12;111:70;14:173;;;:::o;192:254::-;260:6;268;321:2;309:9;300:7;296:23;292:32;289:52;;;337:1;334;327:12;289:52;373:9;360:23;350:33;;402:38;436:2;425:9;421:18;402:38;:::i;:::-;392:48;;192:254;;;;;:::o;643:186::-;702:6;755:2;743:9;734:7;730:23;726:32;723:52;;;771:1;768;761:12;723:52;794:29;813:9;794:29;:::i;:::-;784:39;643:186;-1:-1:-1;;;643:186:11:o;1418:127::-;1479:10;1474:3;1470:20;1467:1;1460:31;1510:4;1507:1;1500:15;1534:4;1531:1;1524:15;1550:128;1617:9;;;1638:11;;;1635:37;;;1652:18;;:::i;1893:125::-;1958:9;;;1979:10;;;1976:36;;;1992:18;;:::i",
+  "deployedSourceMap": "373:1145:8:-:0;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;693:557;;;;;;:::i;:::-;;:::i;:::-;;;616:14:12;;609:22;591:41;;579:2;564:18;693:557:8;;;;;;;;402:43;;;;;;:::i;:::-;;;;;;;;;;;;;;;;;;980:25:12;;;968:2;953:18;402:43:8;834:177:12;693:557:8;808:10;772:4;796:23;;;;;;;;;;;:33;-1:-1:-1;796:33:8;788:79;;;;-1:-1:-1;;;788:79:8;;1218:2:12;788:79:8;;;1200:21:12;1257:2;1237:18;;;1230:30;1296:34;1276:18;;;1269:62;-1:-1:-1;;;1347:18:12;;;1340:31;1388:19;;788:79:8;;;;;;;;889:10;877:11;:23;;;;;;;;;;:33;;904:6;;877:11;:33;;904:6;;877:33;:::i;:::-;;;;-1:-1:-1;;1001:29:8;;952:11;;920:21;;-1:-1:-1;;;;;1001:10:8;;;1019:6;;920:21;1001:29;920:21;1001:29;1019:6;1001:10;:29;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;974:56;;;1045:15;1040:172;;-1:-1:-1;;;;;1167:24:8;;:11;:24;;;;;;;;;;:34;;1195:6;;1167:11;:34;;1195:6;;1167:34;:::i;:::-;;;;-1:-1:-1;;1040:172:8;1228:15;-1:-1:-1;;693:557:8;;;;;:::o;14:173:12:-;82:20;;-1:-1:-1;;;;;131:31:12;;121:42;;111:70;;177:1;174;167:12;111:70;14:173;;;:::o;192:254::-;260:6;268;321:2;309:9;300:7;296:23;292:32;289:52;;;337:1;334;327:12;289:52;373:9;360:23;350:33;;402:38;436:2;425:9;421:18;402:38;:::i;:::-;392:48;;192:254;;;;;:::o;643:186::-;702:6;755:2;743:9;734:7;730:23;726:32;723:52;;;771:1;768;761:12;723:52;794:29;813:9;794:29;:::i;:::-;784:39;643:186;-1:-1:-1;;;643:186:12:o;1418:127::-;1479:10;1474:3;1470:20;1467:1;1460:31;1510:4;1507:1;1500:15;1534:4;1531:1;1524:15;1550:128;1617:9;;;1638:11;;;1635:37;;;1652:18;;:::i;1893:125::-;1958:9;;;1979:10;;;1976:36;;;1992:18;;:::i",
   "language": "Solidity",
   "natspec": {
     "kind": "dev",
@@ -1220,7 +1220,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x80"
     },
     "2": {
@@ -1230,7 +1230,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "4": {
@@ -1240,7 +1240,7 @@
         1518
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "5": {
       "fn": null,
@@ -1249,7 +1249,7 @@
         1518
       ],
       "op": "CALLVALUE",
-      "path": "7"
+      "path": "8"
     },
     "6": {
       "fn": null,
@@ -1258,7 +1258,7 @@
         1518
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "7": {
       "fn": null,
@@ -1267,7 +1267,7 @@
         1518
       ],
       "op": "ISZERO",
-      "path": "7"
+      "path": "8"
     },
     "8": {
       "fn": null,
@@ -1276,7 +1276,7 @@
         1518
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x10"
     },
     "11": {
@@ -1286,7 +1286,7 @@
         1518
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "12": {
       "fn": null,
@@ -1295,7 +1295,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "14": {
@@ -1305,7 +1305,7 @@
         1518
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "15": {
       "dev": "Cannot send ether to nonpayable function",
@@ -1315,7 +1315,7 @@
         1518
       ],
       "op": "REVERT",
-      "path": "7"
+      "path": "8"
     },
     "16": {
       "fn": null,
@@ -1324,7 +1324,7 @@
         1518
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "17": {
       "fn": null,
@@ -1333,7 +1333,7 @@
         1518
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "18": {
       "fn": null,
@@ -1342,7 +1342,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x4"
     },
     "20": {
@@ -1352,7 +1352,7 @@
         1518
       ],
       "op": "CALLDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "21": {
       "fn": null,
@@ -1361,7 +1361,7 @@
         1518
       ],
       "op": "LT",
-      "path": "7"
+      "path": "8"
     },
     "22": {
       "fn": null,
@@ -1370,7 +1370,7 @@
         1518
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x36"
     },
     "25": {
@@ -1380,7 +1380,7 @@
         1518
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "26": {
       "fn": null,
@@ -1389,7 +1389,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "28": {
@@ -1399,7 +1399,7 @@
         1518
       ],
       "op": "CALLDATALOAD",
-      "path": "7"
+      "path": "8"
     },
     "29": {
       "fn": null,
@@ -1408,7 +1408,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0xE0"
     },
     "31": {
@@ -1418,7 +1418,7 @@
         1518
       ],
       "op": "SHR",
-      "path": "7"
+      "path": "8"
     },
     "32": {
       "fn": null,
@@ -1427,7 +1427,7 @@
         1518
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "33": {
       "fn": null,
@@ -1436,7 +1436,7 @@
         1518
       ],
       "op": "PUSH4",
-      "path": "7",
+      "path": "8",
       "value": "0xD45C199"
     },
     "38": {
@@ -1446,7 +1446,7 @@
         1518
       ],
       "op": "EQ",
-      "path": "7"
+      "path": "8"
     },
     "39": {
       "fn": null,
@@ -1455,7 +1455,7 @@
         1518
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x3B"
     },
     "42": {
@@ -1465,7 +1465,7 @@
         1518
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "43": {
       "fn": null,
@@ -1474,7 +1474,7 @@
         1518
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "44": {
       "fn": null,
@@ -1483,7 +1483,7 @@
         1518
       ],
       "op": "PUSH4",
-      "path": "7",
+      "path": "8",
       "value": "0x6EF9E145"
     },
     "49": {
@@ -1493,7 +1493,7 @@
         1518
       ],
       "op": "EQ",
-      "path": "7"
+      "path": "8"
     },
     "50": {
       "fn": null,
@@ -1502,7 +1502,7 @@
         1518
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x63"
     },
     "53": {
@@ -1512,7 +1512,7 @@
         1518
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "54": {
       "fn": null,
@@ -1521,7 +1521,7 @@
         1518
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "55": {
       "fn": null,
@@ -1530,7 +1530,7 @@
         1518
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "57": {
@@ -1540,7 +1540,7 @@
         1518
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "58": {
       "first_revert": true,
@@ -1550,7 +1550,7 @@
         1518
       ],
       "op": "REVERT",
-      "path": "7"
+      "path": "8"
     },
     "59": {
       "fn": "Transferable.publicTransferFunds",
@@ -1559,7 +1559,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "60": {
       "fn": "Transferable.publicTransferFunds",
@@ -1568,7 +1568,7 @@
         1250
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x4E"
     },
     "63": {
@@ -1578,7 +1578,7 @@
         1250
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x49"
     },
     "66": {
@@ -1588,7 +1588,7 @@
         1250
       ],
       "op": "CALLDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "67": {
       "fn": "Transferable.publicTransferFunds",
@@ -1597,7 +1597,7 @@
         1250
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x4"
     },
     "69": {
@@ -1607,7 +1607,7 @@
         1250
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x1D1"
     },
     "72": {
@@ -1618,7 +1618,7 @@
         1250
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "73": {
       "fn": "Transferable.publicTransferFunds",
@@ -1627,7 +1627,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "74": {
       "fn": "Transferable.publicTransferFunds",
@@ -1636,7 +1636,7 @@
         1250
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x91"
     },
     "77": {
@@ -1647,7 +1647,7 @@
         1250
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "78": {
       "fn": "Transferable.publicTransferFunds",
@@ -1656,7 +1656,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "79": {
       "fn": "Transferable.publicTransferFunds",
@@ -1665,7 +1665,7 @@
         1250
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "81": {
@@ -1675,7 +1675,7 @@
         1250
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "82": {
       "op": "SWAP1"
@@ -1706,7 +1706,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "91": {
       "fn": "Transferable.publicTransferFunds",
@@ -1715,7 +1715,7 @@
         1250
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "93": {
@@ -1725,7 +1725,7 @@
         1250
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "94": {
       "fn": "Transferable.publicTransferFunds",
@@ -1734,7 +1734,7 @@
         1250
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "95": {
       "fn": "Transferable.publicTransferFunds",
@@ -1743,7 +1743,7 @@
         1250
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "96": {
       "fn": "Transferable.publicTransferFunds",
@@ -1752,7 +1752,7 @@
         1250
       ],
       "op": "SUB",
-      "path": "7"
+      "path": "8"
     },
     "97": {
       "fn": "Transferable.publicTransferFunds",
@@ -1761,7 +1761,7 @@
         1250
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "98": {
       "fn": "Transferable.publicTransferFunds",
@@ -1770,7 +1770,7 @@
         1250
       ],
       "op": "RETURN",
-      "path": "7"
+      "path": "8"
     },
     "99": {
       "offset": [
@@ -1778,7 +1778,7 @@
         445
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "100": {
       "fn": "Transferable.publicTransferFunds",
@@ -1787,7 +1787,7 @@
         445
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x83"
     },
     "103": {
@@ -1797,7 +1797,7 @@
         445
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x71"
     },
     "106": {
@@ -1807,7 +1807,7 @@
         445
       ],
       "op": "CALLDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "107": {
       "fn": "Transferable.publicTransferFunds",
@@ -1816,7 +1816,7 @@
         445
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x4"
     },
     "109": {
@@ -1826,7 +1826,7 @@
         445
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x1FD"
     },
     "112": {
@@ -1837,7 +1837,7 @@
         445
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "113": {
       "fn": "Transferable.publicTransferFunds",
@@ -1846,7 +1846,7 @@
         445
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "114": {
       "fn": "Transferable.publicTransferFunds",
@@ -1855,7 +1855,7 @@
         445
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "116": {
@@ -1865,7 +1865,7 @@
         445
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x20"
     },
     "118": {
@@ -1875,7 +1875,7 @@
         445
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "119": {
       "fn": "Transferable.publicTransferFunds",
@@ -1884,7 +1884,7 @@
         445
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "120": {
       "fn": "Transferable.publicTransferFunds",
@@ -1893,7 +1893,7 @@
         445
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "121": {
       "fn": "Transferable.publicTransferFunds",
@@ -1902,7 +1902,7 @@
         445
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "122": {
       "fn": "Transferable.publicTransferFunds",
@@ -1911,7 +1911,7 @@
         445
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "123": {
       "fn": "Transferable.publicTransferFunds",
@@ -1920,7 +1920,7 @@
         445
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "124": {
       "fn": "Transferable.publicTransferFunds",
@@ -1929,7 +1929,7 @@
         445
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "126": {
@@ -1939,7 +1939,7 @@
         445
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "127": {
       "fn": "Transferable.publicTransferFunds",
@@ -1948,7 +1948,7 @@
         445
       ],
       "op": "KECCAK256",
-      "path": "7"
+      "path": "8"
     },
     "128": {
       "fn": "Transferable.publicTransferFunds",
@@ -1957,7 +1957,7 @@
         445
       ],
       "op": "SLOAD",
-      "path": "7"
+      "path": "8"
     },
     "129": {
       "fn": "Transferable.publicTransferFunds",
@@ -1966,7 +1966,7 @@
         445
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "130": {
       "fn": "Transferable.publicTransferFunds",
@@ -1975,7 +1975,7 @@
         445
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "131": {
       "fn": "Transferable.publicTransferFunds",
@@ -1984,7 +1984,7 @@
         445
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "132": {
       "fn": "Transferable.publicTransferFunds",
@@ -1993,7 +1993,7 @@
         445
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "134": {
@@ -2003,7 +2003,7 @@
         445
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "135": {
       "op": "SWAP1"
@@ -2027,7 +2027,7 @@
         445
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x5A"
     },
     "144": {
@@ -2040,7 +2040,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "146": {
       "fn": "Transferable.publicTransferFunds",
@@ -2049,7 +2049,7 @@
         818
       ],
       "op": "CALLER",
-      "path": "7",
+      "path": "8",
       "statement": 0
     },
     "147": {
@@ -2059,7 +2059,7 @@
         776
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "149": {
@@ -2069,7 +2069,7 @@
         819
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "150": {
       "fn": "Transferable.publicTransferFunds",
@@ -2078,7 +2078,7 @@
         819
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "151": {
       "fn": "Transferable.publicTransferFunds",
@@ -2087,7 +2087,7 @@
         819
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "152": {
       "fn": "Transferable.publicTransferFunds",
@@ -2096,7 +2096,7 @@
         819
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x20"
     },
     "154": {
@@ -2106,7 +2106,7 @@
         819
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "155": {
       "fn": "Transferable.publicTransferFunds",
@@ -2115,7 +2115,7 @@
         819
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "156": {
       "fn": "Transferable.publicTransferFunds",
@@ -2124,7 +2124,7 @@
         819
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "157": {
       "fn": "Transferable.publicTransferFunds",
@@ -2133,7 +2133,7 @@
         819
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "159": {
@@ -2143,7 +2143,7 @@
         819
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "160": {
       "fn": "Transferable.publicTransferFunds",
@@ -2152,7 +2152,7 @@
         819
       ],
       "op": "KECCAK256",
-      "path": "7"
+      "path": "8"
     },
     "161": {
       "fn": "Transferable.publicTransferFunds",
@@ -2161,7 +2161,7 @@
         819
       ],
       "op": "SLOAD",
-      "path": "7"
+      "path": "8"
     },
     "162": {
       "fn": "Transferable.publicTransferFunds",
@@ -2170,7 +2170,7 @@
         829
       ],
       "op": "DUP4",
-      "path": "7"
+      "path": "8"
     },
     "163": {
       "op": "GT"
@@ -2183,7 +2183,7 @@
         829
       ],
       "op": "ISZERO",
-      "path": "7"
+      "path": "8"
     },
     "165": {
       "fn": "Transferable.publicTransferFunds",
@@ -2192,7 +2192,7 @@
         867
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0xFE"
     },
     "168": {
@@ -2203,7 +2203,7 @@
         867
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "169": {
       "fn": "Transferable.publicTransferFunds",
@@ -2212,7 +2212,7 @@
         867
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "171": {
@@ -2222,7 +2222,7 @@
         867
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "172": {
       "op": "PUSH3",
@@ -2242,7 +2242,7 @@
         867
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "180": {
       "fn": "Transferable.publicTransferFunds",
@@ -2251,7 +2251,7 @@
         867
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "181": {
       "op": "PUSH1",
@@ -2264,7 +2264,7 @@
         867
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x4"
     },
     "185": {
@@ -2274,7 +2274,7 @@
         867
       ],
       "op": "DUP3",
-      "path": "7"
+      "path": "8"
     },
     "186": {
       "fn": "Transferable.publicTransferFunds",
@@ -2283,7 +2283,7 @@
         867
       ],
       "op": "ADD",
-      "path": "7"
+      "path": "8"
     },
     "187": {
       "op": "MSTORE"
@@ -2360,7 +2360,7 @@
         867
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "248": {
@@ -2370,7 +2370,7 @@
         867
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "249": {
       "fn": "Transferable.publicTransferFunds",
@@ -2379,7 +2379,7 @@
         867
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "250": {
       "fn": "Transferable.publicTransferFunds",
@@ -2388,7 +2388,7 @@
         867
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "251": {
       "fn": "Transferable.publicTransferFunds",
@@ -2397,7 +2397,7 @@
         867
       ],
       "op": "SUB",
-      "path": "7"
+      "path": "8"
     },
     "252": {
       "fn": "Transferable.publicTransferFunds",
@@ -2406,7 +2406,7 @@
         867
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "253": {
       "fn": "Transferable.publicTransferFunds",
@@ -2416,7 +2416,7 @@
       ],
       "op": "REVERT",
       "optimizer_revert": true,
-      "path": "7"
+      "path": "8"
     },
     "254": {
       "fn": "Transferable.publicTransferFunds",
@@ -2425,7 +2425,7 @@
         867
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "255": {
       "fn": "Transferable.publicTransferFunds",
@@ -2434,7 +2434,7 @@
         899
       ],
       "op": "CALLER",
-      "path": "7",
+      "path": "8",
       "statement": 1
     },
     "256": {
@@ -2444,7 +2444,7 @@
         888
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "258": {
@@ -2454,7 +2454,7 @@
         900
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "259": {
       "fn": "Transferable.publicTransferFunds",
@@ -2463,7 +2463,7 @@
         900
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "260": {
       "fn": "Transferable.publicTransferFunds",
@@ -2472,7 +2472,7 @@
         900
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "261": {
       "fn": "Transferable.publicTransferFunds",
@@ -2481,7 +2481,7 @@
         900
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x20"
     },
     "263": {
@@ -2491,7 +2491,7 @@
         900
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "264": {
       "fn": "Transferable.publicTransferFunds",
@@ -2500,7 +2500,7 @@
         900
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "265": {
       "fn": "Transferable.publicTransferFunds",
@@ -2509,7 +2509,7 @@
         900
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "266": {
       "fn": "Transferable.publicTransferFunds",
@@ -2518,7 +2518,7 @@
         900
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "268": {
@@ -2528,7 +2528,7 @@
         900
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "269": {
       "fn": "Transferable.publicTransferFunds",
@@ -2537,7 +2537,7 @@
         900
       ],
       "op": "KECCAK256",
-      "path": "7"
+      "path": "8"
     },
     "270": {
       "fn": "Transferable.publicTransferFunds",
@@ -2546,7 +2546,7 @@
         910
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "271": {
       "fn": "Transferable.publicTransferFunds",
@@ -2555,7 +2555,7 @@
         910
       ],
       "op": "SLOAD",
-      "path": "7"
+      "path": "8"
     },
     "272": {
       "fn": "Transferable.publicTransferFunds",
@@ -2564,7 +2564,7 @@
         910
       ],
       "op": "DUP6",
-      "path": "7"
+      "path": "8"
     },
     "273": {
       "fn": "Transferable.publicTransferFunds",
@@ -2573,7 +2573,7 @@
         910
       ],
       "op": "SWAP3",
-      "path": "7"
+      "path": "8"
     },
     "274": {
       "fn": "Transferable.publicTransferFunds",
@@ -2582,7 +2582,7 @@
         888
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "275": {
       "fn": "Transferable.publicTransferFunds",
@@ -2591,7 +2591,7 @@
         910
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x11D"
     },
     "278": {
@@ -2601,7 +2601,7 @@
         910
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "279": {
       "fn": "Transferable.publicTransferFunds",
@@ -2610,7 +2610,7 @@
         910
       ],
       "op": "DUP5",
-      "path": "7"
+      "path": "8"
     },
     "280": {
       "fn": "Transferable.publicTransferFunds",
@@ -2619,7 +2619,7 @@
         910
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "281": {
       "fn": "Transferable.publicTransferFunds",
@@ -2628,7 +2628,7 @@
         910
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x235"
     },
     "284": {
@@ -2639,7 +2639,7 @@
         910
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "285": {
       "fn": "Transferable.publicTransferFunds",
@@ -2648,7 +2648,7 @@
         910
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "286": {
       "fn": "Transferable.publicTransferFunds",
@@ -2657,7 +2657,7 @@
         910
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "287": {
       "fn": "Transferable.publicTransferFunds",
@@ -2666,7 +2666,7 @@
         910
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "288": {
       "fn": "Transferable.publicTransferFunds",
@@ -2675,7 +2675,7 @@
         910
       ],
       "op": "SSTORE",
-      "path": "7"
+      "path": "8"
     },
     "289": {
       "op": "POP"
@@ -2690,7 +2690,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "293": {
@@ -2700,7 +2700,7 @@
         1030
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "294": {
       "fn": "Transferable.publicTransferFunds",
@@ -2709,7 +2709,7 @@
         963
       ],
       "op": "DUP3",
-      "path": "7"
+      "path": "8"
     },
     "295": {
       "fn": "Transferable.publicTransferFunds",
@@ -2718,7 +2718,7 @@
         963
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "296": {
       "fn": "Transferable.publicTransferFunds",
@@ -2727,7 +2727,7 @@
         941
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "298": {
@@ -2737,7 +2737,7 @@
         941
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "299": {
       "op": "PUSH1",
@@ -2764,7 +2764,7 @@
         1011
       ],
       "op": "DUP4",
-      "path": "7"
+      "path": "8"
     },
     "308": {
       "fn": "Transferable.publicTransferFunds",
@@ -2773,7 +2773,7 @@
         1011
       ],
       "op": "AND",
-      "path": "7"
+      "path": "8"
     },
     "309": {
       "fn": "Transferable.publicTransferFunds",
@@ -2782,7 +2782,7 @@
         1011
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "310": {
       "fn": "Transferable.publicTransferFunds",
@@ -2791,7 +2791,7 @@
         1025
       ],
       "op": "DUP7",
-      "path": "7"
+      "path": "8"
     },
     "311": {
       "fn": "Transferable.publicTransferFunds",
@@ -2800,7 +2800,7 @@
         1025
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "312": {
       "fn": "Transferable.publicTransferFunds",
@@ -2809,7 +2809,7 @@
         941
       ],
       "op": "DUP4",
-      "path": "7"
+      "path": "8"
     },
     "313": {
       "fn": "Transferable.publicTransferFunds",
@@ -2818,7 +2818,7 @@
         1030
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "314": {
       "fn": "Transferable.publicTransferFunds",
@@ -2827,7 +2827,7 @@
         941
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "315": {
       "fn": "Transferable.publicTransferFunds",
@@ -2836,7 +2836,7 @@
         1030
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "316": {
       "fn": "Transferable.publicTransferFunds",
@@ -2845,7 +2845,7 @@
         1025
       ],
       "op": "DUP6",
-      "path": "7"
+      "path": "8"
     },
     "317": {
       "fn": "Transferable.publicTransferFunds",
@@ -2854,7 +2854,7 @@
         1011
       ],
       "op": "DUP8",
-      "path": "7"
+      "path": "8"
     },
     "318": {
       "fn": "Transferable.publicTransferFunds",
@@ -2863,7 +2863,7 @@
         1030
       ],
       "op": "GAS",
-      "path": "7"
+      "path": "8"
     },
     "319": {
       "fn": "Transferable.publicTransferFunds",
@@ -2872,7 +2872,7 @@
         1030
       ],
       "op": "CALL",
-      "path": "7"
+      "path": "8"
     },
     "320": {
       "fn": "Transferable.publicTransferFunds",
@@ -2881,7 +2881,7 @@
         1030
       ],
       "op": "SWAP3",
-      "path": "7"
+      "path": "8"
     },
     "321": {
       "fn": "Transferable.publicTransferFunds",
@@ -2890,7 +2890,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "322": {
       "fn": "Transferable.publicTransferFunds",
@@ -2899,7 +2899,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "323": {
       "fn": "Transferable.publicTransferFunds",
@@ -2908,7 +2908,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "324": {
       "fn": "Transferable.publicTransferFunds",
@@ -2917,7 +2917,7 @@
         1030
       ],
       "op": "RETURNDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "325": {
       "fn": "Transferable.publicTransferFunds",
@@ -2926,7 +2926,7 @@
         1030
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "326": {
       "fn": "Transferable.publicTransferFunds",
@@ -2935,7 +2935,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "328": {
@@ -2945,7 +2945,7 @@
         1030
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "329": {
       "fn": "Transferable.publicTransferFunds",
@@ -2954,7 +2954,7 @@
         1030
       ],
       "op": "EQ",
-      "path": "7"
+      "path": "8"
     },
     "330": {
       "fn": "Transferable.publicTransferFunds",
@@ -2963,7 +2963,7 @@
         1030
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x16F"
     },
     "333": {
@@ -2973,7 +2973,7 @@
         1030
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "334": {
       "fn": "Transferable.publicTransferFunds",
@@ -2982,7 +2982,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "336": {
@@ -2992,7 +2992,7 @@
         1030
       ],
       "op": "MLOAD",
-      "path": "7"
+      "path": "8"
     },
     "337": {
       "fn": "Transferable.publicTransferFunds",
@@ -3001,7 +3001,7 @@
         1030
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "338": {
       "fn": "Transferable.publicTransferFunds",
@@ -3010,7 +3010,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "339": {
       "fn": "Transferable.publicTransferFunds",
@@ -3019,7 +3019,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x1F"
     },
     "341": {
@@ -3029,7 +3029,7 @@
         1030
       ],
       "op": "NOT",
-      "path": "7"
+      "path": "8"
     },
     "342": {
       "fn": "Transferable.publicTransferFunds",
@@ -3038,7 +3038,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x3F"
     },
     "344": {
@@ -3048,7 +3048,7 @@
         1030
       ],
       "op": "RETURNDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "345": {
       "fn": "Transferable.publicTransferFunds",
@@ -3057,7 +3057,7 @@
         1030
       ],
       "op": "ADD",
-      "path": "7"
+      "path": "8"
     },
     "346": {
       "fn": "Transferable.publicTransferFunds",
@@ -3066,7 +3066,7 @@
         1030
       ],
       "op": "AND",
-      "path": "7"
+      "path": "8"
     },
     "347": {
       "fn": "Transferable.publicTransferFunds",
@@ -3075,7 +3075,7 @@
         1030
       ],
       "op": "DUP3",
-      "path": "7"
+      "path": "8"
     },
     "348": {
       "fn": "Transferable.publicTransferFunds",
@@ -3084,7 +3084,7 @@
         1030
       ],
       "op": "ADD",
-      "path": "7"
+      "path": "8"
     },
     "349": {
       "fn": "Transferable.publicTransferFunds",
@@ -3093,7 +3093,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "351": {
@@ -3103,7 +3103,7 @@
         1030
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "352": {
       "fn": "Transferable.publicTransferFunds",
@@ -3112,7 +3112,7 @@
         1030
       ],
       "op": "RETURNDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "353": {
       "fn": "Transferable.publicTransferFunds",
@@ -3121,7 +3121,7 @@
         1030
       ],
       "op": "DUP3",
-      "path": "7"
+      "path": "8"
     },
     "354": {
       "fn": "Transferable.publicTransferFunds",
@@ -3130,7 +3130,7 @@
         1030
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "355": {
       "fn": "Transferable.publicTransferFunds",
@@ -3139,7 +3139,7 @@
         1030
       ],
       "op": "RETURNDATASIZE",
-      "path": "7"
+      "path": "8"
     },
     "356": {
       "fn": "Transferable.publicTransferFunds",
@@ -3148,7 +3148,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "358": {
@@ -3158,7 +3158,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x20"
     },
     "360": {
@@ -3168,7 +3168,7 @@
         1030
       ],
       "op": "DUP5",
-      "path": "7"
+      "path": "8"
     },
     "361": {
       "fn": "Transferable.publicTransferFunds",
@@ -3177,7 +3177,7 @@
         1030
       ],
       "op": "ADD",
-      "path": "7"
+      "path": "8"
     },
     "362": {
       "fn": "Transferable.publicTransferFunds",
@@ -3186,7 +3186,7 @@
         1030
       ],
       "op": "RETURNDATACOPY",
-      "path": "7"
+      "path": "8"
     },
     "363": {
       "fn": "Transferable.publicTransferFunds",
@@ -3195,7 +3195,7 @@
         1030
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x174"
     },
     "366": {
@@ -3205,7 +3205,7 @@
         1030
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "367": {
       "fn": "Transferable.publicTransferFunds",
@@ -3214,7 +3214,7 @@
         1030
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "368": {
       "fn": "Transferable.publicTransferFunds",
@@ -3223,7 +3223,7 @@
         1030
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x60"
     },
     "370": {
@@ -3233,7 +3233,7 @@
         1030
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "371": {
       "fn": "Transferable.publicTransferFunds",
@@ -3242,7 +3242,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "372": {
       "fn": "Transferable.publicTransferFunds",
@@ -3251,7 +3251,7 @@
         1030
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "373": {
       "fn": "Transferable.publicTransferFunds",
@@ -3260,7 +3260,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "374": {
       "fn": "Transferable.publicTransferFunds",
@@ -3269,7 +3269,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "375": {
       "fn": "Transferable.publicTransferFunds",
@@ -3278,7 +3278,7 @@
         1030
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "376": {
       "fn": "Transferable.publicTransferFunds",
@@ -3287,7 +3287,7 @@
         1030
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "377": {
       "branch": 5,
@@ -3297,7 +3297,7 @@
         1060
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "378": {
       "fn": "Transferable.publicTransferFunds",
@@ -3306,7 +3306,7 @@
         1212
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x1AB"
     },
     "381": {
@@ -3317,7 +3317,7 @@
         1212
       ],
       "op": "JUMPI",
-      "path": "7"
+      "path": "8"
     },
     "382": {
       "op": "PUSH1",
@@ -3344,7 +3344,7 @@
         1191
       ],
       "op": "DUP5",
-      "path": "7",
+      "path": "8",
       "statement": 2
     },
     "391": {
@@ -3354,7 +3354,7 @@
         1191
       ],
       "op": "AND",
-      "path": "7"
+      "path": "8"
     },
     "392": {
       "fn": "Transferable.publicTransferFunds",
@@ -3363,7 +3363,7 @@
         1178
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x0"
     },
     "394": {
@@ -3373,7 +3373,7 @@
         1191
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "395": {
       "fn": "Transferable.publicTransferFunds",
@@ -3382,7 +3382,7 @@
         1191
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "396": {
       "fn": "Transferable.publicTransferFunds",
@@ -3391,7 +3391,7 @@
         1191
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "397": {
       "fn": "Transferable.publicTransferFunds",
@@ -3400,7 +3400,7 @@
         1191
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x20"
     },
     "399": {
@@ -3410,7 +3410,7 @@
         1191
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "400": {
       "fn": "Transferable.publicTransferFunds",
@@ -3419,7 +3419,7 @@
         1191
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "401": {
       "fn": "Transferable.publicTransferFunds",
@@ -3428,7 +3428,7 @@
         1191
       ],
       "op": "MSTORE",
-      "path": "7"
+      "path": "8"
     },
     "402": {
       "fn": "Transferable.publicTransferFunds",
@@ -3437,7 +3437,7 @@
         1191
       ],
       "op": "PUSH1",
-      "path": "7",
+      "path": "8",
       "value": "0x40"
     },
     "404": {
@@ -3447,7 +3447,7 @@
         1191
       ],
       "op": "DUP2",
-      "path": "7"
+      "path": "8"
     },
     "405": {
       "fn": "Transferable.publicTransferFunds",
@@ -3456,7 +3456,7 @@
         1191
       ],
       "op": "KECCAK256",
-      "path": "7"
+      "path": "8"
     },
     "406": {
       "fn": "Transferable.publicTransferFunds",
@@ -3465,7 +3465,7 @@
         1201
       ],
       "op": "DUP1",
-      "path": "7"
+      "path": "8"
     },
     "407": {
       "fn": "Transferable.publicTransferFunds",
@@ -3474,7 +3474,7 @@
         1201
       ],
       "op": "SLOAD",
-      "path": "7"
+      "path": "8"
     },
     "408": {
       "fn": "Transferable.publicTransferFunds",
@@ -3483,7 +3483,7 @@
         1201
       ],
       "op": "DUP8",
-      "path": "7"
+      "path": "8"
     },
     "409": {
       "fn": "Transferable.publicTransferFunds",
@@ -3492,7 +3492,7 @@
         1201
       ],
       "op": "SWAP3",
-      "path": "7"
+      "path": "8"
     },
     "410": {
       "fn": "Transferable.publicTransferFunds",
@@ -3501,7 +3501,7 @@
         1178
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "411": {
       "fn": "Transferable.publicTransferFunds",
@@ -3510,7 +3510,7 @@
         1201
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x1A5"
     },
     "414": {
@@ -3520,7 +3520,7 @@
         1201
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "415": {
       "fn": "Transferable.publicTransferFunds",
@@ -3529,7 +3529,7 @@
         1201
       ],
       "op": "DUP5",
-      "path": "7"
+      "path": "8"
     },
     "416": {
       "fn": "Transferable.publicTransferFunds",
@@ -3538,7 +3538,7 @@
         1201
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "417": {
       "fn": "Transferable.publicTransferFunds",
@@ -3547,7 +3547,7 @@
         1201
       ],
       "op": "PUSH2",
-      "path": "7",
+      "path": "8",
       "value": "0x248"
     },
     "420": {
@@ -3558,7 +3558,7 @@
         1201
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "421": {
       "fn": "Transferable.publicTransferFunds",
@@ -3567,7 +3567,7 @@
         1201
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "422": {
       "fn": "Transferable.publicTransferFunds",
@@ -3576,7 +3576,7 @@
         1201
       ],
       "op": "SWAP1",
-      "path": "7"
+      "path": "8"
     },
     "423": {
       "fn": "Transferable.publicTransferFunds",
@@ -3585,7 +3585,7 @@
         1201
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "424": {
       "fn": "Transferable.publicTransferFunds",
@@ -3594,7 +3594,7 @@
         1201
       ],
       "op": "SSTORE",
-      "path": "7"
+      "path": "8"
     },
     "425": {
       "op": "POP"
@@ -3609,7 +3609,7 @@
         1212
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "428": {
       "fn": "Transferable.publicTransferFunds",
@@ -3618,7 +3618,7 @@
         1243
       ],
       "op": "SWAP2",
-      "path": "7",
+      "path": "8",
       "statement": 3
     },
     "429": {
@@ -3634,7 +3634,7 @@
         1250
       ],
       "op": "JUMPDEST",
-      "path": "7"
+      "path": "8"
     },
     "432": {
       "fn": "Transferable.publicTransferFunds",
@@ -3643,7 +3643,7 @@
         1250
       ],
       "op": "SWAP3",
-      "path": "7"
+      "path": "8"
     },
     "433": {
       "fn": "Transferable.publicTransferFunds",
@@ -3652,7 +3652,7 @@
         1250
       ],
       "op": "SWAP2",
-      "path": "7"
+      "path": "8"
     },
     "434": {
       "fn": "Transferable.publicTransferFunds",
@@ -3661,7 +3661,7 @@
         1250
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "435": {
       "fn": "Transferable.publicTransferFunds",
@@ -3670,7 +3670,7 @@
         1250
       ],
       "op": "POP",
-      "path": "7"
+      "path": "8"
     },
     "436": {
       "fn": "Transferable.publicTransferFunds",
@@ -3680,7 +3680,7 @@
         1250
       ],
       "op": "JUMP",
-      "path": "7"
+      "path": "8"
     },
     "437": {
       "op": "JUMPDEST"
@@ -4080,7 +4080,7 @@
   },
   "sha1": "17b608a63460f1a3e5f79834d90de0b1925a0c58",
   "source": "\/\/ SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.7.0 <0.9.0;\n\n\/\/ This contract is a safeguard to avoid funds being locked in a contract, if the receiver of funds has an error in their receive or fallback function, they can transfer the funds to another account\n\/\/\/ @notice Sends ether; an amount that cannot be delivered is credited to the payee to redirect later.\ncontract Transferable {\n\n    mapping(address => uint) public weiBalances;\n\n    \/\/ To be used by consumers to retrieve locked funds\n    \/\/\/ @notice Sends `amount` wei of the caller's credited balance to `destination`.\n    \/\/\/ @dev If the transfer fails, the amount is credited to `destination` and false is returned.\n    function publicTransferFunds(uint amount, address destination) public returns (bool) {\n        require(weiBalances[msg.sender] >= amount, \"Sender does not have enough funds\");\n        weiBalances[msg.sender] -= amount;\n        address payable payee = payable(destination);\n        (bool transferSuccess, ) = payee.call{value: amount}(\"\");\n        if (!transferSuccess) {  \/\/ if I cant send them the funds, make them available for the payee to perform a transfer\n            weiBalances[destination] += amount;\n        }\n        return transferSuccess;\n    }\n\n    \/\/ To be used by child contracts to attempt fund transfers\n    function _internalTransferFunds(uint amount, address destination) internal returns (bool) {\n        weiBalances[msg.sender] += amount;\n        return publicTransferFunds(amount, destination);\n    }\n}",
-  "sourceMap": "373:1145:7:-:0;;;;;;;;;;;;;;;;;;;",
+  "sourceMap": "373:1145:8:-:0;;;;;;;;;;;;;;;;;;;",
   "sourcePath": "contracts\/Transferable.sol",
   "type": "contract"
 }

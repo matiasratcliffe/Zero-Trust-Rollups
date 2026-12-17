@@ -133,6 +133,9 @@ contract ExecutionBroker is Transferable {
         // was discarded because decrypting on-chain is expensive. Instead, an executor that cannot deliver can cancel
         // its acceptance: it loses the gas spent but recovers most of its stake
         require(msg.sender == address(requests[requestID].client), "You can only submit results through the client");
+        // NOTE: checked here as well as in BaseClient, because nothing forces the calling client to be a BaseClient
+        require(!requests[requestID].closed, "The request is closed");
+        require(requests[requestID].executor != address(0x0), "There is no acceptor for the provided requestID");
         if (requests[requestID].client.checkResult(requests[requestID].input, result)) {
             requests[requestID].result = result;
             requests[requestID].closed = true;

@@ -77,15 +77,15 @@
     "absolutePath": "contracts\/OnChainPrimeFinder.sol",
     "exportedSymbols": {
       "OnChainPrimeFinder": [
-        1826
+        1874
       ]
     },
-    "id": 1827,
+    "id": 1875,
     "license": "GPL-3.0",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 1693,
+        "id": 1741,
         "literals": [
           "solidity",
           ">=",
@@ -105,15 +105,15 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 1694,
+          "id": 1742,
           "nodeType": "StructuredDocumentation",
           "src": "71:103:4",
           "text": "@notice Baseline workload that finds and stores primes entirely on-chain, for gas cost comparison."
         },
         "fullyImplemented": true,
-        "id": 1826,
+        "id": 1874,
         "linearizedBaseContracts": [
-          1826
+          1874
         ],
         "name": "OnChainPrimeFinder",
         "nameLocation": "183:18:4",
@@ -122,12 +122,12 @@
           {
             "constant": false,
             "functionSelector": "56147e43",
-            "id": 1697,
+            "id": 1745,
             "mutability": "mutable",
             "name": "PRIMES",
             "nameLocation": "223:6:4",
             "nodeType": "VariableDeclaration",
-            "scope": 1826,
+            "scope": 1874,
             "src": "209:20:4",
             "stateVariable": true,
             "storageLocation": "default",
@@ -137,7 +137,7 @@
             },
             "typeName": {
               "baseType": {
-                "id": 1695,
+                "id": 1743,
                 "name": "uint",
                 "nodeType": "ElementaryTypeName",
                 "src": "209:4:4",
@@ -146,7 +146,7 @@
                   "typeString": "uint256"
                 }
               },
-              "id": 1696,
+              "id": 1744,
               "nodeType": "ArrayTypeName",
               "src": "209:6:4",
               "typeDescriptions": {
@@ -158,7 +158,7 @@
           },
           {
             "body": {
-              "id": 1706,
+              "id": 1754,
               "nodeType": "Block",
               "src": "250:31:4",
               "statements": [
@@ -167,7 +167,7 @@
                     "arguments": [
                       {
                         "hexValue": "32",
-                        "id": 1703,
+                        "id": 1751,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -190,18 +190,18 @@
                         }
                       ],
                       "expression": {
-                        "id": 1700,
+                        "id": 1748,
                         "name": "PRIMES",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1697,
+                        "referencedDeclaration": 1745,
                         "src": "260:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                           "typeString": "uint256[] storage ref"
                         }
                       },
-                      "id": 1702,
+                      "id": 1750,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
@@ -215,7 +215,7 @@
                         "typeString": "function (uint256[] storage pointer,uint256)"
                       }
                     },
-                    "id": 1704,
+                    "id": 1752,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -231,13 +231,13 @@
                       "typeString": "tuple()"
                     }
                   },
-                  "id": 1705,
+                  "id": 1753,
                   "nodeType": "ExpressionStatement",
                   "src": "260:14:4"
                 }
               ]
             },
-            "id": 1707,
+            "id": 1755,
             "implemented": true,
             "kind": "constructor",
             "modifiers": [],
@@ -245,18 +245,18 @@
             "nameLocation": "-1:-1:-1",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1698,
+              "id": 1746,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "247:2:4"
             },
             "returnParameters": {
-              "id": 1699,
+              "id": 1747,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "250:0:4"
             },
-            "scope": 1826,
+            "scope": 1874,
             "src": "236:45:4",
             "stateMutability": "nonpayable",
             "virtual": false,
@@ -264,38 +264,38 @@
           },
           {
             "body": {
-              "id": 1716,
+              "id": 1764,
               "nodeType": "Block",
               "src": "398:30:4",
               "statements": [
                 {
                   "expression": {
-                    "id": 1714,
+                    "id": 1762,
                     "name": "PRIMES",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 1697,
+                    "referencedDeclaration": 1745,
                     "src": "415:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                       "typeString": "uint256[] storage ref"
                     }
                   },
-                  "functionReturnParameters": 1713,
-                  "id": 1715,
+                  "functionReturnParameters": 1761,
+                  "id": 1763,
                   "nodeType": "Return",
                   "src": "408:13:4"
                 }
               ]
             },
             "documentation": {
-              "id": 1708,
+              "id": 1756,
               "nodeType": "StructuredDocumentation",
               "src": "287:49:4",
               "text": "@notice Returns all the primes stored so far."
             },
             "functionSelector": "6444f114",
-            "id": 1717,
+            "id": 1765,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -303,23 +303,23 @@
             "nameLocation": "350:9:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1709,
+              "id": 1757,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "359:2:4"
             },
             "returnParameters": {
-              "id": 1713,
+              "id": 1761,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1712,
+                  "id": 1760,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1717,
+                  "scope": 1765,
                   "src": "383:13:4",
                   "stateVariable": false,
                   "storageLocation": "memory",
@@ -329,7 +329,7 @@
                   },
                   "typeName": {
                     "baseType": {
-                      "id": 1710,
+                      "id": 1758,
                       "name": "uint",
                       "nodeType": "ElementaryTypeName",
                       "src": "383:4:4",
@@ -338,7 +338,7 @@
                         "typeString": "uint256"
                       }
                     },
-                    "id": 1711,
+                    "id": 1759,
                     "nodeType": "ArrayTypeName",
                     "src": "383:6:4",
                     "typeDescriptions": {
@@ -351,7 +351,7 @@
               ],
               "src": "382:15:4"
             },
-            "scope": 1826,
+            "scope": 1874,
             "src": "341:87:4",
             "stateMutability": "view",
             "virtual": false,
@@ -359,25 +359,25 @@
           },
           {
             "body": {
-              "id": 1726,
+              "id": 1774,
               "nodeType": "Block",
               "src": "547:37:4",
               "statements": [
                 {
                   "expression": {
                     "expression": {
-                      "id": 1723,
+                      "id": 1771,
                       "name": "PRIMES",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1697,
+                      "referencedDeclaration": 1745,
                       "src": "564:6:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                         "typeString": "uint256[] storage ref"
                       }
                     },
-                    "id": 1724,
+                    "id": 1772,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -391,21 +391,21 @@
                       "typeString": "uint256"
                     }
                   },
-                  "functionReturnParameters": 1722,
-                  "id": 1725,
+                  "functionReturnParameters": 1770,
+                  "id": 1773,
                   "nodeType": "Return",
                   "src": "557:20:4"
                 }
               ]
             },
             "documentation": {
-              "id": 1718,
+              "id": 1766,
               "nodeType": "StructuredDocumentation",
               "src": "434:54:4",
               "text": "@notice Returns how many primes are stored so far."
             },
             "functionSelector": "cfb1c373",
-            "id": 1727,
+            "id": 1775,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -413,23 +413,23 @@
             "nameLocation": "502:15:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1719,
+              "id": 1767,
               "nodeType": "ParameterList",
               "parameters": [],
               "src": "517:2:4"
             },
             "returnParameters": {
-              "id": 1722,
+              "id": 1770,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1721,
+                  "id": 1769,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1727,
+                  "scope": 1775,
                   "src": "541:4:4",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -438,7 +438,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 1720,
+                    "id": 1768,
                     "name": "uint",
                     "nodeType": "ElementaryTypeName",
                     "src": "541:4:4",
@@ -452,7 +452,7 @@
               ],
               "src": "540:6:4"
             },
-            "scope": 1826,
+            "scope": 1874,
             "src": "493:91:4",
             "stateMutability": "view",
             "virtual": false,
@@ -460,23 +460,23 @@
           },
           {
             "body": {
-              "id": 1772,
+              "id": 1820,
               "nodeType": "Block",
               "src": "765:202:4",
               "statements": [
                 {
                   "assignments": [
-                    1737
+                    1785
                   ],
                   "declarations": [
                     {
                       "constant": false,
-                      "id": 1737,
+                      "id": 1785,
                       "mutability": "mutable",
                       "name": "i",
                       "nameLocation": "780:1:4",
                       "nodeType": "VariableDeclaration",
-                      "scope": 1772,
+                      "scope": 1820,
                       "src": "775:6:4",
                       "stateVariable": false,
                       "storageLocation": "default",
@@ -485,7 +485,7 @@
                         "typeString": "uint256"
                       },
                       "typeName": {
-                        "id": 1736,
+                        "id": 1784,
                         "name": "uint",
                         "nodeType": "ElementaryTypeName",
                         "src": "775:4:4",
@@ -497,13 +497,13 @@
                       "visibility": "internal"
                     }
                   ],
-                  "id": 1738,
+                  "id": 1786,
                   "nodeType": "VariableDeclarationStatement",
                   "src": "775:6:4"
                 },
                 {
                   "body": {
-                    "id": 1768,
+                    "id": 1816,
                     "nodeType": "Block",
                     "src": "850:88:4",
                     "statements": [
@@ -511,11 +511,11 @@
                         "condition": {
                           "arguments": [
                             {
-                              "id": 1758,
+                              "id": 1806,
                               "name": "i",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1737,
+                              "referencedDeclaration": 1785,
                               "src": "877:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
@@ -530,18 +530,18 @@
                                 "typeString": "uint256"
                               }
                             ],
-                            "id": 1757,
+                            "id": 1805,
                             "name": "_isPrime",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 1825,
+                            "referencedDeclaration": 1873,
                             "src": "868:8:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_function_internal_pure$_t_uint256_$returns$_t_bool_$",
                               "typeString": "function (uint256) pure returns (bool)"
                             }
                           },
-                          "id": 1759,
+                          "id": 1807,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -557,11 +557,11 @@
                             "typeString": "bool"
                           }
                         },
-                        "id": 1767,
+                        "id": 1815,
                         "nodeType": "IfStatement",
                         "src": "864:64:4",
                         "trueBody": {
-                          "id": 1766,
+                          "id": 1814,
                           "nodeType": "Block",
                           "src": "881:47:4",
                           "statements": [
@@ -569,11 +569,11 @@
                               "expression": {
                                 "arguments": [
                                   {
-                                    "id": 1763,
+                                    "id": 1811,
                                     "name": "i",
                                     "nodeType": "Identifier",
                                     "overloadedDeclarations": [],
-                                    "referencedDeclaration": 1737,
+                                    "referencedDeclaration": 1785,
                                     "src": "911:1:4",
                                     "typeDescriptions": {
                                       "typeIdentifier": "t_uint256",
@@ -589,18 +589,18 @@
                                     }
                                   ],
                                   "expression": {
-                                    "id": 1760,
+                                    "id": 1808,
                                     "name": "PRIMES",
                                     "nodeType": "Identifier",
                                     "overloadedDeclarations": [],
-                                    "referencedDeclaration": 1697,
+                                    "referencedDeclaration": 1745,
                                     "src": "899:6:4",
                                     "typeDescriptions": {
                                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                                       "typeString": "uint256[] storage ref"
                                     }
                                   },
-                                  "id": 1762,
+                                  "id": 1810,
                                   "isConstant": false,
                                   "isLValue": false,
                                   "isPure": false,
@@ -614,7 +614,7 @@
                                     "typeString": "function (uint256[] storage pointer,uint256)"
                                   }
                                 },
-                                "id": 1764,
+                                "id": 1812,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": false,
@@ -630,7 +630,7 @@
                                   "typeString": "tuple()"
                                 }
                               },
-                              "id": 1765,
+                              "id": 1813,
                               "nodeType": "ExpressionStatement",
                               "src": "899:14:4"
                             }
@@ -644,17 +644,17 @@
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     },
-                    "id": 1752,
+                    "id": 1800,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
-                      "id": 1750,
+                      "id": 1798,
                       "name": "i",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1737,
+                      "referencedDeclaration": 1785,
                       "src": "831:1:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
@@ -664,11 +664,11 @@
                     "nodeType": "BinaryOperation",
                     "operator": "<",
                     "rightExpression": {
-                      "id": 1751,
+                      "id": 1799,
                       "name": "limit",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1730,
+                      "referencedDeclaration": 1778,
                       "src": "835:5:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
@@ -681,20 +681,20 @@
                       "typeString": "bool"
                     }
                   },
-                  "id": 1769,
+                  "id": 1817,
                   "initializationExpression": {
                     "expression": {
-                      "id": 1748,
+                      "id": 1796,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 1739,
+                        "id": 1787,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1737,
+                        "referencedDeclaration": 1785,
                         "src": "796:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -708,49 +708,49 @@
                           "typeIdentifier": "t_uint256",
                           "typeString": "uint256"
                         },
-                        "id": 1747,
+                        "id": 1795,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": false,
                         "lValueRequested": false,
                         "leftExpression": {
                           "baseExpression": {
-                            "id": 1740,
+                            "id": 1788,
                             "name": "PRIMES",
                             "nodeType": "Identifier",
                             "overloadedDeclarations": [],
-                            "referencedDeclaration": 1697,
+                            "referencedDeclaration": 1745,
                             "src": "800:6:4",
                             "typeDescriptions": {
                               "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                               "typeString": "uint256[] storage ref"
                             }
                           },
-                          "id": 1745,
+                          "id": 1793,
                           "indexExpression": {
                             "commonType": {
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 1744,
+                            "id": 1792,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
                               "expression": {
-                                "id": 1741,
+                                "id": 1789,
                                 "name": "PRIMES",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 1697,
+                                "referencedDeclaration": 1745,
                                 "src": "807:6:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                                   "typeString": "uint256[] storage ref"
                                 }
                               },
-                              "id": 1742,
+                              "id": 1790,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
@@ -768,7 +768,7 @@
                             "operator": "-",
                             "rightExpression": {
                               "hexValue": "31",
-                              "id": 1743,
+                              "id": 1791,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
@@ -803,7 +803,7 @@
                         "operator": "|",
                         "rightExpression": {
                           "hexValue": "31",
-                          "id": 1746,
+                          "id": 1794,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -829,23 +829,23 @@
                         "typeString": "uint256"
                       }
                     },
-                    "id": 1749,
+                    "id": 1797,
                     "nodeType": "ExpressionStatement",
                     "src": "796:33:4"
                   },
                   "loopExpression": {
                     "expression": {
-                      "id": 1755,
+                      "id": 1803,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 1753,
+                        "id": 1801,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1737,
+                        "referencedDeclaration": 1785,
                         "src": "842:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -856,7 +856,7 @@
                       "operator": "+=",
                       "rightHandSide": {
                         "hexValue": "32",
-                        "id": 1754,
+                        "id": 1802,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -876,7 +876,7 @@
                         "typeString": "uint256"
                       }
                     },
-                    "id": 1756,
+                    "id": 1804,
                     "nodeType": "ExpressionStatement",
                     "src": "842:6:4"
                   },
@@ -885,32 +885,32 @@
                 },
                 {
                   "expression": {
-                    "id": 1770,
+                    "id": 1818,
                     "name": "PRIMES",
                     "nodeType": "Identifier",
                     "overloadedDeclarations": [],
-                    "referencedDeclaration": 1697,
+                    "referencedDeclaration": 1745,
                     "src": "954:6:4",
                     "typeDescriptions": {
                       "typeIdentifier": "t_array$_t_uint256_$dyn_storage",
                       "typeString": "uint256[] storage ref"
                     }
                   },
-                  "functionReturnParameters": 1735,
-                  "id": 1771,
+                  "functionReturnParameters": 1783,
+                  "id": 1819,
                   "nodeType": "Return",
                   "src": "947:13:4"
                 }
               ]
             },
             "documentation": {
-              "id": 1728,
+              "id": 1776,
               "nodeType": "StructuredDocumentation",
               "src": "590:104:4",
               "text": "@notice Appends the primes below limit, starting at the last stored one, and returns the whole list."
             },
             "functionSelector": "f0fa9be7",
-            "id": 1773,
+            "id": 1821,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -918,17 +918,17 @@
             "nameLocation": "708:10:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1731,
+              "id": 1779,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1730,
+                  "id": 1778,
                   "mutability": "mutable",
                   "name": "limit",
                   "nameLocation": "727:5:4",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1773,
+                  "scope": 1821,
                   "src": "719:13:4",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -937,7 +937,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 1729,
+                    "id": 1777,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "719:7:4",
@@ -952,17 +952,17 @@
               "src": "718:15:4"
             },
             "returnParameters": {
-              "id": 1735,
+              "id": 1783,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1734,
+                  "id": 1782,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1773,
+                  "scope": 1821,
                   "src": "750:13:4",
                   "stateVariable": false,
                   "storageLocation": "memory",
@@ -972,7 +972,7 @@
                   },
                   "typeName": {
                     "baseType": {
-                      "id": 1732,
+                      "id": 1780,
                       "name": "uint",
                       "nodeType": "ElementaryTypeName",
                       "src": "750:4:4",
@@ -981,7 +981,7 @@
                         "typeString": "uint256"
                       }
                     },
-                    "id": 1733,
+                    "id": 1781,
                     "nodeType": "ArrayTypeName",
                     "src": "750:6:4",
                     "typeDescriptions": {
@@ -994,7 +994,7 @@
               ],
               "src": "749:15:4"
             },
-            "scope": 1826,
+            "scope": 1874,
             "src": "699:268:4",
             "stateMutability": "nonpayable",
             "virtual": false,
@@ -1002,7 +1002,7 @@
           },
           {
             "body": {
-              "id": 1824,
+              "id": 1872,
               "nodeType": "Block",
               "src": "1035:263:4",
               "statements": [
@@ -1012,7 +1012,7 @@
                       "typeIdentifier": "t_bool",
                       "typeString": "bool"
                     },
-                    "id": 1793,
+                    "id": 1841,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
@@ -1022,17 +1022,17 @@
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       },
-                      "id": 1782,
+                      "id": 1830,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 1780,
+                        "id": 1828,
                         "name": "number",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1775,
+                        "referencedDeclaration": 1823,
                         "src": "1049:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -1043,7 +1043,7 @@
                       "operator": "<",
                       "rightExpression": {
                         "hexValue": "32",
-                        "id": 1781,
+                        "id": 1829,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -1072,7 +1072,7 @@
                             "typeIdentifier": "t_bool",
                             "typeString": "bool"
                           },
-                          "id": 1791,
+                          "id": 1839,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -1082,7 +1082,7 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 1787,
+                            "id": 1835,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
@@ -1092,17 +1092,17 @@
                                 "typeIdentifier": "t_uint256",
                                 "typeString": "uint256"
                               },
-                              "id": 1785,
+                              "id": 1833,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": false,
                               "lValueRequested": false,
                               "leftExpression": {
-                                "id": 1783,
+                                "id": 1831,
                                 "name": "number",
                                 "nodeType": "Identifier",
                                 "overloadedDeclarations": [],
-                                "referencedDeclaration": 1775,
+                                "referencedDeclaration": 1823,
                                 "src": "1064:6:4",
                                 "typeDescriptions": {
                                   "typeIdentifier": "t_uint256",
@@ -1113,7 +1113,7 @@
                               "operator": "%",
                               "rightExpression": {
                                 "hexValue": "32",
-                                "id": 1784,
+                                "id": 1832,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": true,
@@ -1137,7 +1137,7 @@
                             "operator": "==",
                             "rightExpression": {
                               "hexValue": "30",
-                              "id": 1786,
+                              "id": 1834,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
@@ -1164,17 +1164,17 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 1790,
+                            "id": 1838,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
-                              "id": 1788,
+                              "id": 1836,
                               "name": "number",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1775,
+                              "referencedDeclaration": 1823,
                               "src": "1083:6:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
@@ -1185,7 +1185,7 @@
                             "operator": ">",
                             "rightExpression": {
                               "hexValue": "32",
-                              "id": 1789,
+                              "id": 1837,
                               "isConstant": false,
                               "isLValue": false,
                               "isPure": true,
@@ -1212,7 +1212,7 @@
                           }
                         }
                       ],
-                      "id": 1792,
+                      "id": 1840,
                       "isConstant": false,
                       "isInlineArray": false,
                       "isLValue": false,
@@ -1231,18 +1231,18 @@
                       "typeString": "bool"
                     }
                   },
-                  "id": 1797,
+                  "id": 1845,
                   "nodeType": "IfStatement",
                   "src": "1045:88:4",
                   "trueBody": {
-                    "id": 1796,
+                    "id": 1844,
                     "nodeType": "Block",
                     "src": "1096:37:4",
                     "statements": [
                       {
                         "expression": {
                           "hexValue": "66616c7365",
-                          "id": 1794,
+                          "id": 1842,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": true,
@@ -1256,8 +1256,8 @@
                           },
                           "value": "false"
                         },
-                        "functionReturnParameters": 1779,
-                        "id": 1795,
+                        "functionReturnParameters": 1827,
+                        "id": 1843,
                         "nodeType": "Return",
                         "src": "1110:12:4"
                       }
@@ -1266,7 +1266,7 @@
                 },
                 {
                   "body": {
-                    "id": 1820,
+                    "id": 1868,
                     "nodeType": "Block",
                     "src": "1181:90:4",
                     "statements": [
@@ -1276,7 +1276,7 @@
                             "typeIdentifier": "t_uint256",
                             "typeString": "uint256"
                           },
-                          "id": 1815,
+                          "id": 1863,
                           "isConstant": false,
                           "isLValue": false,
                           "isPure": false,
@@ -1286,17 +1286,17 @@
                               "typeIdentifier": "t_uint256",
                               "typeString": "uint256"
                             },
-                            "id": 1813,
+                            "id": 1861,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": false,
                             "lValueRequested": false,
                             "leftExpression": {
-                              "id": 1811,
+                              "id": 1859,
                               "name": "number",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1775,
+                              "referencedDeclaration": 1823,
                               "src": "1199:6:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
@@ -1306,11 +1306,11 @@
                             "nodeType": "BinaryOperation",
                             "operator": "%",
                             "rightExpression": {
-                              "id": 1812,
+                              "id": 1860,
                               "name": "i",
                               "nodeType": "Identifier",
                               "overloadedDeclarations": [],
-                              "referencedDeclaration": 1799,
+                              "referencedDeclaration": 1847,
                               "src": "1208:1:4",
                               "typeDescriptions": {
                                 "typeIdentifier": "t_uint256",
@@ -1327,7 +1327,7 @@
                           "operator": "==",
                           "rightExpression": {
                             "hexValue": "30",
-                            "id": 1814,
+                            "id": 1862,
                             "isConstant": false,
                             "isLValue": false,
                             "isPure": true,
@@ -1347,18 +1347,18 @@
                             "typeString": "bool"
                           }
                         },
-                        "id": 1819,
+                        "id": 1867,
                         "nodeType": "IfStatement",
                         "src": "1195:66:4",
                         "trueBody": {
-                          "id": 1818,
+                          "id": 1866,
                           "nodeType": "Block",
                           "src": "1216:45:4",
                           "statements": [
                             {
                               "expression": {
                                 "hexValue": "66616c7365",
-                                "id": 1816,
+                                "id": 1864,
                                 "isConstant": false,
                                 "isLValue": false,
                                 "isPure": true,
@@ -1372,8 +1372,8 @@
                                 },
                                 "value": "false"
                               },
-                              "functionReturnParameters": 1779,
-                              "id": 1817,
+                              "functionReturnParameters": 1827,
+                              "id": 1865,
                               "nodeType": "Return",
                               "src": "1234:12:4"
                             }
@@ -1387,17 +1387,17 @@
                       "typeIdentifier": "t_uint256",
                       "typeString": "uint256"
                     },
-                    "id": 1806,
+                    "id": 1854,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": false,
                     "lValueRequested": false,
                     "leftExpression": {
-                      "id": 1802,
+                      "id": 1850,
                       "name": "i",
                       "nodeType": "Identifier",
                       "overloadedDeclarations": [],
-                      "referencedDeclaration": 1799,
+                      "referencedDeclaration": 1847,
                       "src": "1159:1:4",
                       "typeDescriptions": {
                         "typeIdentifier": "t_uint256",
@@ -1411,17 +1411,17 @@
                         "typeIdentifier": "t_uint256",
                         "typeString": "uint256"
                       },
-                      "id": 1805,
+                      "id": 1853,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftExpression": {
-                        "id": 1803,
+                        "id": 1851,
                         "name": "number",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1775,
+                        "referencedDeclaration": 1823,
                         "src": "1163:6:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -1432,7 +1432,7 @@
                       "operator": "\/",
                       "rightExpression": {
                         "hexValue": "32",
-                        "id": 1804,
+                        "id": 1852,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -1458,20 +1458,20 @@
                       "typeString": "bool"
                     }
                   },
-                  "id": 1821,
+                  "id": 1869,
                   "initializationExpression": {
                     "assignments": [
-                      1799
+                      1847
                     ],
                     "declarations": [
                       {
                         "constant": false,
-                        "id": 1799,
+                        "id": 1847,
                         "mutability": "mutable",
                         "name": "i",
                         "nameLocation": "1152:1:4",
                         "nodeType": "VariableDeclaration",
-                        "scope": 1821,
+                        "scope": 1869,
                         "src": "1147:6:4",
                         "stateVariable": false,
                         "storageLocation": "default",
@@ -1480,7 +1480,7 @@
                           "typeString": "uint256"
                         },
                         "typeName": {
-                          "id": 1798,
+                          "id": 1846,
                           "name": "uint",
                           "nodeType": "ElementaryTypeName",
                           "src": "1147:4:4",
@@ -1492,10 +1492,10 @@
                         "visibility": "internal"
                       }
                     ],
-                    "id": 1801,
+                    "id": 1849,
                     "initialValue": {
                       "hexValue": "33",
-                      "id": 1800,
+                      "id": 1848,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": true,
@@ -1514,17 +1514,17 @@
                   },
                   "loopExpression": {
                     "expression": {
-                      "id": 1809,
+                      "id": 1857,
                       "isConstant": false,
                       "isLValue": false,
                       "isPure": false,
                       "lValueRequested": false,
                       "leftHandSide": {
-                        "id": 1807,
+                        "id": 1855,
                         "name": "i",
                         "nodeType": "Identifier",
                         "overloadedDeclarations": [],
-                        "referencedDeclaration": 1799,
+                        "referencedDeclaration": 1847,
                         "src": "1173:1:4",
                         "typeDescriptions": {
                           "typeIdentifier": "t_uint256",
@@ -1535,7 +1535,7 @@
                       "operator": "+=",
                       "rightHandSide": {
                         "hexValue": "32",
-                        "id": 1808,
+                        "id": 1856,
                         "isConstant": false,
                         "isLValue": false,
                         "isPure": true,
@@ -1555,7 +1555,7 @@
                         "typeString": "uint256"
                       }
                     },
-                    "id": 1810,
+                    "id": 1858,
                     "nodeType": "ExpressionStatement",
                     "src": "1173:6:4"
                   },
@@ -1565,7 +1565,7 @@
                 {
                   "expression": {
                     "hexValue": "74727565",
-                    "id": 1822,
+                    "id": 1870,
                     "isConstant": false,
                     "isLValue": false,
                     "isPure": true,
@@ -1579,14 +1579,14 @@
                     },
                     "value": "true"
                   },
-                  "functionReturnParameters": 1779,
-                  "id": 1823,
+                  "functionReturnParameters": 1827,
+                  "id": 1871,
                   "nodeType": "Return",
                   "src": "1280:11:4"
                 }
               ]
             },
-            "id": 1825,
+            "id": 1873,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
@@ -1594,17 +1594,17 @@
             "nameLocation": "982:8:4",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1776,
+              "id": 1824,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1775,
+                  "id": 1823,
                   "mutability": "mutable",
                   "name": "number",
                   "nameLocation": "999:6:4",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1825,
+                  "scope": 1873,
                   "src": "991:14:4",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1613,7 +1613,7 @@
                     "typeString": "uint256"
                   },
                   "typeName": {
-                    "id": 1774,
+                    "id": 1822,
                     "name": "uint256",
                     "nodeType": "ElementaryTypeName",
                     "src": "991:7:4",
@@ -1628,17 +1628,17 @@
               "src": "990:16:4"
             },
             "returnParameters": {
-              "id": 1779,
+              "id": 1827,
               "nodeType": "ParameterList",
               "parameters": [
                 {
                   "constant": false,
-                  "id": 1778,
+                  "id": 1826,
                   "mutability": "mutable",
                   "name": "",
                   "nameLocation": "-1:-1:-1",
                   "nodeType": "VariableDeclaration",
-                  "scope": 1825,
+                  "scope": 1873,
                   "src": "1029:4:4",
                   "stateVariable": false,
                   "storageLocation": "default",
@@ -1647,7 +1647,7 @@
                     "typeString": "bool"
                   },
                   "typeName": {
-                    "id": 1777,
+                    "id": 1825,
                     "name": "bool",
                     "nodeType": "ElementaryTypeName",
                     "src": "1029:4:4",
@@ -1661,14 +1661,14 @@
               ],
               "src": "1028:6:4"
             },
-            "scope": 1826,
+            "scope": 1874,
             "src": "973:325:4",
             "stateMutability": "pure",
             "virtual": false,
             "visibility": "private"
           }
         ],
-        "scope": 1827,
+        "scope": 1875,
         "src": "174:1126:4",
         "usedErrors": []
       }

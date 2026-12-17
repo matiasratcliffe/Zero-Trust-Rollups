@@ -182,6 +182,9 @@ contract ExecutionBroker is Transferable {
     /// @dev Callable only by the request's client. A wrong result is replaced and the challenger is paid instead.
     function challengeSubmission(uint requestID, address challenger) public returns (bool) {
 		require(msg.sender == address(requests[requestID].client), "You can only challenge a submission through the client");
+        // NOTE: checked here as well as in BaseClient, because nothing forces the calling client to be a BaseClient
+        require(requests[requestID].submission.issuer != address(0x0), "There are no submissions for this request");
+        require(!requests[requestID].submission.solidified, "This request has already been solidified");
         bytes memory submittedResult = requests[requestID].submission.result;
         BaseClient.ClientInput memory requestInput = requests[requestID].input;
         bytes memory trueFinalResult = requests[requestID].client.clientLogic(requestInput);
@@ -220,6 +223,9 @@ contract ExecutionBroker is Transferable {
     /// @dev Callable only by the request's client, which checks the claimant and the claim delay beforehand.
     function claimPayment(uint requestID) public returns (bool) {
         require(msg.sender == address(requests[requestID].client), "You can only claim a payment through the client");
+        // NOTE: checked here as well as in BaseClient, because nothing forces the calling client to be a BaseClient
+        require(requests[requestID].submission.issuer != address(0x0), "There are no submissions for this request");
+        require(!requests[requestID].submission.solidified, "This request has already been solidified");
         bool transferSuccess = _solidify(requestID);
         return transferSuccess;
     }
