@@ -260,17 +260,17 @@ class TestRequestor:
     
     def test_challenge_submission_only_client(self):
         requestor = Requestor(ClientFactory.getInstance())
-        requestor.createRequest(functionToRun=1, dataArray=[10, 10], funds=1e18)
+        reqID = requestor.createRequest(functionToRun=1, dataArray=[10, 10], funds=1e18)
         broker = BrokerFactory.at(address=requestor.client.brokerContract())
         with pytest.raises(Exception, match="You can only challenge a submission through the client"):
-            broker.challengeSubmission(0, Accounts.getAccount(), {"from": Accounts.getAccount()}) 
+            broker.challengeSubmission(reqID, Accounts.getAccount(), {"from": Accounts.getAccount()}) 
        
     def test_claim_payment_only_client(self):
         requestor = Requestor(ClientFactory.getInstance())
-        requestor.createRequest(functionToRun=1, dataArray=[10, 10], funds=1e18)
+        reqID = requestor.createRequest(functionToRun=1, dataArray=[10, 10], funds=1e18)
         broker = BrokerFactory.at(address=requestor.client.brokerContract())
         with pytest.raises(Exception, match="You can only claim a payment through the client"):
-            broker.claimPayment(0, {"from": Accounts.getAccount()})
+            broker.claimPayment(reqID, {"from": Accounts.getAccount()})
 
     def test_claim_payment_through_foreign_client(self):
         broker = BrokerFactory.getInstance()
