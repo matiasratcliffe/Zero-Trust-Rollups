@@ -305,7 +305,9 @@ class TestExecutor:
         assert executor1.getAssignment()["submitted"] == True
         assert executor1.getAssignment()["liberated"] == False
         assert executor1.getAssignment()["executorAddress"] == executor1.account.address
-        executor1._liberateResult(reqID)
+        tx = executor1._liberateResult(reqID)
+        assert tx.events["resultLiberated"]["requestID"] == reqID
+        assert tx.events["resultLiberated"]["submitter"] == executor1.account.address
         assert executor1.getAssignment()["liberated"] == True
         assert executor1.getAssignment()["signedResultHash"].hex() == result1.getSignedHash().hex()
         result1.signingAddress = broker.address

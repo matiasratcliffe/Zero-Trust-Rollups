@@ -92,6 +92,7 @@ contract ExecutionBroker is Transferable {
     
     event requestCreated(uint requestID, address clientAddress);
     event resultSubmitted(uint requestID, address submitter);
+    event resultLiberated(uint requestID, address submitter);
     event requestSubmissionsLocked(uint requestID);
     event requestClosed(uint requestID, uint coincidences);
     event requestRecycled(uint requestID);
@@ -462,6 +463,7 @@ contract ExecutionBroker is Transferable {
             // NOTE: result.issuer is left at zero, so the majority detector in _closeRequest ignores this result and the executor gets punished. This punishment is harsher than being truncated as an executor
         }
         taskAssignmentsMap[executor.assignedRequestID][executor.taskAssignmentIndex].liberated = true;
+        emit resultLiberated(requestID, msg.sender);
 
         bool lastOne = true;
         for (uint8 i = 0; i < taskAssignmentsMap[requestID].length; i++) {
