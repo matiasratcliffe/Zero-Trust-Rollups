@@ -453,6 +453,42 @@ class TestExecutor:
         print("-------------------------------")
         print(clientContract.getPrimes())
 
+    def test_find_first_primes_with_gas_offchain_and_post_processing(self):
+        # The same request as the previous test, with result processing funded and enabled:
+        # the client stores the primes in its own contract when the payment is claimed.
+        broker = BrokerFactory.create(account=Accounts.getFromIndex(0))
+        requestorAccount = Accounts.getFromIndex(1)
+        initialFunds = requestorAccount.balance()
+        clientContract = ClientFactory.create(broker, owner=requestorAccount, gas_price=self.reference_gas_price)
+        requestor = Requestor(clientContract)
+        deploymentGas = (initialFunds - requestorAccount.balance()) // self.reference_gas_price
+        requestor.sendFunds(1e18)
+        request = requestor.createRequest(functionToRun=1, dataArray=[3, 1000], payment=0, postProcessingGas=1e12,
+                                        requestedInsurance=2e14, gas_price=self.reference_gas_price, getTransaction=True)
+        reqID = request.return_value
+        executorAccount = Accounts.getFromIndex(0)
+        executor = Executor(executorAccount, broker, populateBuffers=True)
+        acceptanceTransaction = executor._acceptRequest(reqID, gas_price=self.reference_gas_price)
+        result = executor._computeResult(reqID)
+        submissionTransaction = executor._submitResult(reqID, result, gas_price=self.reference_gas_price)
+        confirmationInsurance = broker.requests(reqID).dict()["challengeInsurance"] // broker.CONFIRMERS_FEE_PERCENTAGE()
+        confirmationTransaction1 = broker.confirmResult(reqID, {"from": Accounts.getFromIndex(2), "value": confirmationInsurance})
+        confirmationTransaction2 = broker.confirmResult(reqID, {"from": Accounts.getFromIndex(3), "value": confirmationInsurance})
+        paymentTransaction = executor._claimPayment(reqID, gas_price=self.reference_gas_price)
+        transactions = [request, acceptanceTransaction, submissionTransaction, confirmationTransaction1, confirmationTransaction2, paymentTransaction]
+        print(f"Deployment gas: {deploymentGas}")
+        print(f"Request creation gas: {request.gas_used}")
+        print("-------------------------------")
+        print(f"Acceptance gas: {acceptanceTransaction.gas_used}")
+        print(f"Submission gas: {submissionTransaction.gas_used}")
+        print(f"First confirmation gas: {confirmationTransaction1.gas_used}")
+        print(f"Second confirmation gas: {confirmationTransaction2.gas_used}")
+        print(f"Payment gas: {paymentTransaction.gas_used}")
+        print("-------------------------------")
+        print(f"Total gas: {deploymentGas + sum(transaction.gas_used for transaction in transactions)}")
+        assert paymentTransaction.events["resultPostProcessed"]["success"]
+        assert list(clientContract.getPrimes()) == [n for n in range(2, 1004) if all(n % d != 0 for d in range(2, n))]
+
     def test_trivial_request(self):
         broker = BrokerFactory.create(account=Accounts.getFromIndex(0))
         requestorAccount = Accounts.getFromIndex(1)

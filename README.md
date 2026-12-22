@@ -118,6 +118,17 @@ Changes since the measurements, with their effect on the figures of the thesis:
 
 None of them changes a comparison made in the thesis.
 
+The prime-number example of the thesis was measured without result processing
+(`test_find_first_primes_with_gas_offchain` in `DelegatedExecution`): the primes stay stored once, in
+the broker. `test_find_first_primes_with_gas_offchain_and_post_processing` measures the same request
+with the client also storing them in its own contract: 9,739,148 gas in total, against 9,227,694 for
+the on-chain version.
+
+The figures of the thesis follow the Istanbul gas rules, not those of the public network at the
+time. To measure under later rules, pass another `evm_version` (for example `shanghai`) to the
+command above and set a `gas_price` for the `development` network in the project's
+`brownie-config.yaml`.
+
 The on-chain mining of five fragments that Figures XXIV to XXVI of the thesis compare TS3000 with
 used a `resolveOnChain` override in `TS3000.sol` that was removed afterwards. It is in commit
 `f6ff261` (24 November 2023).
