@@ -171,6 +171,7 @@ Known defects:
 
 > M. Ratcliffe, "Zero Trust Rollups: Off-chain delegated execution with on-chain result settlement,"
 > Computer Engineering thesis, Pontificia Universidad Católica Argentina, 2024.
+> Revised English edition, 2026. https://doi.org/10.5281/zenodo.25616753
 
 To cite the code, cite a release tag of this repository.
 
