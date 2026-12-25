@@ -10,7 +10,7 @@ class TestForeignClient:
     PAYMENT = 10**15
 
     def setup_method(self, method):
-        Logger.logIndentation=0
+        Logger.indentationLevel=0
         self.owner = Accounts.getFromIndex(0)
         self.executor = Accounts.getFromIndex(1)
         self.broker = BrokerFactory.create(self.owner)

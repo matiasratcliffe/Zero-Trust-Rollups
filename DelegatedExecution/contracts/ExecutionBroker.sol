@@ -11,8 +11,8 @@ struct Request {
     BaseClient.ClientInput input;
     uint payment; // In Wei; should account for the computation and the gas of the submit and claim operations
     address[] confirmers;
-    uint postProcessingGas;  // In Wei; for the post processing, if any
-    uint challengeInsurance;  // amount of gas for challenges; should be higher than the estimated gas, as a safety margin
+    uint postProcessingGas;  // maximum gas for processing the result, if any
+    uint challengeInsurance;  // In Wei; deposit that pays for a challenge; should be higher than its estimated cost, as a safety margin
     uint claimDelay;  // the minimum amount of time that needs to pass between a submission and a payment claim, to allow for possible challengers, in secconds
     BaseClient client;
     Acceptance acceptance;

@@ -15,7 +15,7 @@ class TestDeployment:
         pass
 
     def setup_method(self, method):
-        Logger.logIndentation=0
+        Logger.indentationLevel=0
 
     def teardown_method(self, method):
         pass

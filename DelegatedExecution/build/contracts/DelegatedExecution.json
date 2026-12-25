@@ -7,15 +7,15 @@
     "absolutePath": "contracts\/Notes.sol",
     "exportedSymbols": {
       "DelegatedExecution": [
-        1691
+        1739
       ]
     },
-    "id": 1692,
+    "id": 1740,
     "license": "GPL-3.0",
     "nodeType": "SourceUnit",
     "nodes": [
       {
-        "id": 1685,
+        "id": 1733,
         "literals": [
           "solidity",
           ">=",
@@ -26,7 +26,7 @@
           ".0"
         ],
         "nodeType": "PragmaDirective",
-        "src": "1108:31:3"
+        "src": "1137:31:3"
       },
       {
         "abstract": false,
@@ -35,61 +35,61 @@
         "contractDependencies": [],
         "contractKind": "contract",
         "documentation": {
-          "id": 1686,
+          "id": 1734,
           "nodeType": "StructuredDocumentation",
-          "src": "1142:101:3",
+          "src": "1171:101:3",
           "text": "@notice Placeholder contract that holds the early design notes of the Delegated Execution model."
         },
         "fullyImplemented": true,
-        "id": 1691,
+        "id": 1739,
         "linearizedBaseContracts": [
-          1691
+          1739
         ],
         "name": "DelegatedExecution",
-        "nameLocation": "1252:18:3",
+        "nameLocation": "1281:18:3",
         "nodeType": "ContractDefinition",
         "nodes": [
           {
             "body": {
-              "id": 1689,
+              "id": 1737,
               "nodeType": "Block",
-              "src": "2736:2:3",
+              "src": "2765:2:3",
               "statements": []
             },
-            "id": 1690,
+            "id": 1738,
             "implemented": true,
             "kind": "function",
             "modifiers": [],
             "name": "funcMap",
-            "nameLocation": "2718:7:3",
+            "nameLocation": "2747:7:3",
             "nodeType": "FunctionDefinition",
             "parameters": {
-              "id": 1687,
+              "id": 1735,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "2725:2:3"
+              "src": "2754:2:3"
             },
             "returnParameters": {
-              "id": 1688,
+              "id": 1736,
               "nodeType": "ParameterList",
               "parameters": [],
-              "src": "2736:0:3"
+              "src": "2765:0:3"
             },
-            "scope": 1691,
-            "src": "2709:29:3",
+            "scope": 1739,
+            "src": "2738:29:3",
             "stateMutability": "nonpayable",
             "virtual": false,
             "visibility": "private"
           }
         ],
-        "scope": 1692,
-        "src": "1243:1998:3",
+        "scope": 1740,
+        "src": "1272:1998:3",
         "usedErrors": []
       }
     ],
-    "src": "1108:4904:3"
+    "src": "1137:4904:3"
   },
-  "bytecode": "6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea2646970667358221220a9a1b988bcc73188d41fdcb43df14a65c83fc2d61861c22ed3fedd85fcc4ee9a64736f6c63430008110033",
+  "bytecode": "6080604052348015600f57600080fd5b50603f80601d6000396000f3fe6080604052600080fdfea2646970667358221220045e045e4f59eab165567130827424dba794db1b7f413056d635f7333c20a65f64736f6c63430008110033",
   "bytecodeSha1": "73df0a6f5d0123eb2b2db0faf62b602aa77c123a",
   "compiler": {
     "evm_version": "istanbul",
@@ -109,8 +109,8 @@
     }
   },
   "dependencies": [],
-  "deployedBytecode": "6080604052600080fdfea2646970667358221220a9a1b988bcc73188d41fdcb43df14a65c83fc2d61861c22ed3fedd85fcc4ee9a64736f6c63430008110033",
-  "deployedSourceMap": "1243:1998:3:-:0;;;;;",
+  "deployedBytecode": "6080604052600080fdfea2646970667358221220045e045e4f59eab165567130827424dba794db1b7f413056d635f7333c20a65f64736f6c63430008110033",
+  "deployedSourceMap": "1272:1998:3:-:0;;;;;",
   "language": "Solidity",
   "natspec": {
     "kind": "dev",
@@ -119,15 +119,15 @@
     "version": 1
   },
   "offset": [
-    1243,
-    3241
+    1272,
+    3270
   ],
-  "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 0xA9 LOG1 0xB9 DUP9 0xBC 0xC7 BALANCE DUP9 0xD4 0x1F 0xDC 0xB4 RETURNDATASIZE CALL 0x4A PUSH6 0xC83FC2D61861 0xC2 0x2E 0xD3 INVALID 0xDD DUP6 0xFC 0xC4 0xEE SWAP11 PUSH5 0x736F6C6343 STOP ADDMOD GT STOP CALLER ",
+  "opcodes": "PUSH1 0x80 PUSH1 0x40 MSTORE PUSH1 0x0 DUP1 REVERT INVALID LOG2 PUSH5 0x6970667358 0x22 SLT KECCAK256 DIV 0x5E DIV 0x5E 0x4F MSIZE 0xEA 0xB1 PUSH6 0x567130827424 0xDB 0xA7 SWAP5 0xDB SHL PUSH32 0x413056D635F7333C20A65F64736F6C6343000811003300000000000000000000 ",
   "pcMap": {
     "0": {
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "PUSH1",
       "path": "3",
@@ -136,8 +136,8 @@
     "2": {
       "fn": null,
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "PUSH1",
       "path": "3",
@@ -146,8 +146,8 @@
     "4": {
       "fn": null,
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "MSTORE",
       "path": "3"
@@ -155,8 +155,8 @@
     "5": {
       "fn": null,
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "PUSH1",
       "path": "3",
@@ -165,8 +165,8 @@
     "7": {
       "fn": null,
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "DUP1",
       "path": "3"
@@ -174,16 +174,16 @@
     "8": {
       "fn": null,
       "offset": [
-        1243,
-        3241
+        1272,
+        3270
       ],
       "op": "REVERT",
       "path": "3"
     }
   },
-  "sha1": "120b824103c93678cd4587e4cc7a230d8170071f",
-  "source": "\/\/ Topics: programming, data structures, security and cryptography, business economics\n\n\/\/ Title: Off-chain delegated code execution for on-chain code\n\n\/\/ Objective: to propose an alternative to the direct execution of code on blockchains based on the Ethereum\n\/\/ protocol, relying on oracles and a system of financial incentives to reduce the cost of executing that code.\n\n\/\/ Open question: is this an optimistic rollup? Compare with Optimism and other existing systems (this design\n\/\/ differs in that it is meant for renting computation, not simply as a cost-saving method for dapps).\n\n\/\/ Analyze the execution alternatives available today (local, cloud, blockchain, volunteer computing, ICP?),\n\/\/ presenting the strengths and weaknesses of each one, and what this work could eventually lead to.\n\/\/ Propose a model of code execution with on-chain results but off-chain execution, reducing the gas cost.\n\n\/\/ The goal is not to create a commercially competitive service, but rather to explore the technical\n\/\/ possibilities of blockchain technology and smart contracts.\n\n\/\/ SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.7.0 <0.9.0;\n\n\n\/\/\/ @notice Placeholder contract that holds the early design notes of the Delegated Execution model.\ncontract DelegatedExecution {\n\n    \/\/ NOTE: beware of re-entrancy: https:\/\/solidity-by-example.org\/hacks\/re-entrancy\/\n\n    \/\/ Function input: both the initial state and the params should be byte strings with the data encoded in\n    \/\/ them. It is up to the client what goes in each one: it may pack everything into one and leave the other\n    \/\/ empty, but the idea is that the state encodes a struct stored in the client's contract, and the params\n    \/\/ are simply parameters proposed by the offerer (the IDs of the sub-functions to run in that execution\n    \/\/ could be encoded there).\n    \n    \/\/ The client should have a function to make an offer.\n\n    \/\/ NOTE: the function cannot keep state, since that would go against the determinism of a pure function.\n\n    \/\/ The transaction event is fixed, but review whether it needs to change (persist the initial state so that\n    \/\/ the check is deterministic?)\n\t\/\/ one event per broker interaction?\n\n\t\/\/ Client Logic\n\n    \/\/ The logic function depends on the client. The client overrides it with a chain of ifs, and places a value\n    \/\/ in the input data that selects the function to run. It is important to override this function rather than\n    \/\/ simply use encodeWithSelector, because it has to be a \"pure\" function.\n\n    \/\/ Open question: rename to stateMap?\n    \/\/ NOTE: not fixed (it lives in the client), since the client may choose to turn it into an empty function\n    \/\/ and keep an implicit state.\n    function funcMap() private {}\n\n    \/\/ NOTE: an old execution may turn out to be wrong, or manipulated. If it is wrong and its time window has\n    \/\/ passed, nothing can be done about it. The only thing that can be verified when solidifying a request is\n    \/\/ whether the result can be decoded into a given struct.\n    \/\/ When a request is solidified, a function that is virtual in the base client gets called. It can be used\n    \/\/ to register another request based on the results; if it fails, the client bears the consequences.\n}\n\n\/\/ Another mechanism to avoid challenges, based on 100% democratic trust: executors register with the broker and\n\/\/ the broker dispatches the jobs. For each offer the client provides a public key (from a disposable pair, whose\n\/\/ private key it keeps until the end of the process), and the broker dispatches the job to 3 executors (or N,\n\/\/ chosen by the client). The executors submit encrypt(disposablePubKey, concat(result, executorAddress)); the\n\/\/ concat prevents anyone from copying the ciphertext. Consider a time range after which the client can cancel\n\/\/ the offer if not all the results are in (this requires limiting the N of executors: if the client asks for\n\/\/ 1000 executors, they will obviously not all be in and the client could withdraw; alternatively, if at least 3\n\/\/ executors have submitted, the client cannot withdraw?). Consider a punishment for slow executors. The\n\/\/ punishment for incorrect executors is the gas they pay to submit (and a reputation that lowers their priority\n\/\/ of being selected?). Once all the submissions are in, the client reveals the private key (use escrow logic\n\/\/ with locked funds so that the client cannot withhold payment), the mode of the results is taken as the\n\/\/ result, and the premium is split among the correct executors.\n\/\/ A possible improvement is to publish only the hashes of the code and a reference to it, or some highly\n\/\/ compressed form of it, so that deploying ClientImplementation is not as expensive. A client class might not\n\/\/ even be needed, and several programming languages could be supported. NOTE: the result has to be\n\/\/ deterministic, so this needs care.\n\/\/ Alternatively, it could be up to the executor to determine whether the function is deterministic and accept\n\/\/ or not based on that, but that would force replacing the dispatch system with a supply and demand system\n\/\/ (similar to the first model).\n\/\/ Otherwise, split the execution in 2 parts: first the deterministic part, which is submitted, and second,\n\/\/ based on the result, the part with calls to APIs, etc., for example with oracles or even submitting another\n\/\/ job. The return structure of the deterministic part can be:\n\/\/ { \n\/\/      data: bytes,\n\/\/      oracleCalls: [...],\n\/\/      contractCalls: [...]\n\/\/ }\n\/\/ That is what the executors submit, and it is then up to the client to run the \"processResult\" function, which\n\/\/ makes the oracle calls (plug api registration with double key) and the contract calls on-chain. Open\n\/\/ question: how the contract calls run in \"processResult\" relate to the native RequestChain of the base client.\n\n\/\/ NOTE: the second part removes the need for the gas-intensive challenge.\n\/\/ NOTE: the third part removes the need for multiple executors, giving rise to the Zero Trust Rollups.",
-  "sourceMap": "1243:1998:3:-:0;;;;;;;;;;;;;;;;;;;",
+  "sha1": "9ca8087e83e2c5a9989a061644806b8489d08262",
+  "source": "\/\/ Topics: programming, data structures, security and cryptography, business economics\n\n\/\/ Title: Zero Trust Rollups: Off-chain delegated execution with on-chain result settlement\n\n\/\/ Objective: to propose an alternative to the direct execution of code on blockchains based on the Ethereum\n\/\/ protocol, relying on oracles and a system of financial incentives to reduce the cost of executing that code.\n\n\/\/ Open question: is this an optimistic rollup? Compare with Optimism and other existing systems (this design\n\/\/ differs in that it is meant for renting computation, not simply as a cost-saving method for dapps).\n\n\/\/ Analyze the execution alternatives available today (local, cloud, blockchain, volunteer computing, ICP?),\n\/\/ presenting the strengths and weaknesses of each one, and what this work could eventually lead to.\n\/\/ Propose a model of code execution with on-chain results but off-chain execution, reducing the gas cost.\n\n\/\/ The goal is not to create a commercially competitive service, but rather to explore the technical\n\/\/ possibilities of blockchain technology and smart contracts.\n\n\/\/ SPDX-License-Identifier: GPL-3.0\n\npragma solidity >=0.7.0 <0.9.0;\n\n\n\/\/\/ @notice Placeholder contract that holds the early design notes of the Delegated Execution model.\ncontract DelegatedExecution {\n\n    \/\/ NOTE: beware of re-entrancy: https:\/\/solidity-by-example.org\/hacks\/re-entrancy\/\n\n    \/\/ Function input: both the initial state and the params should be byte strings with the data encoded in\n    \/\/ them. It is up to the client what goes in each one: it may pack everything into one and leave the other\n    \/\/ empty, but the idea is that the state encodes a struct stored in the client's contract, and the params\n    \/\/ are simply parameters proposed by the offerer (the IDs of the sub-functions to run in that execution\n    \/\/ could be encoded there).\n    \n    \/\/ The client should have a function to make an offer.\n\n    \/\/ NOTE: the function cannot keep state, since that would go against the determinism of a pure function.\n\n    \/\/ The transaction event is fixed, but review whether it needs to change (persist the initial state so that\n    \/\/ the check is deterministic?)\n\t\/\/ one event per broker interaction?\n\n\t\/\/ Client Logic\n\n    \/\/ The logic function depends on the client. The client overrides it with a chain of ifs, and places a value\n    \/\/ in the input data that selects the function to run. It is important to override this function rather than\n    \/\/ simply use encodeWithSelector, because it has to be a \"pure\" function.\n\n    \/\/ Open question: rename to stateMap?\n    \/\/ NOTE: not fixed (it lives in the client), since the client may choose to turn it into an empty function\n    \/\/ and keep an implicit state.\n    function funcMap() private {}\n\n    \/\/ NOTE: an old execution may turn out to be wrong, or manipulated. If it is wrong and its time window has\n    \/\/ passed, nothing can be done about it. The only thing that can be verified when solidifying a request is\n    \/\/ whether the result can be decoded into a given struct.\n    \/\/ When a request is solidified, a function that is virtual in the base client gets called. It can be used\n    \/\/ to register another request based on the results; if it fails, the client bears the consequences.\n}\n\n\/\/ Another mechanism to avoid challenges, based on 100% democratic trust: executors register with the broker and\n\/\/ the broker dispatches the jobs. For each offer the client provides a public key (from a disposable pair, whose\n\/\/ private key it keeps until the end of the process), and the broker dispatches the job to 3 executors (or N,\n\/\/ chosen by the client). The executors submit encrypt(disposablePubKey, concat(result, executorAddress)); the\n\/\/ concat prevents anyone from copying the ciphertext. Consider a time range after which the client can cancel\n\/\/ the offer if not all the results are in (this requires limiting the N of executors: if the client asks for\n\/\/ 1000 executors, they will obviously not all be in and the client could withdraw; alternatively, if at least 3\n\/\/ executors have submitted, the client cannot withdraw?). Consider a punishment for slow executors. The\n\/\/ punishment for incorrect executors is the gas they pay to submit (and a reputation that lowers their priority\n\/\/ of being selected?). Once all the submissions are in, the client reveals the private key (use escrow logic\n\/\/ with locked funds so that the client cannot withhold payment), the mode of the results is taken as the\n\/\/ result, and the payment is split among the correct executors.\n\/\/ A possible improvement is to publish only the hashes of the code and a reference to it, or some highly\n\/\/ compressed form of it, so that deploying ClientImplementation is not as expensive. A client class might not\n\/\/ even be needed, and several programming languages could be supported. NOTE: the result has to be\n\/\/ deterministic, so this needs care.\n\/\/ Alternatively, it could be up to the executor to determine whether the function is deterministic and accept\n\/\/ or not based on that, but that would force replacing the dispatch system with a supply and demand system\n\/\/ (similar to the first model).\n\/\/ Otherwise, split the execution in 2 parts: first the deterministic part, which is submitted, and second,\n\/\/ based on the result, the part with calls to APIs, etc., for example with oracles or even submitting another\n\/\/ job. The return structure of the deterministic part can be:\n\/\/ { \n\/\/      data: bytes,\n\/\/      oracleCalls: [...],\n\/\/      contractCalls: [...]\n\/\/ }\n\/\/ That is what the executors submit, and it is then up to the client to run the \"processResult\" function, which\n\/\/ makes the oracle calls (plug api registration with double key) and the contract calls on-chain. Open\n\/\/ question: how the contract calls run in \"processResult\" relate to the native RequestChain of the base client.\n\n\/\/ NOTE: the second part removes the need for the gas-intensive challenge.\n\/\/ NOTE: the third part removes the need for multiple executors, giving rise to the Zero Trust Rollups.",
+  "sourceMap": "1272:1998:3:-:0;;;;;;;;;;;;;;;;;;;",
   "sourcePath": "contracts\/Notes.sol",
   "type": "contract"
 }

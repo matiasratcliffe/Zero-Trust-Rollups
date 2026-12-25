@@ -109,5 +109,5 @@ abstract contract BaseClient is Ownable {
     receive() external payable {}
 }
 // NOTE: challenges and payment claims go through the client, which runs its own post-processing, so the broker
-// never calls processResult. This closes a vulnerability: a client making a delegate call to another client's
-// post-processing with the broker's identity.
+// never calls processResult. This closes a vulnerability: a malicious client whose post-processing calls back
+// into the payment or state-changing functions of the broker during the original transaction.

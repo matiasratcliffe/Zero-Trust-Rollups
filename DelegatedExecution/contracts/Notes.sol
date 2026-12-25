@@ -1,6 +1,6 @@
 // Topics: programming, data structures, security and cryptography, business economics
 
-// Title: Off-chain delegated code execution for on-chain code
+// Title: Zero Trust Rollups: Off-chain delegated execution with on-chain result settlement
 
 // Objective: to propose an alternative to the direct execution of code on blockchains based on the Ethereum
 // protocol, relying on oracles and a system of financial incentives to reduce the cost of executing that code.
@@ -68,7 +68,7 @@ contract DelegatedExecution {
 // punishment for incorrect executors is the gas they pay to submit (and a reputation that lowers their priority
 // of being selected?). Once all the submissions are in, the client reveals the private key (use escrow logic
 // with locked funds so that the client cannot withhold payment), the mode of the results is taken as the
-// result, and the premium is split among the correct executors.
+// result, and the payment is split among the correct executors.
 // A possible improvement is to publish only the hashes of the code and a reference to it, or some highly
 // compressed form of it, so that deploying ClientImplementation is not as expensive. A client class might not
 // even be needed, and several programming languages could be supported. NOTE: the result has to be

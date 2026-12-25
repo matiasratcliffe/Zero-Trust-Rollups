@@ -1,7 +1,7 @@
 # Zero Trust Rollups
 
 Source code of the Computer Engineering thesis *Zero Trust Rollups: Off-chain delegated execution
-with on-chain result retribution* (Matías Ratcliffe, Pontificia Universidad Católica Argentina, 2024)
+with on-chain result settlement* (Matías Ratcliffe, Pontificia Universidad Católica Argentina, 2024)
 and of the short paper condensed from it.
 
 The thesis asks whether Ethereum can coordinate and pay for a decentralized computing network in
@@ -17,7 +17,7 @@ the slides of the thesis defence are in `Zero trust rollups.pptx`.
 
 | Folder | Protocol | Thesis section | How a result is trusted |
 |---|---|---|---|
-| [`DelegatedExecution`](DelegatedExecution) | Optimistic Execution | 5.1 | One executor publishes the result. Anyone can challenge it during a dispute window by re-running the logic on-chain. |
+| [`DelegatedExecution`](DelegatedExecution) | Optimistic Execution | 5.1 | One executor publishes the result. Anyone can challenge it during a guarantee period by re-running the logic on-chain. |
 | [`OpenNetworkComputing`](OpenNetworkComputing) | Open Chain Computing | 5.2 | Several staked executors, assigned pseudo-randomly, commit to a salted hash of their result and then reveal it. The majority result wins. |
 | [`ZeroTrustRollups`](ZeroTrustRollups) | Zero Trust Rollups | 5.3 | The client contract verifies every result on-chain the moment it is published. For problems that are hard to solve and cheap to verify. |
 
@@ -39,7 +39,8 @@ outside the scope of the thesis, and the tests measure the cost of distributing 
 Each folder is an independent [Brownie](https://eth-brownie.readthedocs.io) project:
 
 - `contracts/`: the Solidity contracts. `ExecutionBroker` manages requests, executors and payments;
-  `BaseClient` is the base of the contracts that create requests and process their results.
+  `BaseClient` is the base of the contracts that create requests and process their results
+  (`OpenNetworkComputing` has no client contract).
 - `scripts/classes/`: Python classes that play the roles of the protocol (requestor, executor, miner,
   oracle) against the contracts.
 - `tests/`: the tests, including the cost tests whose printouts appear as figures in the thesis.
@@ -48,7 +49,7 @@ Each folder is an independent [Brownie](https://eth-brownie.readthedocs.io) proj
 ## Running the tests
 
 Requirements: Python 3.11, [eth-brownie](https://pypi.org/project/eth-brownie/) 1.22,
-`pycryptodome`, and Node.js with [Ganache](https://www.npmjs.com/package/ganache) 7.
+`pycryptodome`, `colorama`, and Node.js with [Ganache](https://www.npmjs.com/package/ganache) 7.
 
 ```
 pip install eth-brownie pycryptodome colorama
@@ -133,6 +134,9 @@ The on-chain mining of five fragments that Figures XXIV to XXVI of the thesis co
 used a `resolveOnChain` override in `TS3000.sol` that was removed afterwards. It is in commit
 `f6ff261` (24 November 2023).
 
+Figures VIII, XIII and XXVII of the thesis show simplified versions of the code. The trivial client
+of Figure VIII is not in the repository; `DummyClient` is the closest contract.
+
 Known defects:
 
 - `DelegatedExecution`
@@ -165,7 +169,7 @@ Known defects:
 
 ## Citing
 
-> M. Ratcliffe, "Zero Trust Rollups: Off-chain delegated execution with on-chain result retribution,"
+> M. Ratcliffe, "Zero Trust Rollups: Off-chain delegated execution with on-chain result settlement,"
 > Computer Engineering thesis, Pontificia Universidad Católica Argentina, 2024.
 
 To cite the code, cite a release tag of this repository.
